@@ -1,0 +1,704 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Google Sans', 'Google Sans Flex', sans-serif;
+    background-color: #FFFFFF;
+    color: #1E1E1E;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Variables */
+:root {
+    --primary-green: #83C442;
+    --dark-bg: #1E1E1E;
+    --light-gray: #F3F3F6;
+    --text-gray: rgba(30, 30, 30, 0.5);
+    --white: #FFFFFF;
+    --black: #000000;
+}
+
+/* --- Navbar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 51px;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 36px;
+    font-weight: 500;
+}
+
+.logo-icon {
+    width: 66px;
+    height: 66px;
+    background: var(--dark-bg);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo-icon svg {
+    width: 43px;
+    height: 43px;
+    fill: var(--white);
+}
+
+.nav-links {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-links a {
+    padding: 16px 30px;
+    font-size: 24px;
+    font-weight: 500;
+    border-radius: 100px;
+    transition: 0.3s;
+}
+
+.nav-links a.active {
+    color: var(--primary-green);
+}
+
+.nav-links a:hover {
+    background-color: var(--light-gray);
+}
+
+.btn-partner {
+    background: var(--dark-bg);
+    color: var(--white);
+    padding: 22px 40px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 20px;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.btn-partner:hover {
+    background: #333;
+}
+
+/* --- Hero Section --- */
+.hero {
+    text-align: center;
+    padding-top: 60px;
+    position: relative;
+    z-index: 10;
+    font-family: 'Google Sans Flex';
+    font-weight: 600;
+    font-size: 160px;
+    line-height: 200px;
+    text-align: center;
+    color: #1E1E1E;
+}
+
+.hero h1 {
+    font-size: 160px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 50px; 
+    color: #1E1E1E;
+    position: relative;
+    z-index: 20;
+}
+
+.hero h1 span {
+    background: linear-gradient(to bottom right, #83C442, #F7FDF9);
+    
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* --- Search Bar --- */
+.search-bar {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Google Sans Flex';
+    align-items: center;
+    width: 100%;
+    max-width: 864px;
+    height: 75px;
+    background: var(--light-gray);
+    border-radius: 100px;
+    margin: 0 auto 60px;
+    padding: 9px 9px 9px 46px;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    font-family: 'Google Sans Flex';
+    color: var(--text-gray);
+    outline: none;
+    width: 80%;
+}
+
+.search-btn {
+    width: 69px;
+    height: 57px;
+    background: var(--dark-bg);
+    border-radius: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.search-btn svg {
+    fill: var(--white);
+    width: 25px;
+    height: 25px;
+}
+
+.hero-image-wrapper {
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    border-top-left-radius: 50% 100%;
+    border-top-right-radius: 50% 100%;
+    margin-top: 100px;
+}
+
+.hero-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- About Section --- */
+.about-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 147px;
+    padding: 100px 97px;
+    background: var(--white);
+}
+
+.about-image {
+    width: 100%;
+    max-width: 619px;
+    height: 556px;
+    border-radius: 160px 0px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-content {
+    max-width: 772px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 100px;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 16px;
+    color: var(--primary-green); /* Warna teks tetap hijau */
+    
+    position: relative;
+    background: linear-gradient(#fff, #fff) padding-box, /* Warna isi dalam (putih) */
+                linear-gradient(to left, rgba(131, 196, 66, 0.2), #83C442) border-box; /* Warna gradasi border */
+    border: 2px solid transparent; /* Border transparan sebagai 'jendela' */
+    border-radius: 100px; /* Pastikan border-radius tetap ada */
+}
+
+.about-content h2 {
+    font-size: 60px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    font-size: 30px;
+    line-height: 1.4;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+}
+
+.btn-primary {
+    background: var(--primary-green);
+    color: var(--white);
+    padding: 20px 49px;
+    border-radius: 100px;
+    font-size: 26px;
+    font-weight: 700;
+    display: inline-block;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    background: #6da832;
+}
+
+/* --- Catalog Section --- */
+.catalog-section {
+    display: flex;
+    justify-content: center; /* Menengahkan seluruh konten */
+    align-items: flex-start; /* Sejajar dari atas */
+    gap: 89px; /* Jarak dari Figma */
+    padding: 100px 97px;
+    background: var(--white);
+    max-width: 1733px; /* Lebar maksimal dari Figma */
+    margin: 0 auto; /* Agar ke tengah di layar lebar */
+}
+
+/* --- Kolom Kiri: Teks --- */
+.catalog-info {
+    width: 303px; /* Ukuran persis dari Figma */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px; /* Jarak antar elemen dari Figma */
+}
+
+.catalog-info h2 {
+    font-size: 60px;
+    font-weight: 500;
+    line-height: 70px;
+    margin: 0;
+    color: var(--dark-bg);
+}
+
+.catalog-info p {
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 38px;
+    color: var(--text-gray);
+    margin: 0;
+}
+
+/* Tombol "More" di kiri */
+.catalog-info .btn-primary {
+    margin-top: 70px; /* Menyesuaikan gap bawah dari Figma */
+}
+
+/* --- Kolom Kanan: Grid Gambar --- */
+.catalog-grid {
+    display: flex;
+    gap: 24px; /* Jarak antar gambar dari Figma */
+    flex: 1; /* Mengisi sisa ruang */
+    justify-content: flex-start;
+}
+
+.catalog-card {
+    width: 366px; /* Lebar card dari Figma */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 19px; /* Jarak gambar ke teks dari Figma */
+}
+
+/* Kunci Utama: Memperbaiki Gambar */
+.catalog-card img {
+    width: 366px;
+    height: 496px; /* Tinggi persis dari Figma */
+    object-fit: cover; /* Memastikan gambar tidak gepeng, tapi terpotong rapi */
+    border-radius: 26px; /* Sudut lengkung dari Figma */
+    margin: 0;
+}
+
+/* Teks di bawah gambar */
+.catalog-card h3 {
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 39px;
+    margin: 0;
+    color: var(--dark-bg);
+}
+
+.catalog-card p {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 28px;
+    color: var(--text-gray);
+    margin: 0;
+}
+
+/* --- Review Section --- */
+.review-section {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Sejajar dari atas */
+    gap: 100px; /* Jarak antara kiri dan kanan */
+    padding: 100px 5%;
+    background: var(--white);
+}
+
+/* Pembungkus Card Kiri */
+.reviews-list {
+    position: relative;
+    width: 100%;
+    max-width: 600px; /* Lebar area kiri */
+    height: 550px; /* Kunci tinggi agar form kanan tidak tertarik ke atas */
+    flex-shrink: 0;
+}
+
+/* Desain Dasar Card */
+.review-card {
+    background: var(--light-gray);
+    padding: 30px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 480px; /* Lebar card dibuat lebih kecil dari pembungkus agar bisa digeser */
+    position: absolute; /* Agar bisa ditumpuk */
+    box-shadow: 0px 10px 30px rgba(30, 30, 30, 0.08); /* Shadow halus */
+}
+
+/* --- Posisi Card 1 (Kiri Atas) --- */
+.review-card.card-top {
+    top: 0;
+    left: -100px;
+    z-index: 1;
+}
+
+/* --- Posisi Card 2 (Kanan Bawah) --- */
+.review-card.card-bottom {
+    top: 250px;
+    left: 120px;
+    z-index: 2;
+}
+
+/* Detail Isi Card */
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.review-header img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.review-header h4 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.review-header span {
+    font-size: 18px;
+    color: var(--text-gray);
+    display: block;
+}
+
+.review-text {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.stars {
+    display: flex;
+    gap: 5px;
+}
+
+.star {
+    width: 24px;
+    height: 24px;
+    background: #FFD000;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* --- Sisi Kanan: Form Add Review --- */
+.review-form-container {
+    background: var(--white);
+    border: 1px solid #E5E5E5;
+    padding: 40px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 640px;
+    flex-shrink: 0;
+}
+
+.review-form-container h2 {
+    font-size: 48px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 26px;
+    font-family: 'Google Sans Flex';
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.required {
+    color: #FF0000;
+    margin-left: 4px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 20px 26px;
+    border: 1px solid rgba(30, 30, 30, 0.3);
+    border-radius: 24px;
+    font-size: 26px;
+    font-family: 'Google Sans Flex';
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-green);
+}
+
+.rating-input {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.rating-input .star {
+    background: #D4D4D4;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    transition: background 0.3s;
+}
+
+.rating-input .star:hover {
+    background: #FFD000;
+}
+
+button.btn-primary {
+    border: none;
+    cursor: pointer;
+    font-family: 'Google Sans Flex';
+}
+
+/* --- FAQ Section --- */
+.faq-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 50px;
+    padding: 100px 97px;
+    background: var(--white);
+    max-width: 1733px;
+    margin: 0 auto;
+}
+
+/* --- Kolom Kiri: Judul --- */
+.faq-info {
+    width: 468px; /* Ukuran dari Figma */
+    flex-shrink: 0;
+}
+
+.faq-info h2 {
+    font-size: 60px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-top: 22px;
+    color: var(--dark-bg);
+}
+
+/* --- Kolom Kanan: List FAQ --- */
+.faq-list {
+    width: 1020px; /* Ukuran dari Figma */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Desain Item FAQ */
+.faq-item {
+    background: var(--light-gray);
+    border-radius: 20px;
+    padding: 34px 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Header (Pertanyaan & Icon) */
+.faq-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.faq-header h3 {
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--dark-bg);
+    margin: 0;
+}
+
+/* Icon Plus/Minus */
+.faq-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--dark-bg);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+/* Jawaban */
+.faq-answer {
+    margin-top: 22px;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #6B756E; /* Warna abu kehijauan sesuai Figma */
+    display: none; /* Default sembunyi */
+}
+
+/* State Aktif (Terbuka) */
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.faq-item.active .faq-icon {
+    background: var(--dark-bg);
+    color: var(--white);
+    border-color: var(--dark-bg);
+}
+
+/* --- Bottom Banner --- */
+.bottom-banner {
+    padding: 80px 97px;
+    background: var(--white);
+}
+
+.banner-img {
+    width: 100%;
+    height: 513px;
+    border-radius: 160px 0px;
+    overflow: hidden;
+}
+
+.banner-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Footer --- */
+.footer {
+    background: var(--light-gray);
+    padding: 60px 97px 30px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(30, 30, 30, 0.2);
+    padding-bottom: 50px;
+    margin-bottom: 30px;
+}
+
+.footer-brand {
+    max-width: 260px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 44px;
+    font-weight: 500;
+    margin-bottom: 104px;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-socials a {
+    width: 41px;
+    height: 41px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-links {
+    display: flex;
+    gap: 120px;
+}
+
+.footer-col h4 {
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 32px;
+}
+
+.footer-col ul li {
+    margin-bottom: 18px;
+}
+
+.footer-col ul li a {
+    font-size: 24px;
+    color: var(--text-gray);
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: var(--primary-green);
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 24px;
+    color: var(--dark-bg);
+}
