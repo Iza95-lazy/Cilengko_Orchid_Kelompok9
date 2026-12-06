@@ -34,7 +34,7 @@
             </nav>
 
             <div>
-                <a href="{{ url('/login') }}" class="btn btn--dark">Login</a>
+                <a href="{{ url('/partner-login') }}" class="btn btn--dark">Login</a>
             </div>
         </div>
     </header>

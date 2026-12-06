@@ -11,7 +11,7 @@ Route::get('/', [HomeController::class, 'index']);
 // Halaman Partner Login
 Route::get('/partner-login', function () {
     return view('partner-login');
-})->name('login');
+});
 
 
 Route::get('/partner-register', function () {

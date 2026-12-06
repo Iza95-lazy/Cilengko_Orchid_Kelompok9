@@ -13,8 +13,8 @@
             </p>
 
             <div class="hero__actions">
-                <a href="/partner-register" class="btn btn--green">Become a partner</a>
-                <a href="/partner-login" class="btn btn--green">Partner login</a>
+                <a href="{{ url('/partner-register') }}" class="btn btn--green">Become a partner</a>
+                <a href="{{ url('/partner-login') }}" class="btn btn--green">Partner login</a>
             </div>
 
             <div class="hero__image">
