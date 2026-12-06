@@ -21,7 +21,7 @@
             <a href="#">Catalog</a>
             <a href="#">Contact</a>
         </div>
-        <a href="#" class="btn-partner">Partner</a>
+        <a href="/partner-login" class="btn-partner">Partner</a>
     </nav>
 
     <!-- Hero Section -->

@@ -1,0 +1,243 @@
+/* =========================================
+   PARTNER LOGIN PAGE STYLES
+   ========================================= */
+
+.login-page-wrapper {
+    padding: 60px 5% 100px;
+    max-width: 1728px;
+    margin: 0 auto;
+}
+
+/* Header Teks */
+.login-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 80px;
+}
+
+.login-header h1 {
+    font-size: 60px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--dark-bg);
+}
+
+.login-header p {
+    font-size: 30px;
+    color: var(--text-gray);
+}
+
+/* Split Layout (Kiri & Kanan) */
+.login-split {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 130px;
+}
+
+/* --- Sisi Kiri: Cerita Partner --- */
+.partner-story {
+    width: 100%;
+    max-width: 630px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+}
+
+.story-img {
+    width: 100%;
+    height: 542px;
+    object-fit: cover;
+    border-radius: 30px;
+}
+
+.partner-story h2 {
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--dark-bg);
+}
+
+.partner-story p {
+    font-size: 26px;
+    color: var(--text-gray);
+    line-height: 1.4;
+}
+
+/* --- Sisi Kanan: Form Login --- */
+.login-form-container {
+    width: 100%;
+    max-width: 779px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    flex-shrink: 0;
+}
+
+.login-form-container h2 {
+    font-size: 60px;
+    font-weight: 500;
+    color: var(--dark-bg);
+}
+
+/* Form Elements */
+.login-form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.login-form-container .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-form-container label {
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.required {
+    color: red; /* Atau hijau sesuai selera */
+}
+
+.login-form-container input[type="email"],
+.login-form-container input[type="password"] {
+    width: 100%;
+    height: 75px;
+    padding: 0 26px;
+    border: 1px solid #1E1E1E;
+    border-radius: 26px;
+    font-size: 26px;
+    font-family: inherit;
+    outline: none;
+    background: var(--white);
+    color: var(--dark-bg);
+}
+
+.login-form-container input::placeholder {
+    color: var(--text-gray);
+}
+
+/* Opsi Ingat Saya */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #D4D4D4;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.forgot-password {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--primary-green);
+}
+
+/* Tombol Submit */
+.login-form-container .btn-primary {
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+    margin-top: 10px;
+}
+
+/* Link Daftar */
+.register-link {
+    display: flex;
+    gap: 8px;
+    font-size: 24px;
+}
+
+.register-link span {
+    color: var(--text-gray);
+}
+
+.register-link a {
+    color: var(--primary-green);
+    font-weight: 500;
+}
+
+/* Kotak Info */
+.info-box {
+    background: var(--light-gray);
+    padding: 30px;
+    border-radius: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-box h4 {
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.info-box p {
+    font-size: 24px;
+    color: var(--text-gray);
+    line-height: 1.25;
+}
+
+
+/* =========================================
+   RESPONSIVE PARTNER LOGIN
+   ========================================= */
+@media (max-width: 1400px) {
+    .login-split {
+        flex-direction: column;
+        align-items: center;
+        gap: 60px;
+    }
+
+    .login-header h1 { font-size: 40px; }
+    .login-header p { font-size: 20px; }
+
+    .story-img { height: 400px; }
+
+    .login-form-container h2 { font-size: 40px; }
+    
+    .login-form-container label,
+    .login-form-container input[type="email"],
+    .login-form-container input[type="password"] {
+        font-size: 20px;
+    }
+    
+    .login-form-container input[type="email"],
+    .login-form-container input[type="password"] {
+        height: 60px;
+    }
+
+    .info-box h4 { font-size: 24px; }
+    .info-box p { font-size: 18px; }
+}
+
+@media (max-width: 768px) {
+    .login-header { margin-bottom: 40px; }
+    
+    .register-link,
+    .login-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
