@@ -282,7 +282,7 @@
                             >
                                 <td>
                                     <div class="orchid-cell">
-                                        <img src="{{ asset($orchid['image']) }}" alt="{{ $orchid['name'] }}" class="orchid-cell__img">
+                                        {{-- <img src="{{ asset($orchid['image']) }}" alt="{{ $orchid['name'] }}" class="orchid-cell__img"> --}}
                                         <div>
                                             <div class="orchid-cell__name">{{ $orchid['name'] }}</div>
                                             <div class="orchid-cell__sku">{{ $orchid['sku'] }}</div>
