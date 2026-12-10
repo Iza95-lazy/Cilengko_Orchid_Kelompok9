@@ -1,9 +1,9 @@
 <?php
 
-use App\Http\Controllers\PartnerCartController;
-use App\Http\Controllers\PartnerController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PartnerCartController;
+use Illuminate\Support\Facades\Route;
 
 // Halaman Utama (Home)
 Route::get('/', [HomeController::class, 'index']);
@@ -12,7 +12,6 @@ Route::get('/', [HomeController::class, 'index']);
 Route::get('/partner-login', function () {
     return view('partner-login');
 });
-
 
 Route::get('/partner-register', function () {
     return view('partner-register');
@@ -39,6 +38,10 @@ Route::get('/partner/checkout', function () {
 Route::get('/payment', function () {
     return view('partner.payment');
 });
+
+// Halaman Admin Dashboard
+Route::get('/admin', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+Route::redirect('/admin/dashboard', '/admin');
 
 // route untuk halaman keranjang
 Route::middleware(['auth', 'role:partner'])->group(function () {
