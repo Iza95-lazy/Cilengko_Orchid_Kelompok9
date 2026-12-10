@@ -4,7 +4,9 @@ use App\Http\Controllers\PartnerCartController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PartnerController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HomeController;
+
 
 // Halaman Utama (Home)
 Route::get('/', [HomeController::class, 'index']);
@@ -13,7 +15,6 @@ Route::get('/', [HomeController::class, 'index']);
 Route::get('/partner-login', function () {
     return view('partner-login');
 });
-
 
 Route::get('/partner-register', function () {
     return view('partner-register');
@@ -50,6 +51,10 @@ Route::get('/payment', function () {
     return view('partner.payment');
 });
 
+// Halaman Admin Dashboard
+Route::get('/admin', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+Route::redirect('/admin/dashboard', '/admin');
+
 // route untuk halaman keranjang
 Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::get('/keranjang', [PartnerCartController::class, 'index'])->name('cart.index');
@@ -61,3 +66,15 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     // Halaman Pembayaran (Payment Pending)
     Route::get('/payment', [PartnerController::class, 'payment'])->name('payment');
 });
+
+// Halaman About
+Route::view('/about', 'about');
+
+// Halaman Catalog
+Route::view('/catalog', 'catalog');
+
+// Halaman Detail Catalog
+Route::view('/catalog/detail', 'catalog-detail');
+
+// Halaman Contact
+Route::view('/contact', 'contact');
