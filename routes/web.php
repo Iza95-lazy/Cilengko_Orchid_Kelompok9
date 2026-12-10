@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\PartnerCartController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PartnerController;
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\PartnerCartController;
-use Illuminate\Support\Facades\Route;
+
 
 // Halaman Utama (Home)
 Route::get('/', [HomeController::class, 'index']);
@@ -23,6 +26,15 @@ Route::get('/partner-product', function () {
 
 // Halaman Partner (Landing Page Partner)
 Route::view('/partner', 'partner.index');
+
+// Menampilkan form
+Route::get('/partner-login', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/partner-register', [AuthController::class, 'showRegister'])->name('register');
+
+// Memproses form (POST)
+Route::post('/partner-login', [AuthController::class, 'login']);
+Route::post('/partner-register', [AuthController::class, 'register']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Halaman Keranjang Belanja
 Route::get('/partner/cart', function () {
@@ -49,6 +61,10 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::post('/keranjang/{product}', [PartnerCartController::class, 'store'])->name('cart.store');
     Route::patch('/keranjang/{product}', [PartnerCartController::class, 'update'])->name('cart.update');
     Route::delete('/keranjang/{product}', [PartnerCartController::class, 'destroy'])->name('cart.destroy');
+     // Halaman Checkout (Form Pengiriman)
+    Route::get('/partner/checkout', [PartnerController::class, 'checkout'])->name('checkout');
+    // Halaman Pembayaran (Payment Pending)
+    Route::get('/payment', [PartnerController::class, 'payment'])->name('payment');
 });
 
 // Halaman About
