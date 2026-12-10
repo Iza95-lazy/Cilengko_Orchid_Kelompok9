@@ -16,10 +16,10 @@
             <img src="{{ asset('images/logo.png') }}" alt="Logo">
         </div>
         <div class="nav-links">
-            <a href="#" class="active">Home</a>
-            <a href="#">About</a>
-            <a href="#">Catalog</a>
-            <a href="#">Contact</a>
+            <a href="{{ url('/') }}" class="aktif">Home</a>
+            <a href="{{ url('/about') }}">About</a>
+            <a href="{{ url('/catalog') }}">Catalog</a>
+            <a href="{{ url('/contact') }}">Contact</a>
         </div>
         <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
     </nav>

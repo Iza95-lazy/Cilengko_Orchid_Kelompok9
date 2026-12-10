@@ -4,98 +4,137 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About - Cilengko Orchid</title>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Panggil home.css utama dan about.css untuk bagian khusus -->
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     <link rel="stylesheet" href="{{ asset('css/about.css') }}">
 </head>
 <body>
 
-    <header class="navbar wadah">
-        <a href="{{ url('/') }}" class="logo"><img src="{{ asset('images/Logo.png') }}" alt="Cilengko Orchid"></a>
-        <nav class="menu">
+    <!-- NAVBAR (Sama persis dengan Home) -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="{{ asset('images/logo.png') }}" alt="Logo">
+        </div>
+        <div class="nav-links">
             <a href="{{ url('/') }}">Home</a>
-            <a href="{{ url('/about') }}" class="aktif">About</a>
+            <a href="{{ url('/about') }}">About</a>
             <a href="{{ url('/catalog') }}">Catalog</a>
             <a href="{{ url('/contact') }}">Contact</a>
-        </nav>
-        <a href="{{ url('/partner') }}" class="tombol">Partner</a>
-    </header>
+        </div>
+        <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
+    </nav>
 
-    <main class="wadah">
-        <section class="judul">
-            <a href="{{ url('/') }}" class="kembali" aria-label="Kembali ke Home">&#8249;</a>
-            <span class="label">About</span>
+    <!-- HEADER ABOUT -->
+    <header class="about-header">
+        <a href="/" class="btn-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </a>
+        
+        <div class="header-content">
+            <span class="badge">About</span>
             <h1>Grace in Every Petal</h1>
             <p>Discover the beauty ready to brighten your days</p>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="about-main">
+        
+        <!-- Galeri Gambar -->
+        <section class="about-gallery">
+            <img src="{{ asset('images/petani.png') }}" alt="Petani" class="img-small">
+            <img src="{{ asset('images/hero-greenhouse.png') }}" alt="Greenhouse" class="img-large">
         </section>
 
-        <section class="galeri">
-            <img src="{{ asset('images/petani.png') }}" alt="Petani merawat anggrek">
-            <img src="{{ asset('images/hero-greenhouse.png') }}" alt="Rumah kaca Cilengko Orchid">
-        </section>
-
-        <p class="deskripsi">
-            Cilengko Orchid is a sanctuary for plant lovers and peace seekers alike. Nestled in a cool-breeze highland,
-            we are dedicated to cultivating top-quality orchid species with utmost care.
+        <!-- Teks Deskripsi -->
+        <p class="about-desc">
+            Cilengko Orchid is a sanctuary for plant lovers and peace seekers alike. Nestled in a cool-breeze highland, we are dedicated to cultivating top-quality orchid species with utmost care.
         </p>
 
-        <section class="visi-misi">
-            <h2>Our Vision &amp;<br>Mission</h2>
-            <div>
-                <article>
+        <!-- Visi & Misi -->
+        <section class="vision-mission">
+            <h2 class="vm-title">Our Vision<br>& Mission</h2>
+            
+            <div class="vm-content">
+                <div class="vm-box">
                     <h3>Visi</h3>
                     <p>To become a leading orchid farming center in Indonesia that is sustainable, innovative, and quality-oriented, while improving the welfare of the surrounding community.</p>
-                </article>
-                <article>
+                </div>
+                <div class="vm-box">
                     <h3>Misi</h3>
                     <p>Improve orchid production quality through eco-friendly technology and superior-variety research, expand exports to boost farmers' income, and uplift local communities via training, jobs, and environmental awareness.</p>
-                </article>
+                </div>
             </div>
         </section>
 
-        <section class="statistik">
-            <div><strong>101K</strong><span>Likes</span></div>
-            <div><strong>2K</strong><span>Stock</span></div>
-            <div><strong>908K</strong><span>Sale</span></div>
+        <!-- Statistik -->
+        <section class="stats-section">
+            <div class="stat-item">
+                <span class="stat-number">101K</span>
+                <span class="stat-label">Likes</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">2K</span>
+                <span class="stat-label">Stock</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">908K</span>
+                <span class="stat-label">Sale</span>
+            </div>
         </section>
 
-        <img class="peta" src="{{ asset('images/about/peta.jpg') }}" alt="Peta jangkauan Cilengko Orchid">
+        <!-- Peta / Gambar Lebar -->
+        <img class="about-map" src="{{ asset('images/peta.png') }}" alt="Peta Jangkauan">
     </main>
 
-    <footer>
-        <div class="wadah">
-            <div class="footer-atas">
-                <div>
-                    <a href="{{ url('/') }}" class="logo"><img src="{{ asset('images/Logo.png') }}" alt="Cilengko Orchid"></a>
-                    <div class="sosmed">
-                    <a href="#"><img src="{{ asset('images/LinkedinLogo.png') }}" alt="Linkedin"></a>
-                    <a href="#"><img src="{{ asset('images/InstagramLogo.png') }}" alt="Instagram"></a>
-                    <a href="#"><img src="{{ asset('images/XLogo.png') }}" alt="X"></a>
-                    <a href="#"><img src="{{ asset('images/TiktokLogo.png') }}" alt="Tiktok"></a>
-                    </div>
+    <!-- FOOTER (Sama persis dengan Home) -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="{{ asset('images/Logo.png') }}" alt="Logo">
                 </div>
-                <div class="footer-link">
-                    <div>
-                        <h4>Links</h4>
-                        <a href="{{ url('/') }}">Home</a>
-                        <a href="{{ url('/about') }}">About</a>
-                        <a href="{{ url('/catalog') }}">Catalog</a>
-                        <a href="{{ url('/contact') }}">Contact</a>
-                    </div>
-                    <div>
-                        <h4>Find</h4>
-                        <a href="#">Shopee</a>
-                        <a href="#">Tiktok</a>
-                        <a href="#">Instagram</a>
-                    </div>
-                    <div>
-                        <h4>Contact</h4>
-                        <span>1-23-4 Sakura, Shibuya-ku,<br>Tokyo 150-0002, Japan</span>
-                        <span>CilengkoOrchid@gmail.com</span>
-                        <span>+971 4 888 8888</span>
-                    </div>
+                <div class="footer-socials">
+                    <a href="#"><img src="{{ asset('images/LinkedInLogo.png') }}" alt="LinkedIn"></a>
+                    <a href="#"><img src="{{ asset('images/InstagramLogo.png') }}" alt="Instagram"></a>
+                    <a href="#"><img src="{{ asset('images/XLogo.png') }}" alt="Twitter"></a>
+                    <a href="#"><img src="{{ asset('images/TikTokLogo.png') }}" alt="TikTok"></a>
                 </div>
             </div>
-            <p class="copyright">&copy; 2026 Cilengko, All right reserved</p>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="#">Catalog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Find</h4>
+                    <ul>
+                        <li><a href="#">Shopee</a></li>
+                        <li><a href="#">Tiktok</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#">1-23-4 Sakura, Shibuya-ku,<br>Tokyo 150-0002, Japan</a></li>
+                        <li><a href="#">CilengkoOrchid@gmail.com</a></li>
+                        <li><a href="#">+971 4 888 8888</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cilengko, All right reserved</p>
         </div>
     </footer>
 

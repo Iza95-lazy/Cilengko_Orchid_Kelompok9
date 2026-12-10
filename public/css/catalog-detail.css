@@ -1,38 +1,219 @@
-/* Navbar dan footer memakai about.css.
-   Ukuran mengikuti Figma (lebar 1728px) dan mengecil mengikuti layar. */
+.detail-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 100px 5% 60px;
+    max-width: 1733px;
+    margin: 0 auto;
+}
 
-/* Judul */
-.judul { padding: 40px 0 clamp(50px, 9.26vw, 160px); }
-.kembali { width: clamp(44px, 4.05vw, 70px); height: clamp(44px, 4.05vw, 70px); display: grid; place-items: center; line-height: 1; }
-.label { font-size: clamp(15px, 1.5vw, 26px); line-height: 1.27; padding: clamp(8px, .69vw, 12px) clamp(20px, 1.74vw, 30px); }
-.judul h1 { font-size: clamp(30px, 3.47vw, 60px); line-height: 1.17; margin: clamp(14px, 1.27vw, 22px) 0 0; }
+/* Tombol Back */
+.btn-back {
+    position: absolute;
+    left: 97px;
+    top: 100px;
+    width: 70px;
+    height: 70px;
+    background: var(--light-gray);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    color: var(--dark-bg);
+}
 
-/* Foto dan deskripsi: 725px + 725px, jarak 89px */
-.produk { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5.8%; align-items: start; }
-.produk > img { width: 100%; aspect-ratio: 725 / 427; object-fit: cover; border-radius: clamp(16px, 1.74vw, 30px); }
-.produk h2 { font-size: clamp(22px, 2.08vw, 36px); font-weight: 500; line-height: 1.08; margin-bottom: clamp(14px, 1.62vw, 28px); }
-.produk p, .info p { font-size: clamp(15px, 1.74vw, 30px); line-height: 1.27; }
+.btn-back:hover {
+    background: #e0e0e0;
+}
 
-/* Tombol */
-.aksi { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(12px, 1.39vw, 24px); margin-top: clamp(24px, 4.2vw, 72px); }
-.aksi a { display: grid; place-items: center; min-width: clamp(110px, 10.42vw, 180px); height: clamp(46px, 4.22vw, 73px); padding: 0 clamp(24px, 2.89vw, 50px); background: #83C442; color: #fff; border-radius: 100px; font-size: clamp(16px, 1.5vw, 26px); font-weight: 700; }
-.suka { width: clamp(44px, 4.11vw, 71px); height: clamp(44px, 4.11vw, 71px); border: 0; font-size: 0; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M12 20.5S2.5 15 2.5 8.8A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 9.5 1.8C21.5 15 12 20.5 12 20.5z'/%3E%3C/svg%3E") center / contain no-repeat; }
-.suka[aria-pressed="true"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23E0245E' stroke='%23E0245E' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M12 20.5S2.5 15 2.5 8.8A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 9.5 1.8C21.5 15 12 20.5 12 20.5z'/%3E%3C/svg%3E"); }
+.btn-back svg {
+    width: 28px;
+    height: 28px;
+}
 
-/* Kotak Tips dan Trick */
-.info { display: grid; grid-template-columns: 1fr 1fr; gap: 19px; margin-top: clamp(40px, 5.79vw, 100px); }
-.info article { background: #F3F3F6; border-radius: clamp(16px, 1.74vw, 30px); padding: clamp(24px, 2.89vw, 50px) clamp(24px, 3.18vw, 55px); }
-.info h3 { font-size: clamp(20px, 2.08vw, 36px); font-weight: 500; line-height: 1.08; margin-bottom: clamp(14px, 1.62vw, 28px); }
+.header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
 
-/* Statistik */
-.statistik { justify-content: center; gap: clamp(30px, 20.66vw, 357px); padding: clamp(60px, 16vw, 278px) 0 clamp(50px, 7.3vw, 126px); }
-.statistik div { min-width: clamp(70px, 10.64vw, 184px); }
-.statistik strong { font-size: clamp(40px, 6.38vw, 110px); line-height: .78; margin-bottom: clamp(10px, 1.16vw, 20px); }
-.statistik span { font-size: clamp(16px, 2.13vw, 37px); line-height: 1.25; }
+.header-content h1 {
+    font-size: 60px;
+    font-weight: 500;
+    color: var(--dark-bg);
+}
 
-/* HP */
-@media (max-width: 768px) {
-    .judul { padding-top: 70px; }
-    .produk, .info { grid-template-columns: 1fr; }
-    .produk > img { margin-bottom: 24px; }
+/* --- Konten Produk (2 Kolom) --- */
+.product-detail-main {
+    max-width: 1733px;
+    margin: 0 auto;
+    padding: 0 97px 100px;
+}
+
+.product-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 89px;
+}
+
+/* Sisi Kiri: Gambar */
+.product-image-container {
+    width: 100%;
+    max-width: 725px;
+    flex-shrink: 0;
+}
+
+.product-image-container img {
+    width: 100%;
+    height: 427px;
+    object-fit: cover;
+    border-radius: 30px;
+}
+
+/* Sisi Kanan: Info */
+.product-info-container {
+    width: 100%;
+    max-width: 725px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.product-info-container h2 {
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--dark-bg);
+}
+
+.product-desc {
+    font-size: 30px;
+    line-height: 1.4;
+    color: var(--dark-bg);
+}
+
+/* Tombol Aksi */
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 30px;
+}
+
+/* Tombol Hati */
+.btn-heart {
+    width: 71px;
+    height: 71px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--dark-bg);
+    transition: 0.3s;
+}
+
+.btn-heart svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1.5;
+}
+
+.btn-heart[aria-pressed="true"] svg {
+    fill: #FF0000;
+    stroke: #FF0000;
+}
+
+/* Tombol Sosmed */
+.btn-social {
+    background: var(--primary-green);
+    color: var(--white);
+    padding: 20px 50px;
+    border-radius: 100px;
+    font-size: 26px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-social:hover {
+    background: #6da832;
+}
+
+/* --- Section Tips & Trick --- */
+.tips-trick-section {
+    max-width: 1733px;
+    margin: 0 auto;
+    padding: 0 97px 100px;
+}
+
+.tips-trick-grid {
+    display: flex;
+    gap: 19px;
+}
+
+.info-box {
+    flex: 1;
+    background: var(--light-gray);
+    padding: 50px 55px;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.info-box h3 {
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--dark-bg);
+}
+
+.info-box p {
+    font-size: 30px;
+    line-height: 1.4;
+    color: var(--dark-bg);
+}
+
+/* --- Section Statistik --- */
+.stats-section {
+    background: var(--white);
+    padding: 80px 5%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 100px;
+}
+
+.stats-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1265px;
+    gap: 50px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 110px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--dark-bg);
+}
+
+.stat-label {
+    font-size: 36px;
+    color: var(--text-gray);
 }
