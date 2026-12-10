@@ -47,3 +47,15 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::patch('/keranjang/{product}', [PartnerCartController::class, 'update'])->name('cart.update');
     Route::delete('/keranjang/{product}', [PartnerCartController::class, 'destroy'])->name('cart.destroy');
 });
+
+// Halaman About
+Route::view('/about', 'about');
+
+// Halaman Catalog
+Route::view('/catalog', 'catalog');
+
+// Halaman Detail Catalog
+Route::view('/catalog/detail', 'catalog-detail');
+
+// Halaman Contact
+Route::view('/contact', 'contact');
