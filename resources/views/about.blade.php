@@ -4,31 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About - Cilengko Orchid</title>
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- Panggil home.css utama dan about.css untuk bagian khusus -->
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     <link rel="stylesheet" href="{{ asset('css/about.css') }}">
 </head>
 <body>
 
-    <!-- NAVBAR (Sama persis dengan Home) -->
     <nav class="navbar">
         <div class="nav-logo">
             <img src="{{ asset('images/logo.png') }}" alt="Logo">
         </div>
         <div class="nav-links">
             <a href="{{ url('/') }}">Home</a>
-            <a href="{{ url('/about') }}">About</a>
+            <a href="{{ url('/about') }}" class="active">About</a>
             <a href="{{ url('/catalog') }}">Catalog</a>
             <a href="{{ url('/contact') }}">Contact</a>
         </div>
         <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
     </nav>
 
-    <!-- HEADER ABOUT -->
     <header class="about-header">
         <a href="/" class="btn-back">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -41,21 +35,17 @@
         </div>
     </header>
 
-    <!-- KONTEN UTAMA -->
     <main class="about-main">
         
-        <!-- Galeri Gambar -->
         <section class="about-gallery">
             <img src="{{ asset('images/petani.png') }}" alt="Petani" class="img-small">
             <img src="{{ asset('images/hero-greenhouse.png') }}" alt="Greenhouse" class="img-large">
         </section>
 
-        <!-- Teks Deskripsi -->
         <p class="about-desc">
             Cilengko Orchid is a sanctuary for plant lovers and peace seekers alike. Nestled in a cool-breeze highland, we are dedicated to cultivating top-quality orchid species with utmost care.
         </p>
 
-        <!-- Visi & Misi -->
         <section class="vision-mission">
             <h2 class="vm-title">Our Vision<br>& Mission</h2>
             
@@ -86,12 +76,21 @@
                 <span class="stat-label">Sale</span>
             </div>
         </section>
-
-        <!-- Peta / Gambar Lebar -->
-        <img class="about-map" src="{{ asset('images/peta.png') }}" alt="Peta Jangkauan">
+        
+        <div class="about-map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.900895474794!2d109.24838027477473!3d-7.36500489264414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e655f74247feb13%3A0x38a6186b1dc42e69!2sCilengko%20Orchid!5e0!3m2!1sen!2sid!4v1796919602833!5m2!1sen!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                width="100%" 
+                height="651" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                class="about-map">
+            </iframe>
+            </div>
+    </main>
     </main>
 
-    <!-- FOOTER (Sama persis dengan Home) -->
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-brand">
@@ -137,6 +136,5 @@
             <p>&copy; 2026 Cilengko, All right reserved</p>
         </div>
     </footer>
-
 </body>
 </html>

@@ -1,5 +1,5 @@
 .catalog-header {
-    position: relative; /* Penting untuk posisi tombol back */
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -9,10 +9,9 @@
     margin: 0 auto;
 }
 
-/* Tombol Back */
 .btn-back {
     position: absolute;
-    left: 97px; /* Sejajar dengan padding kiri konten */
+    left: 97px;
     top: 100px;
     width: 70px;
     height: 70px;
@@ -35,7 +34,6 @@
     height: 28px;
 }
 
-/* Konten Header */
 .header-content {
     display: flex;
     flex-direction: column;
@@ -55,7 +53,6 @@
     color: var(--text-gray);
 }
 
-/* Search Bar */
 .catalog-header .search-bar {
     width: 100%;
     max-width: 848px;
@@ -67,6 +64,7 @@
     align-items: center;
     padding: 9px 9px 9px 30px;
     margin-top: 30px;
+    transition: border-color 0.3s;
 }
 
 .catalog-header .search-bar input {
@@ -74,7 +72,7 @@
     background: transparent;
     font-size: 22px;
     font-family: 'Google Sans Flex', sans-serif;
-    color: var(--text-gray);
+    color: var(--dark-bg);
     outline: none;
     width: 80%;
 }
@@ -98,7 +96,11 @@
     object-fit: contain;
 }
 
-/* --- Grid Katalog --- */
+.catalog-header .search-bar:focus-within {
+    outline: 2px solid var(--primary-green);
+}
+
+
 .catalog-main {
     max-width: 1733px;
     margin: 0 auto;
@@ -107,11 +109,10 @@
 
 .catalog-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 Kolom */
-    gap: 90px 33px; /* Jarak vertikal dan horizontal */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 90px 33px;
 }
 
-/* --- Kartu Produk --- */
 .catalog-card {
     display: flex;
     flex-direction: column;
@@ -153,7 +154,6 @@
     margin: 0;
 }
 
-/* Tombol "See more" */
 .btn-see-more {
     display: inline-flex;
     justify-content: center;
@@ -169,5 +169,6 @@
 }
 
 .btn-see-more:hover {
-    background: var(--light-gray);
+    background: var(--primary-green);
+    color: var(--white);
 }

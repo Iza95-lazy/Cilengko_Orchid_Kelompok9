@@ -4,17 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Phalaenopsis - Cilengko Orchid</title>
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- External CSS -->
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     <link rel="stylesheet" href="{{ asset('css/catalog-detail.css') }}">
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <nav class="navbar">
         <div class="nav-logo">
             <img src="{{ asset('images/logo.png') }}" alt="Logo">
@@ -28,7 +23,6 @@
         <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
     </nav>
 
-    <!-- HEADER DETAIL -->
     <header class="detail-header">
         <a href="{{ url('/catalog') }}" class="btn-back">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -40,16 +34,13 @@
         </div>
     </header>
 
-    <!-- KONTEN PRODUK (2 KOLOM) -->
     <main class="product-detail-main">
         <div class="product-split">
             
-            <!-- Sisi Kiri: Gambar -->
             <div class="product-image-container">
                 <img src="{{ asset('images/anggrek-putih.png') }}" alt="Anggrek Phalaenopsis putih">
             </div>
 
-            <!-- Sisi Kanan: Info & Aksi -->
             <div class="product-info-container">
                 <h2>Phalaenopsis, Classic White Elegance</h2>
                 <p class="product-desc">
@@ -67,16 +58,13 @@
         </div>
     </main>
 
-    <!-- SECTION TIPS & TRICK -->
     <section class="tips-trick-section">
         <div class="tips-trick-grid">
-            <!-- Tips -->
             <article class="info-box">
                 <h3>Tips</h3>
                 <p>Place your Phalaenopsis in bright, indirect light and water only when the potting mix feels slightly dry. Avoid letting excess water sit in the pot so the roots stay healthy and strong.</p>
             </article>
             
-            <!-- Trick -->
             <article class="info-box">
                 <h3>Trick</h3>
                 <p>For longer-lasting blooms, keep temperatures steady and away from direct air-conditioning drafts or harsh midday sun. After flowers fade, trim the spike properly to encourage a fresh growth cycle.</p>
@@ -84,7 +72,6 @@
         </div>
     </section>
 
-    <!-- SECTION STATISTIK -->
     <section class="stats-section">
         <div class="stats-container">
             <div class="stat-item">
@@ -102,7 +89,6 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-brand">
@@ -148,6 +134,5 @@
             <p>&copy; 2026 Cilengko, All right reserved</p>
         </div>
     </footer>
-
 </body>
 </html>

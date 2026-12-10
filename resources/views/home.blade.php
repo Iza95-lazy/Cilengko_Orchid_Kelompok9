@@ -4,19 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cilengko Orchid</title>
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- External CSS -->
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 </head>
 <body>
-    <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-logo">
             <img src="{{ asset('images/logo.png') }}" alt="Logo">
         </div>
         <div class="nav-links">
-            <a href="{{ url('/') }}" class="aktif">Home</a>
+            <a href="{{ url('/') }}" class="active">Home</a>
             <a href="{{ url('/about') }}">About</a>
             <a href="{{ url('/catalog') }}">Catalog</a>
             <a href="{{ url('/contact') }}">Contact</a>
@@ -24,7 +21,6 @@
         <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
     </nav>
 
-    <!-- Hero Section -->
     <header class="hero">
         <h1>Cilengko <span>Orchid</span></h1>
         <div class="search-bar">
@@ -34,15 +30,12 @@
             </div>
         </div>
         <div class="hero-image-wrapper">
-            <!-- Ganti dengan gambar greenhouse Anda -->
              <img src="{{ asset('images/hero-greenhouse.png') }}" alt="Greenhouse">
         </div>
     </header>
 
-    <!-- About Section -->
     <section class="about-section">
         <div class="about-image">
-            <!-- Ganti dengan gambar petani/grower -->
              <img src="{{ asset('images/petani.png') }}" alt="Petani">
         </div>
         <div class="about-content">
@@ -53,7 +46,6 @@
         </div>
     </section>
 
-    <!-- Catalog Section -->
     <section class="catalog-section">
         <div class="catalog-info">
             <span class="badge">Catalog</span>
@@ -81,7 +73,6 @@
         </div>
     </section>
 
-    <!-- Review Section -->
     <section class="review-section">
         <div class="reviews-list">
             <div class="review-card card-top">
@@ -139,7 +130,6 @@
         </div>
     </section>
 
-    <!-- FAQ Section -->
     <section class="faq-section">
         <div class="faq-info">
             <span class="badge">FAQ's</span>
@@ -194,15 +184,12 @@
         </div>
     </section>
 
-    <!-- Bottom Banner -->
     <section class="bottom-banner">
         <div class="banner-img">
-            <!-- Ganti dengan gambar petani di kebun -->
             <img src="{{ asset('images/petani-footer.png') }}" alt="Petani">
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-brand">
@@ -249,20 +236,17 @@
         </div>
     </footer>
 
-    <!-- Simple JS for FAQ Toggle -->
     <script>
         document.querySelectorAll('.faq-item').forEach(item => {
             item.addEventListener('click', () => {
                 const isActive = item.classList.contains('active');
                 
-                // Close all
                 document.querySelectorAll('.faq-item').forEach(i => {
                     i.classList.remove('active');
                     i.querySelector('.faq-icon').textContent = '+';
                     i.querySelector('.faq-answer').style.display = 'none';
                 });
 
-                // Open clicked if it wasn't active
                 if (!isActive) {
                     item.classList.add('active');
                     item.querySelector('.faq-icon').textContent = '−';

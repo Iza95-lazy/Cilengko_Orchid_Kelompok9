@@ -20,7 +20,7 @@ ul {
     list-style: none;
 }
 
-/* Variables */
+
 :root {
     --primary-green: #83C442;
     --dark-bg: #1E1E1E;
@@ -30,7 +30,7 @@ ul {
     --black: #000000;
 }
 
-/* --- Navbar --- */
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -103,7 +103,7 @@ ul {
     background: #333;
 }
 
-/* --- Hero Section --- */
+
 .hero {
     text-align: center;
     padding-top: 60px;
@@ -137,7 +137,7 @@ ul {
     color: transparent;
 }
 
-/* --- Search Bar --- */
+
 .search-bar {
     box-sizing: border-box;
     display: flex;
@@ -151,6 +151,7 @@ ul {
     border-radius: 100px;
     margin: 0 auto 60px;
     padding: 9px 9px 9px 46px;
+    transition: border-color 0.3s;
 }
 
 .search-bar input {
@@ -158,7 +159,7 @@ ul {
     background: transparent;
     font-size: 22px;
     font-family: 'Google Sans Flex';
-    color: var(--text-gray);
+    color: var(--dark-bg);
     outline: none;
     width: 80%;
 }
@@ -181,6 +182,11 @@ ul {
     height: 25px;
 }
 
+.search-bar:focus-within {
+    outline: 2px solid var(--primary-green);
+}
+
+
 .hero-image-wrapper {
     width: 100%;
     height: 500px;
@@ -196,7 +202,7 @@ ul {
     object-fit: cover;
 }
 
-/* --- About Section --- */
+
 .about-section {
     display: flex;
     justify-content: center;
@@ -232,13 +238,13 @@ ul {
     font-size: 26px;
     font-weight: 400;
     margin-bottom: 16px;
-    color: var(--primary-green); /* Warna teks tetap hijau */
+    color: var(--primary-green);
     
     position: relative;
-    background: linear-gradient(#fff, #fff) padding-box, /* Warna isi dalam (putih) */
-                linear-gradient(to left, rgba(131, 196, 66, 0.2), #83C442) border-box; /* Warna gradasi border */
-    border: 2px solid transparent; /* Border transparan sebagai 'jendela' */
-    border-radius: 100px; /* Pastikan border-radius tetap ada */
+    background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(to left, rgba(131, 196, 66, 0.2), #83C442) border-box;
+    border: 2px solid transparent;
+    border-radius: 100px;
 }
 
 .about-content h2 {
@@ -271,26 +277,26 @@ ul {
     background: #6da832;
 }
 
-/* --- Catalog Section --- */
+
 .catalog-section {
     display: flex;
-    justify-content: center; /* Menengahkan seluruh konten */
-    align-items: flex-start; /* Sejajar dari atas */
-    gap: 89px; /* Jarak dari Figma */
+    justify-content: center;
+    align-items: flex-start;
+    gap: 89px;
     padding: 100px 97px;
     background: var(--white);
-    max-width: 1733px; /* Lebar maksimal dari Figma */
-    margin: 0 auto; /* Agar ke tengah di layar lebar */
+    max-width: 1733px;
+    margin: 0 auto;
 }
 
-/* --- Kolom Kiri: Teks --- */
+
 .catalog-info {
-    width: 303px; /* Ukuran persis dari Figma */
+    width: 303px;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 22px; /* Jarak antar elemen dari Figma */
+    gap: 22px;
 }
 
 .catalog-info h2 {
@@ -309,37 +315,37 @@ ul {
     margin: 0;
 }
 
-/* Tombol "More" di kiri */
+
 .catalog-info .btn-primary {
-    margin-top: 70px; /* Menyesuaikan gap bawah dari Figma */
+    margin-top: 70px;
 }
 
-/* --- Kolom Kanan: Grid Gambar --- */
+
 .catalog-grid {
     display: flex;
-    gap: 24px; /* Jarak antar gambar dari Figma */
-    flex: 1; /* Mengisi sisa ruang */
+    gap: 24px;
+    flex: 1;
     justify-content: flex-start;
 }
 
 .catalog-card {
-    width: 366px; /* Lebar card dari Figma */
+    width: 366px;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: 19px; /* Jarak gambar ke teks dari Figma */
+    gap: 19px;
 }
 
-/* Kunci Utama: Memperbaiki Gambar */
+
 .catalog-card img {
     width: 366px;
-    height: 496px; /* Tinggi persis dari Figma */
-    object-fit: cover; /* Memastikan gambar tidak gepeng, tapi terpotong rapi */
-    border-radius: 26px; /* Sudut lengkung dari Figma */
+    height: 496px;
+    object-fit: cover;
+    border-radius: 26px;
     margin: 0;
 }
 
-/* Teks di bawah gambar */
+
 .catalog-card h3 {
     font-size: 34px;
     font-weight: 500;
@@ -356,51 +362,51 @@ ul {
     margin: 0;
 }
 
-/* --- Review Section --- */
+
 .review-section {
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* Sejajar dari atas */
-    gap: 100px; /* Jarak antara kiri dan kanan */
+    align-items: flex-start;
+    gap: 100px;
     padding: 100px 5%;
     background: var(--white);
 }
 
-/* Pembungkus Card Kiri */
+
 .reviews-list {
     position: relative;
     width: 100%;
-    max-width: 600px; /* Lebar area kiri */
-    height: 550px; /* Kunci tinggi agar form kanan tidak tertarik ke atas */
+    max-width: 600px;
+    height: 550px;
     flex-shrink: 0;
 }
 
-/* Desain Dasar Card */
+
 .review-card {
     background: var(--light-gray);
     padding: 30px;
     border-radius: 24px;
     width: 100%;
-    max-width: 480px; /* Lebar card dibuat lebih kecil dari pembungkus agar bisa digeser */
-    position: absolute; /* Agar bisa ditumpuk */
-    box-shadow: 0px 10px 30px rgba(30, 30, 30, 0.08); /* Shadow halus */
+    max-width: 480px;
+    position: absolute;
+    box-shadow: 0px 10px 30px rgba(30, 30, 30, 0.08);
 }
 
-/* --- Posisi Card 1 (Kiri Atas) --- */
+
 .review-card.card-top {
     top: 0;
     left: -100px;
     z-index: 1;
 }
 
-/* --- Posisi Card 2 (Kanan Bawah) --- */
+
 .review-card.card-bottom {
     top: 250px;
     left: 120px;
     z-index: 2;
 }
 
-/* Detail Isi Card */
+
 .review-header {
     display: flex;
     align-items: center;
@@ -445,7 +451,7 @@ ul {
     clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
 
-/* --- Sisi Kanan: Form Add Review --- */
+
 .review-form-container {
     background: var(--white);
     border: 1px solid #E5E5E5;
@@ -519,7 +525,7 @@ button.btn-primary {
     font-family: 'Google Sans Flex';
 }
 
-/* --- FAQ Section --- */
+
 .faq-section {
     display: flex;
     justify-content: space-between;
@@ -531,9 +537,9 @@ button.btn-primary {
     margin: 0 auto;
 }
 
-/* --- Kolom Kiri: Judul --- */
+
 .faq-info {
-    width: 468px; /* Ukuran dari Figma */
+    width: 468px;
     flex-shrink: 0;
 }
 
@@ -545,15 +551,15 @@ button.btn-primary {
     color: var(--dark-bg);
 }
 
-/* --- Kolom Kanan: List FAQ --- */
+
 .faq-list {
-    width: 1020px; /* Ukuran dari Figma */
+    width: 1020px;
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-/* Desain Item FAQ */
+
 .faq-item {
     background: var(--light-gray);
     border-radius: 20px;
@@ -562,7 +568,7 @@ button.btn-primary {
     transition: all 0.3s ease;
 }
 
-/* Header (Pertanyaan & Icon) */
+
 .faq-header {
     display: flex;
     justify-content: space-between;
@@ -578,7 +584,7 @@ button.btn-primary {
     margin: 0;
 }
 
-/* Icon Plus/Minus */
+
 .faq-icon {
     width: 40px;
     height: 40px;
@@ -592,17 +598,17 @@ button.btn-primary {
     transition: all 0.3s ease;
 }
 
-/* Jawaban */
+
 .faq-answer {
     margin-top: 22px;
     font-size: 24px;
     font-weight: 400;
     line-height: 1.55;
-    color: #6B756E; /* Warna abu kehijauan sesuai Figma */
-    display: none; /* Default sembunyi */
+    color: #6B756E;
+    display: none;
 }
 
-/* State Aktif (Terbuka) */
+
 .faq-item.active .faq-answer {
     display: block;
 }
@@ -613,7 +619,7 @@ button.btn-primary {
     border-color: var(--dark-bg);
 }
 
-/* --- Bottom Banner --- */
+
 .bottom-banner {
     padding: 80px 97px;
     background: var(--white);
@@ -632,7 +638,7 @@ button.btn-primary {
     object-fit: cover;
 }
 
-/* --- Footer --- */
+
 .footer {
     background: var(--light-gray);
     padding: 60px 97px 30px;

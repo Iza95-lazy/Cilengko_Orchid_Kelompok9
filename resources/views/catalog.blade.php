@@ -4,17 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catalog - Cilengko Orchid</title>
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- External CSS -->
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     <link rel="stylesheet" href="{{ asset('css/catalog.css') }}">
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <nav class="navbar">
         <div class="nav-logo">
             <img src="{{ asset('images/logo.png') }}" alt="Logo">
@@ -28,9 +23,7 @@
         <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
     </nav>
 
-    <!-- HEADER CATALOG -->
     <header class="catalog-header">
-        <!-- TOMBOL BACK -->
         <a href="/" class="btn-back" aria-label="Kembali ke Home">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
         </a>
@@ -40,7 +33,6 @@
             <h1>Grace in Every Petal</h1>
             <p>Discover the beauty ready to brighten your days</p>
 
-            <!-- Search Bar -->
             <div class="search-bar">
                 <input type="text" id="search-input" placeholder="Find your orchid" aria-label="Cari anggrek">
                 <div class="search-btn">
@@ -50,11 +42,9 @@
         </div>
     </header>
 
-    <!-- KONTEN UTAMA (GRID KATALOG) -->
     <main class="catalog-main">
         <div class="catalog-grid" id="catalog-grid">
             
-            <!-- Looping 9 Produk -->
             @for ($i = 0; $i < 9; $i++)
             <article class="catalog-card">
                 <div class="card-image">
@@ -71,7 +61,6 @@
         </div>
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-brand">
@@ -118,7 +107,6 @@
         </div>
     </footer>
 
-    <!-- Script Pencarian (Filter Kartu) -->
     <script>
         document.getElementById('search-input').addEventListener('input', function () {
             const kata = this.value.toLowerCase();
@@ -127,9 +115,9 @@
             cards.forEach(card => {
                 const text = card.textContent.toLowerCase();
                 if (text.includes(kata)) {
-                    card.style.display = 'flex'; // Tampilkan
+                    card.style.display = 'flex';
                 } else {
-                    card.style.display = 'none'; // Sembunyikan
+                    card.style.display = 'none';
                 }
             });
         });

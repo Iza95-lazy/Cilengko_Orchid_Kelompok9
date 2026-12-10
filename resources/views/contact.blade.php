@@ -4,17 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact - Cilengko Orchid</title>
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- External CSS -->
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     <link rel="stylesheet" href="{{ asset('css/contact.css') }}">
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <nav class="navbar">
         <div class="nav-logo">
             <img src="{{ asset('images/logo.png') }}" alt="Logo">
@@ -25,38 +20,33 @@
             <a href="/catalog">Catalog</a>
             <a href="/contact" class="active">Contact</a>
         </div>
-        <a href="{{ url('/partner') }}" class="btn-partner">Connect</a>
+        <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
     </nav>
 
-    <!-- HEADER CONTACT -->
     <header class="contact-header">
         <div class="header-content">
             <span class="badge">Get in Touch</span>
-            <h1>Phalaenopsis, Lorem<br>ipsum dolor</h1>
+            <h1>Let's Start a Conversation</h1>
             
-            <!-- Tombol Sosmed (Sesuai Gambar ada di bawah judul) -->
             <div class="social-buttons">
-                <a href="#" class="btn-social">Instagram</a>
-                <a href="#" class="btn-social">WhatsApp</a>
-                <a href="#" class="btn-social">LinkedIn</a>
-            </div>
+                <a href="https://www.instagram.com/d2ak_y.21/" class="btn-social" target="_blank" rel="noopener noreferrer"> Instagram </a>
+                <a href="https://wa.me/6281225555823" class="btn-social" target="_blank" rel="noopener noreferrer"> WhatsApp </a>
+                <a href="https://www.linkedin.com/in/kimhaerin/" class="btn-social" target="_blank" rel="noopener noreferrer"> LinkedIn </a>
+</div>
         </div>
     </header>
 
-    <!-- KONTEN UTAMA -->
     <main class="contact-main">
         <div class="contact-split">
             
-            <!-- Sisi Kiri: Foto Owner -->
             <div class="owner-section">
-                <img src="{{ asset('images/owner.jpg') }}" alt="Kim Haerin" class="owner-img">
+                <img src="{{ asset('images/haerin-hijau.png') }}" alt="Kim Haerin" class="owner-img">
                 <div class="owner-info">
-                    <h2>Kim Haerin</h2>
+                    <h2>Oso</h2>
                     <p>Owner, CV Cilengko Farm</p>
                 </div>
             </div>
 
-            <!-- Sisi Kanan: Form -->
             <div class="contact-form-section">
                 <h2>Send Message</h2>
                 
@@ -82,7 +72,6 @@
         </div>
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-brand">
@@ -129,7 +118,6 @@
         </div>
     </footer>
 
-    <!-- Script Form (Mailto) -->
     <script>
         document.getElementById('form-pesan').addEventListener('submit', function (e) {
             e.preventDefault();
@@ -141,6 +129,5 @@
                 + '&body=' + encodeURIComponent(pesan + '\n\n' + nama + ' (' + email + ')');
         });
     </script>
-
 </body>
 </html>
