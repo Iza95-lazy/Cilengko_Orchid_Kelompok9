@@ -4,50 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Become a Partner - Cilengko Orchid</title>
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- External CSS -->
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     <link rel="stylesheet" href="{{ asset('css/partner-register.css') }}">
 </head>
 <body>
-
-    <!-- Navbar (Sama dengan Home) -->
-    <nav class="navbar">
+    <nav class="navbar partner-navbar">
         <div class="nav-logo">
             <img src="{{ asset('images/logo.png') }}" alt="Logo">
         </div>
         <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="#">About</a>
-            <a href="#">Catalog</a>
-            <a href="#">Contact</a>
+            <a href="{{ url('/partner') }}" class="active">Home</a>
+            <a href="{{ url('/partner-product') }}">Product</a>
+            <a href="{{ url('/partner-contact') }}">Contact</a>
         </div>
-        <a href="/partner-login" class="btn-partner">Partner</a>
+        <a href="{{ url('/partner-login') }}" class="btn-partner">Login</a>
     </nav>
 
-    <!-- Konten Register -->
     <main class="register-page-wrapper">
         
-        <!-- Header Teks -->
         <header class="register-header">
             <span class="badge">Become a partner</span>
             <h1>Let’s grow together</h1>
             <p>Create your business account to apply for wholesale access.</p>
         </header>
 
-        <!-- Area Split Layout -->
         <div class="register-split">
-            
-            <!-- Sisi Kiri: Gambar & Info -->
             <div class="partner-story">
                 <img src="{{ asset('images/petani.png') }}" alt="Grower" class="story-img">
                 <h2 class="story-title">Rooted in care.<br>Growing with you.</h2>
                 <p class="story-desc">Join a community of businesses bringing beautiful orchids to more people.</p>
-                
-                <!-- Kotak Langkah-langkah -->
                 <div class="steps-box">
                     <h3>What happens next?</h3>
                     <ul class="steps-list">
@@ -59,30 +45,25 @@
                 </div>
             </div>
 
-            <!-- Sisi Kanan: Form Registrasi -->
             <div class="register-form-container">
                 <h2>Business details</h2>
                 
                 <form action="#" method="POST">
-                    <!-- Business Name -->
                     <div class="form-group">
                         <label>Business name <span class="required">*</span></label>
                         <input type="text" placeholder="Enter your business name" required>
                     </div>
 
-                    <!-- Full Name -->
                     <div class="form-group">
                         <label>Full name <span class="required">*</span></label>
                         <input type="text" placeholder="Enter the name of your contact person" required>
                     </div>
 
-                    <!-- Business Email -->
                     <div class="form-group">
                         <label>Business e-mail <span class="required">*</span></label>
                         <input type="email" placeholder="name@yourbusiness.com" required>
                     </div>
 
-                    <!-- Baris Ganda: WhatsApp & Business Type -->
                     <div class="form-row">
                         <div class="form-group">
                             <label>WhatsApp number <span class="required">*</span></label>
@@ -99,31 +80,26 @@
                         </div>
                     </div>
 
-                    <!-- Password -->
                     <div class="form-group">
                         <label>Password <span class="required">*</span></label>
                         <input type="password" placeholder="Create a password" required>
                         <small class="input-note">Use at least 8 characters, including letters and numbers.</small>
                     </div>
 
-                    <!-- Confirm Password -->
                     <div class="form-group">
                         <label>Confirm password <span class="required">*</span></label>
                         <input type="password" placeholder="Re-enter your password" required>
                     </div>
 
-                    <!-- Checkbox Terms -->
                     <div class="form-checkbox">
                         <input type="checkbox" id="terms" required>
                         <label for="terms">I agree to the Partner Terms and Privacy Policy.</label>
                     </div>
 
-                    <!-- Tombol Submit -->
                     <button type="submit" class="btn-primary">Submit application</button>
                     
                     <p class="submit-note">Your account will be reviewed before wholesale purchasing is activated.</p>
 
-                    <!-- Link Login -->
                     <div class="login-link">
                         <span>Already have an account?</span>
                         <a href="/partner-login">Login here</a>
@@ -133,7 +109,6 @@
         </div>
     </main>
 
-    <!-- Footer (Sama dengan Home) -->
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-brand">
@@ -179,6 +154,5 @@
             <p>&copy; 2026 Cilengko, All right reserved</p>
         </div>
     </footer>
-
 </body>
 </html>

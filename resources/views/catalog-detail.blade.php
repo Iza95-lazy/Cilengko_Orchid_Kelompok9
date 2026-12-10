@@ -1,28 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Phalaenopsis - Cilengko Orchid</title>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/catalog-detail.css') }}">
-</head>
-<body>
+@extends('layouts.app2')
 
-    <nav class="navbar">
-        <div class="nav-logo">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo">
-        </div>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/about">About</a>
-            <a href="/catalog" class="active">Catalog</a>
-            <a href="/contact">Contact</a>
-        </div>
-        <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
-    </nav>
+@section('title', 'Detail Phalaenopsis - Cilengko Orchid')
 
+@section('content')
     <header class="detail-header">
         <a href="{{ url('/catalog') }}" class="btn-back">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -36,7 +16,6 @@
 
     <main class="product-detail-main">
         <div class="product-split">
-            
             <div class="product-image-container">
                 <img src="{{ asset('images/anggrek-putih.png') }}" alt="Anggrek Phalaenopsis putih">
             </div>
@@ -88,51 +67,4 @@
             </div>
         </div>
     </section>
-
-    <footer class="footer">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <div class="footer-logo">
-                    <img src="{{ asset('images/Logo.png') }}" alt="Logo">
-                </div>
-                <div class="footer-socials">
-                    <a href="#"><img src="{{ asset('images/LinkedInLogo.png') }}" alt="LinkedIn"></a>
-                    <a href="#"><img src="{{ asset('images/InstagramLogo.png') }}" alt="Instagram"></a>
-                    <a href="#"><img src="{{ asset('images/XLogo.png') }}" alt="Twitter"></a>
-                    <a href="#"><img src="{{ asset('images/TikTokLogo.png') }}" alt="TikTok"></a>
-                </div>
-            </div>
-            <div class="footer-links">
-                <div class="footer-col">
-                    <h4>Links</h4>
-                    <ul>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/about">About</a></li>
-                        <li><a href="/catalog">Catalog</a></li>
-                        <li><a href="/contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Find</h4>
-                    <ul>
-                        <li><a href="#">Shopee</a></li>
-                        <li><a href="#">Tiktok</a></li>
-                        <li><a href="#">Instagram</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li><a href="#">1-23-4 Sakura, Shibuya-ku,<br>Tokyo 150-0002, Japan</a></li>
-                        <li><a href="#">CilengkoOrchid@gmail.com</a></li>
-                        <li><a href="#">+971 4 888 8888</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Cilengko, All right reserved</p>
-        </div>
-    </footer>
-</body>
-</html>
+@endsection

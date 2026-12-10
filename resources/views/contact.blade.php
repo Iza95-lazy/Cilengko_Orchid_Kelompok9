@@ -1,28 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Cilengko Orchid</title>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/contact.css') }}">
-</head>
-<body>
+@extends('layouts.app2')
 
-    <nav class="navbar">
-        <div class="nav-logo">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo">
-        </div>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/about">About</a>
-            <a href="/catalog">Catalog</a>
-            <a href="/contact" class="active">Contact</a>
-        </div>
-        <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
-    </nav>
+@section('title', 'Contact - Cilengko Orchid')
 
+@section('content')
     <header class="contact-header">
         <div class="header-content">
             <span class="badge">Get in Touch</span>
@@ -32,13 +12,12 @@
                 <a href="https://www.instagram.com/d2ak_y.21/" class="btn-social" target="_blank" rel="noopener noreferrer"> Instagram </a>
                 <a href="https://wa.me/6281225555823" class="btn-social" target="_blank" rel="noopener noreferrer"> WhatsApp </a>
                 <a href="https://www.linkedin.com/in/kimhaerin/" class="btn-social" target="_blank" rel="noopener noreferrer"> LinkedIn </a>
-</div>
+            </div>
         </div>
     </header>
 
     <main class="contact-main">
         <div class="contact-split">
-            
             <div class="owner-section">
                 <img src="{{ asset('images/haerin-hijau.png') }}" alt="Kim Haerin" class="owner-img">
                 <div class="owner-info">
@@ -71,53 +50,9 @@
             </div>
         </div>
     </main>
+@endsection
 
-    <footer class="footer">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <div class="footer-logo">
-                    <img src="{{ asset('images/Logo.png') }}" alt="Logo">
-                </div>
-                <div class="footer-socials">
-                    <a href="#"><img src="{{ asset('images/LinkedInLogo.png') }}" alt="LinkedIn"></a>
-                    <a href="#"><img src="{{ asset('images/InstagramLogo.png') }}" alt="Instagram"></a>
-                    <a href="#"><img src="{{ asset('images/XLogo.png') }}" alt="Twitter"></a>
-                    <a href="#"><img src="{{ asset('images/TikTokLogo.png') }}" alt="TikTok"></a>
-                </div>
-            </div>
-            <div class="footer-links">
-                <div class="footer-col">
-                    <h4>Links</h4>
-                    <ul>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/about">About</a></li>
-                        <li><a href="/catalog">Catalog</a></li>
-                        <li><a href="/contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Find</h4>
-                    <ul>
-                        <li><a href="#">Shopee</a></li>
-                        <li><a href="#">Tiktok</a></li>
-                        <li><a href="#">Instagram</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li><a href="#">1-23-4 Sakura, Shibuya-ku,<br>Tokyo 150-0002, Japan</a></li>
-                        <li><a href="#">CilengkoOrchid@gmail.com</a></li>
-                        <li><a href="#">+971 4 888 8888</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Cilengko, All right reserved</p>
-        </div>
-    </footer>
-
+@push('scripts')
     <script>
         document.getElementById('form-pesan').addEventListener('submit', function (e) {
             e.preventDefault();
@@ -129,5 +64,4 @@
                 + '&body=' + encodeURIComponent(pesan + '\n\n' + nama + ' (' + email + ')');
         });
     </script>
-</body>
-</html>
+@endpush

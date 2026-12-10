@@ -4,62 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wholesale Product - Cilengko Orchid</title>
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- External CSS -->
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     <link rel="stylesheet" href="{{ asset('css/partner-product.css') }}">
 </head>
 <body>
-
-    <!-- Navbar -->
-    <nav class="navbar">
+    <nav class="navbar partner-navbar">
         <div class="nav-logo">
             <img src="{{ asset('images/logo.png') }}" alt="Logo">
         </div>
         <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="#">About</a>
-            <a href="#" class="active">Catalog</a> <!-- Catalog aktif sesuai Figma -->
-            <a href="#">Contact</a>
+            <a href="{{ url('/partner') }}">Home</a>
+            <a href="{{ url('/partner-product') }}" class="active">Product</a>
+            <a href="{{ url('/partner-contact') }}">Contact</a>
         </div>
-        <a href="/partner-login" class="btn-partner">Partner account</a>
+        <a href="{{ url('/partner-login') }}" class="btn-partner">Login</a>
     </nav>
 
-    <!-- Product Header -->
     <header class="product-header">
         <span class="badge">Phalaenopsis</span>
         <h1>Phalaenopsis White</h1>
         <p>Carefully grown orchids for your next collection.</p>
         
-        <!-- Info Partner & Cart -->
         <div class="partner-top-info">
             <span class="verified-text">Verified partner · Wholesale access</span>
             <a href="#" class="btn-cart">Cart (2)</a>
         </div>
     </header>
 
-    <!-- Main Product Content -->
     <main class="product-main">
         <div class="product-split">
             
-            <!-- Sisi Kiri: Gambar & Info -->
             <div class="product-photo-section">
                 <img src="{{ asset('images/anggrek-putih.png') }}" alt="Phalaenopsis White" class="main-product-img">
                 
                 <h2>Grace in Every Petal</h2>
                 <p class="product-desc">White Phalaenopsis orchids, nurtured in our highland greenhouse and selected for your store.</p>
                 
-                <!-- Kotak Persiapan Tanaman -->
                 <div class="prep-box">
                     <h3>Prepared with care</h3>
                     <p>Plants are checked and packed for wholesale delivery. Our team confirms stock and dispatch details with you.</p>
                 </div>
             </div>
 
-            <!-- Sisi Kanan: Opsi Pembelian -->
             <div class="product-purchase-section">
                 <h2>Phalaenopsis White</h2>
                 <span class="sku-text">CO-PH-001 · Available stock: 100 pots</span>
@@ -70,7 +57,6 @@
                 </div>
                 <p class="price-note">Partner price for 50–99 pots</p>
                 
-                <!-- Tabel Harga Grosir -->
                 <div class="price-tiers-box">
                     <div class="tier-row">
                         <span>20–49 pots</span>
@@ -88,7 +74,6 @@
                     </div>
                 </div>
 
-                <!-- Pemilih Kuantitas -->
                 <h3 class="qty-label">Quantity</h3>
                 <div class="qty-selector-row">
                     <div class="qty-box">
@@ -99,13 +84,11 @@
                     <p class="qty-note">Minimum 20 pots<br>Order in multiples of 10</p>
                 </div>
 
-                <!-- Subtotal -->
                 <div class="subtotal-row">
                     <span>Subtotal</span>
                     <span class="subtotal-amount">Rp4.000.000</span>
                 </div>
 
-                <!-- Tombol Aksi -->
                 <div class="purchase-actions">
                     <button type="submit" class="btn-add-cart">Add to cart</button>
                     <button type="submit" class="btn-buy-now">Buy now</button>
@@ -114,7 +97,6 @@
         </div>
     </main>
 
-    <!-- Info Tambahan (Care & Delivery) -->
     <section class="product-info-extra">
         <div class="info-card">
             <h3>Care tips</h3>
@@ -126,7 +108,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-brand">
@@ -172,6 +153,5 @@
             <p>&copy; 2026 Cilengko, All right reserved</p>
         </div>
     </footer>
-
 </body>
 </html>

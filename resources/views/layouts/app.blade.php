@@ -32,6 +32,7 @@
                 <a href="#catalog" class="navbar__link">Catalog</a>
                 <a href="#contact" class="navbar__link">Contact</a>
             </nav>
+            
 
             <div>
                 <a href="{{ url('/partner-login') }}" class="btn btn--dark">Login</a>

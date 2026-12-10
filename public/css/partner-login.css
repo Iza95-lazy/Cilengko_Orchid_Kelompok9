@@ -1,6 +1,43 @@
-/* =========================================
-   PARTNER LOGIN PAGE STYLES
-   ========================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 51px;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar > .btn-partner,
+.navbar > a:last-child {
+    min-width: 140px; 
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-logo {
+    flex-shrink: 0;
+}
+.nav-links {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center; /* Ini yang bikin menu di tengah stabil */
+}
+
+.btn-partner {
+    background: var(--dark-bg);
+    color: var(--white);
+    padding: 22px 40px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 20px;
+    transition: 0.3s;
+    white-space: nowrap; /* Mencegah teks turun ke bawah */
+}
+
 
 .login-page-wrapper {
     padding: 60px 5% 100px;
@@ -8,7 +45,6 @@
     margin: 0 auto;
 }
 
-/* Header Teks */
 .login-header {
     text-align: center;
     display: flex;
@@ -30,7 +66,6 @@
     color: var(--text-gray);
 }
 
-/* Split Layout (Kiri & Kanan) */
 .login-split {
     display: flex;
     justify-content: center;
@@ -38,7 +73,7 @@
     gap: 130px;
 }
 
-/* --- Sisi Kiri: Cerita Partner --- */
+
 .partner-story {
     width: 100%;
     max-width: 630px;
@@ -67,7 +102,7 @@
     line-height: 1.4;
 }
 
-/* --- Sisi Kanan: Form Login --- */
+
 .login-form-container {
     width: 100%;
     max-width: 779px;
@@ -83,7 +118,7 @@
     color: var(--dark-bg);
 }
 
-/* Form Elements */
+
 .login-form-container form {
     display: flex;
     flex-direction: column;
@@ -102,7 +137,7 @@
 }
 
 .required {
-    color: red; /* Atau hijau sesuai selera */
+    color: red;
 }
 
 .login-form-container input[type="email"],
@@ -123,7 +158,7 @@
     color: var(--text-gray);
 }
 
-/* Opsi Ingat Saya */
+
 .login-options {
     display: flex;
     justify-content: space-between;
@@ -153,7 +188,7 @@
     color: var(--primary-green);
 }
 
-/* Tombol Submit */
+
 .login-form-container .btn-primary {
     border: none;
     cursor: pointer;
@@ -161,7 +196,7 @@
     margin-top: 10px;
 }
 
-/* Link Daftar */
+
 .register-link {
     display: flex;
     gap: 8px;
@@ -177,7 +212,7 @@
     font-weight: 500;
 }
 
-/* Kotak Info */
+
 .info-box {
     background: var(--light-gray);
     padding: 30px;
@@ -196,48 +231,4 @@
     font-size: 24px;
     color: var(--text-gray);
     line-height: 1.25;
-}
-
-
-/* =========================================
-   RESPONSIVE PARTNER LOGIN
-   ========================================= */
-@media (max-width: 1400px) {
-    .login-split {
-        flex-direction: column;
-        align-items: center;
-        gap: 60px;
-    }
-
-    .login-header h1 { font-size: 40px; }
-    .login-header p { font-size: 20px; }
-
-    .story-img { height: 400px; }
-
-    .login-form-container h2 { font-size: 40px; }
-    
-    .login-form-container label,
-    .login-form-container input[type="email"],
-    .login-form-container input[type="password"] {
-        font-size: 20px;
-    }
-    
-    .login-form-container input[type="email"],
-    .login-form-container input[type="password"] {
-        height: 60px;
-    }
-
-    .info-box h4 { font-size: 24px; }
-    .info-box p { font-size: 18px; }
-}
-
-@media (max-width: 768px) {
-    .login-header { margin-bottom: 40px; }
-    
-    .register-link,
-    .login-options {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
 }

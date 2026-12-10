@@ -4,32 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Partner Login - Cilengko Orchid</title>
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- External CSS -->
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     <link rel="stylesheet" href="{{ asset('css/partner-login.css') }}">
 </head>
 <body>
-
-    <!-- Navbar -->
-    <nav class="navbar">
+    <nav class="navbar partner-navbar">
         <div class="nav-logo">
             <img src="{{ asset('images/logo.png') }}" alt="Logo">
         </div>
         <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="#">About</a>
-            <a href="#">Catalog</a>
-            <a href="#">Contact</a>
+            <a href="{{ url('/partner') }}" class="active">Home</a>
+            <a href="{{ url('/partner-product') }}">Product</a>
+            <a href="{{ url('/partner-contact') }}">Contact</a>
         </div>
-        <!-- Tombol Partner aktif -->
-        <a href="/partner-register" class="btn-partner">Register</a>
+        <a href="{{ url('/partner-register') }}" class="btn-partner">Register</a>
     </nav>
 
-    <!-- Konten Login -->
     <main class="login-page-wrapper">
         
         <header class="login-header">
@@ -40,14 +31,12 @@
 
         <div class="login-split">
             
-            <!-- Sisi Kiri: Gambar & Teks -->
             <div class="partner-story">
                 <img src="{{ asset('images/petani.png') }}" alt="Petani" class="story-img">
                 <h2>A place for your business to bloom</h2>
                 <p>Your next collection starts here. Discover carefully grown orchids and pricing for your business.</p>
             </div>
 
-            <!-- Sisi Kanan: Form -->
             <div class="login-form-container">
                 <h2>Login</h2>
                 
@@ -75,7 +64,7 @@
 
                 <div class="register-link">
                     <span>Not a partner yet?</span>
-                    <a href="#">Register here</a>
+                    <a href="partner-register">Register here</a>
                 </div>
 
                 <div class="info-box">
@@ -86,7 +75,6 @@
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-brand">
@@ -132,6 +120,5 @@
             <p>&copy; 2026 Cilengko, All right reserved</p>
         </div>
     </footer>
-
 </body>
-</html>
+</html> 

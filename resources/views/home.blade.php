@@ -1,26 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cilengko Orchid</title>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
-</head>
-<body>
-    <nav class="navbar">
-        <div class="nav-logo">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo">
-        </div>
-        <div class="nav-links">
-            <a href="{{ url('/') }}" class="active">Home</a>
-            <a href="{{ url('/about') }}">About</a>
-            <a href="{{ url('/catalog') }}">Catalog</a>
-            <a href="{{ url('/contact') }}">Contact</a>
-        </div>
-        <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
-    </nav>
+@extends('layouts.app2')
 
+@section('title', 'Home - Cilengko Orchid')
+
+@section('content')
     <header class="hero">
         <h1>Cilengko <span>Orchid</span></h1>
         <div class="search-bar">
@@ -42,7 +24,7 @@
             <span class="badge">About</span>
             <h2>Expertly nurtured by seasoned growers</h2>
             <p>Cilengko Orchid is a sanctuary for plant lovers and peace seekers alike. Nestled in a cool-breeze highland, we are dedicated to cultivating top-quality orchid species with utmost care.</p>
-            <a href="#" class="btn-primary">More</a>
+            <a href="{{ url('/about') }}" class="btn-primary">More</a>
         </div>
     </section>
 
@@ -51,7 +33,7 @@
             <span class="badge">Catalog</span>
             <h2>Grace in<br>Every Petal</h2>
             <p>Discover the beauty ready to brighten your days</p>
-            <a href="#" class="btn-primary">More</a>
+            <a href="{{ url('/catalog') }}" class="btn-primary">More</a>
         </div>
         
         <div class="catalog-grid">
@@ -125,7 +107,7 @@
                         <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
                     </div>
                 </div>
-                <a href="#" class="btn-primary">Submit</a>
+                <button type="submit" class="btn-primary" style="border: none; cursor: pointer;">Submit</button>
             </form>
         </div>
     </section>
@@ -139,7 +121,7 @@
             <div class="faq-item active">
                 <div class="faq-header">
                     <h3>Apakah bisa membeli langsung di website?</h3>
-                    <div class="faq-icon">-</div>
+                    <div class="faq-icon">−</div>
                 </div>
                 <div class="faq-answer">
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
@@ -189,53 +171,9 @@
             <img src="{{ asset('images/petani-footer.png') }}" alt="Petani">
         </div>
     </section>
+@endsection
 
-    <footer class="footer">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <div class="footer-logo">
-                    <img src="{{ asset('images/Logo.png') }}" alt="Logo">
-                </div>
-                <div class="footer-socials">
-                    <a href="#"><img src="{{ asset('images/LinkedInLogo.png') }}" alt="LinkedIn"></a>
-                    <a href="#"><img src="{{ asset('images/InstagramLogo.png') }}" alt="Instagram"></a>
-                    <a href="#"><img src="{{ asset('images/XLogo.png') }}" alt="Twitter"></a>
-                    <a href="#"><img src="{{ asset('images/TikTokLogo.png') }}" alt="TikTok"></a>
-                </div>
-            </div>
-            <div class="footer-links">
-                <div class="footer-col">
-                    <h4>Menu</h4>
-                    <ul>
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">About</a></li>
-                        <li><a href="#">Catalog</a></li>
-                        <li><a href="#">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Find</h4>
-                    <ul>
-                        <li><a href="#">Shopee</a></li>
-                        <li><a href="#">Tiktok</a></li>
-                        <li><a href="#">Instagram</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li><a href="#">1-23-4 Sakura, Shibuya-ku,<br>Tokyo 150-0002, Japan</a></li>
-                        <li><a href="#">CilengkoOrchid@gmail.com</a></li>
-                        <li><a href="#">+971 4 888 8888</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Cilengko, All right reserved</p>
-        </div>
-    </footer>
-
+@push('scripts')
     <script>
         document.querySelectorAll('.faq-item').forEach(item => {
             item.addEventListener('click', () => {
@@ -255,5 +193,4 @@
             });
         });
     </script>
-</body>
-</html>
+@endpush
