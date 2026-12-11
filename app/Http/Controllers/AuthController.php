@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Partner;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,9 +16,6 @@ class AuthController extends Controller
     public function showLogin(): View
     {
         return view('partner-login');
-        
-        // Menampilkan halaman login
-        return view('partner.partner-login'); 
 
     }
     
@@ -56,8 +54,11 @@ class AuthController extends Controller
     public function register(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'name' => ['required', 'max:120'],
+            'business_name' => ['required', 'max:150'],
+            'name' => ['required', 'max:120'], 
             'email' => ['required', 'email', 'max:150', 'unique:users,email'],
+            'whatsapp_number' => ['required', 'max:20'],
+            'business_type' => ['required'],
             'password' => ['required', 'confirmed', Password::min(8)],
         ]);
 
@@ -65,8 +66,17 @@ class AuthController extends Controller
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
-            'role' => 'partner', // Daftar otomatis jadi partner
+            'role' => 'partner',
         ]);
+
+        Partner::create([
+        'nama_partner' => $data['business_name'],
+        'email' => $data['email'],
+        'no_telepon' => $data['whatsapp_number'],
+        'alamat' => '-', 
+        'logo' => '-',
+        ]);
+
 
         Auth::login($user);
         $request->session()->regenerate();

@@ -12,9 +12,9 @@
         <div class="stepper">
             <span>01 Cart</span>
             <span class="stepper__divider"></span>
-            <span class="stepper__item--active">02 Checkout</span>
+            <span>02 Checkout</span>
             <span class="stepper__divider"></span>
-            <span>03 Payment</span>
+            <span class="stepper__item--active">03 Payment</span>
         </div>
     </div>
 

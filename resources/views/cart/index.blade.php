@@ -66,7 +66,7 @@
             </div>
 
             <div style="margin-top: 32px;">
-                <a href="{{ url('/catalog') }}" class="btn btn--dark">Continue shopping</a>
+                <a href="{{ url('/partner-product') }}" class="btn btn--dark">Continue shopping</a>
             </div>
         </div>
 
@@ -97,7 +97,7 @@
 
                 <p class="summary-note">Delivery costs will be added after you confirm your address.</p>
 
-                <a href="{{ url('/checkout') }}" class="btn btn--green" style="display:block; text-align:center;">Continue to checkout</a>
+                <a href="{{ url('/partner/checkout') }}" class="btn btn--green" style="display:block; text-align:center;">Continue to checkout</a>
             </div>
 
             <div class="summary-card" style="margin-top: 24px; background: #fff; border: 1px solid #E5E7EB;">
@@ -108,4 +108,32 @@
 
     </div>
 </div>
+@endsection
+@section('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Logika untuk tombol + dan -
+        const plusBtns = document.querySelectorAll('.cart-item__qty-btn:nth-child(3)');
+        const minusBtns = document.querySelectorAll('.cart-item__qty-btn:nth-child(1)');
+        const inputs = document.querySelectorAll('.cart-item__qty-input');
+
+        // Tambah stok
+        plusBtns.forEach((btn, index) => {
+            btn.addEventListener('click', function() {
+                let currentVal = parseInt(inputs[index].value);
+                inputs[index].value = currentVal + 10; // Tambah per 10 sesuai desain
+            });
+        });
+
+        // Kurangi stok
+        minusBtns.forEach((btn, index) => {
+            btn.addEventListener('click', function() {
+                let currentVal = parseInt(inputs[index].value);
+                if (currentVal > 20) { // Minimal 20
+                    inputs[index].value = currentVal - 10;
+                }
+            });
+        });
+    });
+</script>
 @endsection
