@@ -28,8 +28,7 @@
 
             <nav class="navbar__menu">
                 <a href="{{ url('/') }}" class="navbar__link">Home</a>
-                <a href="#about" class="navbar__link">About</a>
-                <a href="#catalog" class="navbar__link">Catalog</a>
+                <a href="/partner-product" class="navbar__link">Catalog</a>
                 <a href="#contact" class="navbar__link">Contact</a>
             </nav>
             

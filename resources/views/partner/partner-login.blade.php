@@ -40,19 +40,25 @@
             <div class="login-form-container">
                 <h2>Login</h2>
                 
-                <form action="#" method="POST">
+                <form action="{{ url('/partner-login') }}" method="POST">
+                    @csrf
+                    @if ($errors->any())
+                        <div style="color: red; margin-bottom: 15px; font-size: 14px;">
+                            {{ $errors->first() }}
+                        </div>
+                    @endif
                     <div class="form-group">
                         <label>Business e-mail <span class="required">*</span></label>
-                        <input type="email" placeholder="Enter your business e-mail" required>
+                        <input type="email" name="email" placeholder="Enter your business e-mail" required>
                     </div>
 
                     <div class="form-group">
                         <label>Password <span class="required">*</span></label>
-                        <input type="password" placeholder="Enter your password" required>
+                        <input type="password" name="password" placeholder="Enter your password" required>
                     </div>
 
                     <div class="login-options">
-                        <label class="remember-me">
+                        <label class="remember-me" name="remember">
                             <input type="checkbox">
                             <span>Remember me</span>
                         </label>
