@@ -1,4 +1,4 @@
-@extends('layouts.app2')
+@extends('layouts.user')
 
 @section('title', 'Detail Phalaenopsis - Cilengko Orchid')
 

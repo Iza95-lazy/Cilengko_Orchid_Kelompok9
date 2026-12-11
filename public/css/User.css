@@ -32,6 +32,7 @@ ul {
     --black: #000000;
 }
 
+/* Navbar */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -197,6 +198,7 @@ ul {
     height: 100%;
     object-fit: cover;
 }
+
 
 .about-section {
     display: flex;

@@ -6,21 +6,22 @@ use Illuminate\Http\Request;
 
 class PartnerController extends Controller
 {
-    /**
-     * Menampilkan halaman form checkout (pengiriman)
-     */
-    public function checkout()
+    public function showLogin()
     {
-        // Mengarahkan ke file resources/views/partner/checkout.blade.php
-        return view('partner.checkout');
+        return view('partner-login');
     }
 
-    /**
-     * Menampilkan halaman instruksi pembayaran
-     */
-    public function payment()
+    public function login(Request $request)
     {
-        // Mengarahkan ke file resources/views/partner/payment.blade.php
-        return view('partner.payment');
+        $credentials = $request->validate([
+            'email'    => 'required|email',
+            'password' => 'required',
+        ]);
+
+        if (auth()->attempt($credentials)) {
+            return redirect()->intended('/partner/dashboard');
+        }
+
+        return back()->withErrors(['email' => 'Invalid credentials']);
     }
 }
