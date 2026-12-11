@@ -15,6 +15,10 @@ class AuthController extends Controller
     public function showLogin(): View
     {
         return view('partner-login');
+        
+        // Menampilkan halaman login
+        return view('partner.partner-login'); 
+
     }
     
     public function login(Request $request): RedirectResponse
@@ -33,6 +37,10 @@ class AuthController extends Controller
         // Jika yang login adalah partner, arahkan ke keranjang atau landing partner
         if ($request->user()->role === 'partner') {
             return redirect()->intended(route('cart.index')); // mengarahkan ke halaman keranjang partner
+        }
+
+        if ($request->user()->role === 'admin') {
+            return redirect()->intended(route('admin.dashboard')); 
         }
 
         // Jika admin/biasa, kembalikan ke home

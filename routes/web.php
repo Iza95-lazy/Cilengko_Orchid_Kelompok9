@@ -13,15 +13,19 @@ Route::get('/', [HomeController::class, 'index']);
 
 // Halaman Partner Login
 Route::get('/partner-login', function () {
-    return view('partner-login');
+    return view('partner.partner-login');
 });
 
 Route::get('/partner-register', function () {
-    return view('partner-register');
+    return view('partner.partner-register');
 });
 
 Route::get('/partner-product', function () {
     return view('partner-product');
+});
+
+Route::get('/partner-contact', function () {
+    return view('partner-contact');
 });
 
 // Halaman Partner (Landing Page Partner)
@@ -53,7 +57,7 @@ Route::get('/payment', function () {
 
 // Halaman Admin Dashboard
 Route::get('/admin', [AdminController::class, 'dashboard'])->name('admin.dashboard');
-Route::redirect('/admin/dashboard', '/admin');
+// Route::redirect('/admin/dashboard', '/admin');
 
 // route untuk halaman keranjang
 Route::middleware(['auth', 'role:partner'])->group(function () {
@@ -61,10 +65,13 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::post('/keranjang/{product}', [PartnerCartController::class, 'store'])->name('cart.store');
     Route::patch('/keranjang/{product}', [PartnerCartController::class, 'update'])->name('cart.update');
     Route::delete('/keranjang/{product}', [PartnerCartController::class, 'destroy'])->name('cart.destroy');
-     // Halaman Checkout (Form Pengiriman)
     Route::get('/partner/checkout', [PartnerController::class, 'checkout'])->name('checkout');
-    // Halaman Pembayaran (Payment Pending)
     Route::get('/payment', [PartnerController::class, 'payment'])->name('payment');
+});
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/admin', [AdminController::class, 'dashboard']);
 });
 
 // Halaman About

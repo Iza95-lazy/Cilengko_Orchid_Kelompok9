@@ -1,5 +1,5 @@
 /* =========================================
-   GLOBAL & RESET (dari home.css)
+   GLOBAL & RESET
    ========================================= */
 * {
     margin: 0;
@@ -33,6 +33,91 @@ ul {
 }
 
 /* =========================================
+   SHARED UTILITIES
+   ========================================= */
+.container {
+    width: 100%;
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 94.5px;
+}
+
+.badge, .hero__badge {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 100px;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 16px;
+    color: var(--primary-green);
+    position: relative;
+    background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(to left, rgba(131, 196, 66, 0.2), #83C442) border-box;
+    border: 2px solid transparent;
+}
+
+.badge--green {
+    color: var(--primary-green);
+}
+
+.btn-primary {
+    background: var(--primary-green);
+    color: var(--white);
+    padding: 20px 49px;
+    border-radius: 100px;
+    font-size: 26px;
+    font-weight: 700;
+    display: inline-block;
+    transition: 0.3s;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.btn-primary:hover {
+    background: #6fa936;
+}
+
+.btn-back {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    height: 70px;
+    background: var(--light-gray);
+    border-radius: 50%;
+    transition: background 0.3s ease;
+    z-index: 10;
+}
+
+.btn-back:hover {
+    background: #e0e0e0;
+}
+
+/* Form Global */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-row {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.required {
+    color: red;
+}
+
+/* =========================================
    NAVBAR
    ========================================= */
 .navbar {
@@ -46,12 +131,22 @@ ul {
     z-index: 1000;
 }
 
+.navbar > .btn-partner,
+.navbar > a:last-child {
+    min-width: 140px; 
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .nav-logo {
     display: flex;
     align-items: center;
     gap: 10px;
     font-size: 36px;
     font-weight: 500;
+    flex-shrink: 0;
 }
 
 .logo-icon {
@@ -72,7 +167,9 @@ ul {
 }
 
 .nav-links {
+    flex-grow: 1;
     display: flex;
+    justify-content: center;
     gap: 12px;
 }
 
@@ -107,19 +204,9 @@ ul {
     background: #333;
 }
 
-
 /* =========================================
-   PARTNER PAGE
+   PARTNER PAGE (Landing)
    ========================================= */
-
-/* ---------- Shared ---------- */
-.container {
-    width: 100%;
-    max-width: 1728px;
-    margin: 0 auto;
-    padding: 0 94.5px;
-}
-
 .section {
     padding: 80px 0;
 }
@@ -173,13 +260,15 @@ ul {
     color: var(--white);
 }
 
-/* ---------- 2. HERO ---------- */
+/* Hero */
 .hero {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 125px 94.5px 75px;
-    background: #FFFFFF;
+    text-align: center;
+    padding: 100px 5% 60px;
+    max-width: 1733px;
+    margin: 0 auto;
 }
 
 .hero__inner {
@@ -189,21 +278,6 @@ ul {
     gap: 22px;
     text-align: center;
     width: 100%;
-}
-
-.hero__badge {
-    display: inline-block;
-    padding: 12px 30px;
-    border-radius: 100px;
-    font-size: 26px;
-    font-weight: 400;
-    margin-bottom: 16px;
-    color: var(--primary-green);
-    position: relative;
-    background: linear-gradient(#fff, #fff) padding-box,
-                linear-gradient(to left, rgba(131, 196, 66, 0.2), #83C442) border-box;
-    border: 2px solid transparent;
-    border-radius: 100px;
 }
 
 .hero__title {
@@ -240,40 +314,6 @@ ul {
     object-fit: cover;
 }
 
-/* ---------- 3. BENEFITS ---------- */
-.benefits__grid {
-    display: flex;
-    gap: 19px;
-}
-
-.benefit-card {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    padding: 50px 40px;
-    min-height: 285px;
-    background: var(--light-gray);
-    border-radius: 30px;
-}
-
-.benefit-card__title {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-weight: 500;
-    font-size: 36px;
-    line-height: 39px;
-    color: var(--dark-bg);
-}
-
-.benefit-card__desc {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-weight: 400;
-    font-size: 26px;
-    line-height: 33px;
-    color: var(--dark-bg);
-}
-
-/* ---------- 4. CATALOG ---------- */
 .catalog__badge {
     display: inline-block;
     padding: 12px 30px;
@@ -289,6 +329,7 @@ ul {
     border-radius: 100px;
 }
 
+/* Judul & Subjudul Catalog */
 .catalog__title {
     font-family: 'Google Sans Flex', sans-serif;
     font-weight: 500;
@@ -308,11 +349,13 @@ ul {
     margin-bottom: 60px;
 }
 
+/* Grid Layout */
 .catalog__grid {
     display: flex;
     gap: 33px;
 }
 
+/* Kartu Produk */
 .product-card {
     flex: 1;
     display: flex;
@@ -363,7 +406,357 @@ ul {
     margin-bottom: 6px;
 }
 
-/* ---------- 5. HOW IT WORKS ---------- */
+/* Tombol View Wholesale (Outline Green) */
+.btn--outline-green {
+    background: transparent;
+    color: var(--primary-green);
+    border: 1px solid var(--primary-green);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 28px;
+    padding: 10px 26px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: 0.3s;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn--outline-green:hover {
+    background: var(--primary-green);
+    color: var(--white);
+}
+
+/* Benefits */
+.benefits__grid {
+    display: flex;
+    gap: 19px;
+}
+
+.benefit-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 50px 40px;
+    min-height: 285px;
+    background: var(--light-gray);
+    border-radius: 30px;
+}
+
+.benefit-card__title {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 39px;
+    color: var(--dark-bg);
+}
+
+.benefit-card__desc {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 33px;
+    color: var(--dark-bg);
+}
+
+/* =========================================
+   CATALOG PAGE STYLES
+   ========================================= */
+
+/* --- Header Wrapper --- */
+.catalog-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 50px 5% 60px;
+    max-width: 1733px;
+    margin: 0 auto;
+}
+
+/* Tombol Back */
+.catalog-header .btn-back {
+    position: absolute;
+    top: 208px; /* Disesuaikan dengan posisi di Figma */
+    left: 370px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    height: 70px;
+    background: #F3F3F6;
+    border-radius: 50%;
+    color: #1E1E1E;
+    transition: background 0.3s ease;
+    z-index: 10;
+}
+
+.catalog-header .btn-back:hover {
+    background: #e0e0e0;
+}
+
+.catalog-header .btn-back svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Header Content */
+.header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+}
+
+/* Badge (Menggunakan style global Anda) */
+.header-content .badge {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 100px;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 16px;
+    color: #83C442;
+    position: relative;
+    background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(to left, rgba(131, 196, 66, 0.2), #83C442) border-box;
+    border: 2px solid transparent;
+}
+
+.header-content h1 {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 60px;
+    font-weight: 500;
+    line-height: 70px;
+    color: #1E1E1E;
+    margin: 0;
+}
+
+.header-content p {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 38px;
+    color: rgba(30, 30, 30, 0.5);
+    margin: 0;
+}
+
+/* --- Search Bar --- */
+.search-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 848px;
+    max-width: 100%;
+    height: 75px;
+    background: #F3F3F6;
+    border-radius: 100px;
+    padding: 9px 9px 9px 30px;
+    margin-top: 50px;
+}
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 22px;
+    line-height: 28px;
+    color: #1E1E1E;
+    outline: none;
+}
+
+.search-bar input::placeholder {
+    color: rgba(30, 30, 30, 0.5);
+}
+
+.search-bar .search-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 69px;
+    height: 57px;
+    background: #1E1E1E;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    flex-shrink: 0;
+}
+
+.search-bar .search-btn:hover {
+    background: #333333;
+}
+
+/* --- Main Grid --- */
+.catalog-main {
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 40px 94px 120px;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 90px 33px;
+    width: 100%;
+}
+
+/* --- Card Produk --- */
+.catalog-card {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.card-image {
+    width: 100%;
+    height: 309px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #F3F3F6;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.card-content h3 {
+    font-family: 'Google Sans', sans-serif;
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 35px;
+    color: #1E1E1E;
+    margin: 0;
+}
+
+.card-content p {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 28px;
+    color: rgba(30, 30, 30, 0.5);
+    margin: 0;
+}
+
+/* Tombol See More */
+.btn-see-more {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 26px;
+    width: fit-content;
+    border: 1px solid #83C442;
+    border-radius: 100px;
+    font-family: 'Google Sans', sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 28px;
+    color: #83C442;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-see-more:hover {
+    background: #83C442;
+    color: #FFFFFF;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1440px) {
+    .catalog-header,
+    .catalog-main {
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+    .catalog-header .btn-back {
+        left: 60px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .header-content h1 {
+        font-size: 48px;
+        line-height: 58px;
+    }
+    .header-content p {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .catalog-header,
+    .catalog-main {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+    .catalog-header .btn-back {
+        position: relative;
+        top: 0;
+        left: 0;
+        margin-bottom: 24px;
+        width: 50px;
+        height: 50px;
+    }
+    .catalog-header .btn-back svg {
+        width: 18px;
+        height: 18px;
+    }
+    .catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    .header-content h1 {
+        font-size: 32px;
+        line-height: 42px;
+    }
+    .header-content p {
+        font-size: 18px;
+        line-height: 26px;
+    }
+    .search-bar {
+        height: 60px;
+        padding: 6px 6px 6px 20px;
+    }
+    .search-bar .search-btn {
+        width: 48px;
+        height: 48px;
+    }
+    .search-bar .search-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+    .card-image {
+        height: 250px;
+    }
+    .card-content h3 {
+        font-size: 24px;
+        line-height: 30px;
+    }
+    .card-content p {
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+
+/* How It Works */
 .steps__grid {
     display: flex;
     gap: 33px;
@@ -377,14 +770,7 @@ ul {
     gap: 28px;
 }
 
-.step__number {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-weight: 500;
-    font-size: 36px;
-    line-height: 39px;
-    color: var(--dark-bg);
-}
-
+.step__number,
 .step__title {
     font-family: 'Google Sans Flex', sans-serif;
     font-weight: 500;
@@ -402,7 +788,19 @@ ul {
     opacity: 0.5;
 }
 
-/* ---------- 6. PARTNER REQUIREMENTS ---------- */
+.requirements__badge {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 100px;
+    font-size: 26px;
+    font-weight: 400;
+    color: #83C442;
+    background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(to left, rgba(131, 196, 66, 0.2), #83C442) border-box;
+    border: 2px solid transparent;
+}
+
+/* Requirements */
 .requirements__inner {
     display: flex;
     align-items: center;
@@ -433,21 +831,6 @@ ul {
     flex: 1;
 }
 
-.requirements__badge {
-    display: inline-block;
-    padding: 12px 30px;
-    border-radius: 100px;
-    font-size: 26px;
-    font-weight: 400;
-    margin-bottom: 16px;
-    color: var(--primary-green);
-    position: relative;
-    background: linear-gradient(#fff, #fff) padding-box,
-                linear-gradient(to left, rgba(131, 196, 66, 0.2), #83C442) border-box;
-    border: 2px solid transparent;
-    border-radius: 100px;
-}
-
 .requirements__title {
     font-family: 'Google Sans Flex', sans-serif;
     font-weight: 500;
@@ -474,7 +857,7 @@ ul {
     margin-top: 16px;
 }
 
-/* ---------- 7. FAQ SECTION ---------- */
+/* FAQ */
 .faq-section__inner {
     display: flex;
     gap: 50px;
@@ -498,7 +881,6 @@ ul {
     color: var(--dark-bg);
 }
 
-/* Update FAQ List & Items (menyesuaikan gambar) */
 .faq-section .faq-list {
     flex: 1;
     display: flex;
@@ -531,7 +913,6 @@ ul {
     display: none;
 }
 
-/* Ikon Toggle (Plus / Minus) */
 .icon-toggle {
     position: relative;
     display: flex;
@@ -552,26 +933,19 @@ ul {
     transition: 0.3s;
 }
 
-/* Horizontal line */
 .icon-toggle::before {
     width: 16px;
     height: 2px;
 }
 
-/* Vertical line */
 .icon-toggle::after {
     width: 2px;
     height: 16px;
     opacity: 1;
 }
 
-/* Sembunyikan garis vertikal saat dibuka (jadi minus) */
 .faq-item[open] .icon-toggle::after {
     opacity: 0;
-}
-
-.faq-item[open] {
-    height: auto;
 }
 
 .faq-item__answer {
@@ -584,486 +958,18 @@ ul {
     max-width: 708px;
 }
 
-/* Responsive untuk Requirements & FAQ Section */
-@media (max-width: 1200px) {
-    .requirements__inner {
-        gap: 60px;
-    }
-    .faq-section__inner {
-        flex-direction: column;
-        gap: 40px;
-    }
-    .faq-section__header {
-        width: 100%;
-    }
-}
-
-@media (max-width: 1024px) {
-    .requirements__inner {
-        flex-direction: column;
-    }
-    .requirements__image {
-        width: 100%;
-        max-width: 100%;
-    }
-    .requirements__title,
-    .faq-section__title {
-        font-size: 48px;
-        line-height: 58px;
-    }
-}
-
-@media (max-width: 768px) {
-    .requirements__actions {
-        flex-direction: column;
-        width: 100%;
-    }
-    .requirements__actions .btn {
-        width: 100%;
-    }
-    .requirements__title,
-    .faq-section__title {
-        font-size: 32px;
-        line-height: 42px;
-    }
-    .faq-item__summary {
-        font-size: 20px;
-        line-height: 28px;
-    }
-}
-
-
 /* =========================================
-   PARTNER REGISTER PAGE
+   PARTNER REGISTER & LOGIN PAGE
    ========================================= */
-
-/* Variables (Jika belum ada di global CSS Anda) */
-:root {
-    --primary-green: #83C442;
-    --dark-bg: #1E1E1E;
-    --light-gray: #F3F3F6;
-    --text-gray: rgba(30, 30, 30, 0.5);
-    --white: #FFFFFF;
-}
-
-/* Container Utama */
-.container {
-    width: 100%;
-    max-width: 1728px;
-    margin: 0 auto;
-    padding: 0 94.5px;
-}
-
-/* --- Hero Section --- */
-.register-hero {
-    text-align: center;
-    padding: 125px 0 100px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.badge {
-    display: inline-block;
-    padding: 12px 30px;
-    border-radius: 100px;
-    font-family: 'Google Sans Flex', sans-serif;
-    font-weight: 500;
-    font-size: 26px;
-    line-height: 33px;
-    margin-bottom: 22px;
-}
-
-.badge--green {
-    color: var(--primary-green);
-}
-
-.register-hero__title {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 60px;
-    font-weight: 500;
-    line-height: 70px;
-    color: var(--dark-bg);
-    margin-bottom: 22px;
-}
-
-.register-hero__subtitle {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 30px;
-    line-height: 38px;
-    color: var(--text-gray);
-    max-width: 1539px;
-}
-
-/* --- Split Layout (Form & Story) --- */
-.register-section {
-    padding: 0 0 130px;
-}
-
-.register-split {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 130px;
-}
-
-/* --- Kiri: Story & Steps --- */
-.register-story {
-    width: 100%;
-    max-width: 630px;
-    display: flex;
-    flex-direction: column;
-    gap: 38px;
-}
-
-.register-story__img {
-    width: 100%;
-    height: 542px;
-    object-fit: cover;
-    border-radius: 30px;
-}
-
-.register-story__title {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 60px;
-    font-weight: 500;
-    line-height: 70px;
-    color: var(--dark-bg);
-}
-
-.register-story__desc {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 26px;
-    line-height: 33px;
-    color: var(--text-gray);
-}
-
-.application-steps {
-    background: var(--light-gray);
-    border-radius: 30px;
-    padding: 50px 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    margin-top: 12px; /* Jarak tambahan sebelum box */
-}
-
-.application-steps__title {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 36px;
-    font-weight: 500;
-    color: var(--dark-bg);
-}
-
-.application-steps__list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.application-steps__list li {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 26px;
-    line-height: 33px;
-    color: var(--dark-bg);
-    display: flex;
-    gap: 16px;
-}
-
-.application-steps__list li span {
-    font-weight: 500;
-}
-
-.application-steps__note {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 24px;
-    line-height: 30px;
-    color: var(--text-gray);
-    margin-top: 10px;
-}
-
-/* --- Kanan: Form Container --- */
-.register-form-container {
-    width: 100%;
-    max-width: 779px;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-}
-
-.register-form__heading {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 60px;
-    font-weight: 500;
-    line-height: 70px;
-    color: var(--dark-bg);
-}
-
-.register-form {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-/* Form Group & Inputs */
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-}
-
-.form-row {
-    display: flex;
-    gap: 24px;
-}
-
-.form-row .form-group {
-    flex: 1;
-}
-
-.register-form label {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 26px;
-    font-weight: 400;
-    color: var(--dark-bg);
-}
-
-.required {
-    color: #FF3B30; /* Warna merah untuk tanda bintang */
-}
-
-.register-form input,
-.register-form select {
-    width: 100%;
-    height: 75px;
-    padding: 0 26px;
-    border: 1px solid var(--dark-bg);
-    border-radius: 26px;
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 26px;
-    color: var(--dark-bg);
-    outline: none;
-    background: var(--white);
-    appearance: none; /* Menghilangkan default arrow di select */
-}
-
-.register-form input::placeholder {
-    color: var(--text-gray);
-}
-
-/* Custom arrow untuk Select */
-.register-form select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231E1E1E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 26px center;
-    background-size: 14px;
-}
-
-.form-hint {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 22px;
-    line-height: 28px;
-    color: var(--text-gray);
-    margin-top: 4px;
-}
-
-/* Checkbox */
-.checkbox-group {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 24px;
-    line-height: 30px;
-    color: var(--dark-bg);
-    cursor: pointer;
-    margin-top: 8px;
-}
-
-.checkbox-group input {
-    width: 24px;
-    height: 24px;
-    border-radius: 2px;
-    accent-color: var(--primary-green);
-    cursor: pointer;
-}
-
-/* Tombol Submit */
-.btn-submit {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px 49px;
-    background: var(--primary-green);
-    border-radius: 100px;
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--white);
-    border: none;
-    cursor: pointer;
-    transition: background 0.3s ease;
-    width: fit-content;
-    margin-top: 16px;
-}
-
-.btn-submit:hover {
-    background: #6fa936;
-}
-
-/* Note & Footer */
-.form-note {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 24px;
-    line-height: 30px;
-    color: var(--text-gray);
-    margin-top: 8px;
-}
-
-.form-footer {
-    display: flex;
-    gap: 8px;
-    font-family: 'Google Sans Flex', sans-serif;
-    font-size: 24px;
-    line-height: 30px;
-    margin-top: 8px;
-}
-
-.form-footer span {
-    color: var(--text-gray);
-}
-
-.form-footer a {
-    color: var(--primary-green);
-    font-weight: 500;
-    text-decoration: none;
-}
-
-.form-footer a:hover {
-    text-decoration: underline;
-}
-
-/* --- Responsive --- */
-@media (max-width: 1440px) {
-    .container {
-        padding: 0 60px;
-    }
-    .register-split {
-        gap: 60px;
-    }
-}
-
-@media (max-width: 1024px) {
-    .register-split {
-        flex-direction: column;
-    }
-    .register-story, 
-    .register-form-container {
-        max-width: 100%;
-    }
-    .register-hero__title,
-    .register-form__heading,
-    .register-story__title {
-        font-size: 48px;
-        line-height: 58px;
-    }
-    .register-hero__subtitle {
-        font-size: 24px;
-        line-height: 32px;
-    }
-}
-
-@media (max-width: 768px) {
-    .container {
-        padding: 0 24px;
-    }
-    .register-hero {
-        padding: 80px 0 60px;
-    }
-    .register-hero__title,
-    .register-form__heading,
-    .register-story__title {
-        font-size: 32px;
-        line-height: 42px;
-    }
-    .form-row {
-        flex-direction: column;
-        gap: 24px;
-    }
-    .register-form input,
-    .register-form select,
-    .btn-submit {
-        height: 60px;
-        font-size: 20px;
-    }
-    .register-form label {
-        font-size: 20px;
-    }
-    .application-steps {
-        padding: 32px 24px;
-    }
-    .application-steps__title {
-        font-size: 28px;
-    }
-    .application-steps__list li {
-        font-size: 20px;
-    }
-}
-
-
-/* =========================================
-   PARTNER LOGIN PAGE
-   ========================================= */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 51px;
-    background: var(--white);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.navbar > .btn-partner,
-.navbar > a:last-child {
-    min-width: 140px; 
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.nav-logo {
-    flex-shrink: 0;
-}
-.nav-links {
-    flex-grow: 1;
-    display: flex;
-    justify-content: center; /* Ini yang bikin menu di tengah stabil */
-}
-
-.btn-partner {
-    background: var(--dark-bg);
-    color: var(--white);
-    padding: 22px 40px;
-    border-radius: 100px;
-    font-weight: 700;
-    font-size: 20px;
-    transition: 0.3s;
-    white-space: nowrap; /* Mencegah teks turun ke bawah */
-}
-
-
-.login-page-wrapper {
+.login-page-wrapper,
+.register-page-wrapper {
     padding: 60px 5% 100px;
     max-width: 1728px;
     margin: 0 auto;
 }
 
-.login-header {
+.login-header,
+.register-header {
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -1072,25 +978,27 @@ ul {
     margin-bottom: 80px;
 }
 
-.login-header h1 {
+.login-header h1,
+.register-header h1 {
     font-size: 60px;
     font-weight: 500;
     line-height: 1.2;
     color: var(--dark-bg);
 }
 
-.login-header p {
+.login-header p,
+.register-header p {
     font-size: 30px;
     color: var(--text-gray);
 }
 
-.login-split {
+.login-split,
+.register-split {
     display: flex;
     justify-content: center;
     align-items: flex-start;
     gap: 130px;
 }
-
 
 .partner-story {
     width: 100%;
@@ -1108,58 +1016,42 @@ ul {
     border-radius: 30px;
 }
 
-.partner-story h2 {
-    font-size: 36px;
-    font-weight: 500;
-    color: var(--dark-bg);
-}
-
-.partner-story p {
-    font-size: 26px;
-    color: var(--text-gray);
-    line-height: 1.4;
-}
-
-
-.login-form-container {
+.login-form-container,
+.register-form-container {
     width: 100%;
     max-width: 779px;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     gap: 40px;
-    flex-shrink: 0;
 }
 
-.login-form-container h2 {
+.login-form-container h2,
+.register-form-container h2 {
     font-size: 60px;
     font-weight: 500;
     color: var(--dark-bg);
 }
 
-
-.login-form-container form {
+.login-form-container form,
+.register-form-container form {
     display: flex;
     flex-direction: column;
     gap: 24px;
 }
 
-.login-form-container .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.login-form-container label {
+.login-form-container label,
+.register-form-container label {
     font-size: 26px;
     font-weight: 400;
 }
 
-.required {
-    color: red;
-}
-
 .login-form-container input[type="email"],
-.login-form-container input[type="password"] {
+.login-form-container input[type="password"],
+.register-form-container input[type="text"],
+.register-form-container input[type="email"],
+.register-form-container input[type="password"],
+.register-form-container select {
     width: 100%;
     height: 75px;
     padding: 0 26px;
@@ -1172,11 +1064,13 @@ ul {
     color: var(--dark-bg);
 }
 
-.login-form-container input::placeholder {
+.login-form-container input::placeholder,
+.register-form-container input::placeholder,
+.register-form-container select:invalid {
     color: var(--text-gray);
 }
 
-
+/* Login Specific */
 .login-options {
     display: flex;
     justify-content: space-between;
@@ -1192,12 +1086,13 @@ ul {
     cursor: pointer;
 }
 
-.remember-me input[type="checkbox"] {
+.remember-me input[type="checkbox"],
+.form-checkbox input[type="checkbox"] {
     width: 24px;
     height: 24px;
+    cursor: pointer;
     border: 1px solid #D4D4D4;
     border-radius: 2px;
-    cursor: pointer;
 }
 
 .forgot-password {
@@ -1206,30 +1101,24 @@ ul {
     color: var(--primary-green);
 }
 
-
-.login-form-container .btn-primary {
-    border: none;
-    cursor: pointer;
-    width: fit-content;
-    margin-top: 10px;
-}
-
-
-.register-link {
+.register-link,
+.login-link {
     display: flex;
     gap: 8px;
     font-size: 24px;
+    margin-top: 10px;
 }
 
-.register-link span {
+.register-link span,
+.login-link span {
     color: var(--text-gray);
 }
 
-.register-link a {
+.register-link a,
+.login-link a {
     color: var(--primary-green);
     font-weight: 500;
 }
-
 
 .info-box {
     background: var(--light-gray);
@@ -1252,74 +1141,20 @@ ul {
 }
 
 
-/* =========================================
-   PARTNER REGISTER
-   ========================================= */
-.register-page-wrapper {
-    padding: 60px 5% 100px;
-    max-width: 1728px;
-    margin: 0 auto;
-}
 
-.register-header {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 22px;
-    margin-bottom: 80px;
-}
-
-.register-header h1 {
+/* Register Specific */
+.partner-story .story-title {
     font-size: 60px;
     font-weight: 500;
     line-height: 1.2;
     color: var(--dark-bg);
 }
 
-.register-header p {
-    font-size: 30px;
-    color: var(--text-gray);
-}
-
-
-.register-split {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 130px;
-}
-
-
-.partner-story {
-    width: 100%;
-    max-width: 630px;
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 38px;
-}
-
-.story-img {
-    width: 100%;
-    height: 542px;
-    object-fit: cover;
-    border-radius: 30px;
-}
-
-.story-title {
-    font-size: 60px;
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--dark-bg);
-}
-
-.story-desc {
+.partner-story .story-desc {
     font-size: 26px;
     color: var(--text-gray);
     line-height: 1.4;
 }
-
 
 .steps-box {
     background: var(--light-gray);
@@ -1355,78 +1190,11 @@ ul {
     color: var(--text-gray);
 }
 
-
-.register-form-container {
-    width: 100%;
-    max-width: 779px;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    flex-shrink: 0;
-}
-
-.register-form-container h2 {
-    font-size: 60px;
-    font-weight: 500;
-    color: var(--dark-bg);
-}
-
-.register-form-container form {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-}
-
-.form-group label {
-    font-size: 26px;
-    font-weight: 400;
-}
-
-.register-form-container input[type="text"],
-.register-form-container input[type="email"],
-.register-form-container input[type="password"],
-.register-form-container select {
-    width: 100%;
-    height: 75px;
-    padding: 0 26px;
-    border: 1px solid #1E1E1E;
-    border-radius: 26px;
-    font-size: 26px;
-    font-family: inherit;
-    outline: none;
-    background: var(--white);
-    color: var(--dark-bg);
-}
-
-.register-form-container input::placeholder,
-.register-form-container select:invalid {
-    color: var(--text-gray);
-}
-
-
-.form-row {
-    display: flex;
-    gap: 24px;
-    width: 100%;
-}
-
-.form-row .form-group {
-    flex: 1;
-}
-
 .input-note {
     font-size: 22px;
     color: var(--text-gray);
     margin-top: 5px;
 }
-
 
 .form-checkbox {
     display: flex;
@@ -1435,25 +1203,9 @@ ul {
     margin-top: 10px;
 }
 
-.form-checkbox input[type="checkbox"] {
-    width: 24px;
-    height: 24px;
-    cursor: pointer;
-    border: 1px solid #D4D4D4;
-    border-radius: 2px;
-}
-
 .form-checkbox label {
     font-size: 24px;
     cursor: pointer;
-}
-
-
-.register-form-container .btn-primary {
-    border: none;
-    cursor: pointer;
-    width: fit-content;
-    margin-top: 10px;
 }
 
 .submit-note {
@@ -1461,38 +1213,9 @@ ul {
     color: var(--text-gray);
 }
 
-
-.login-link {
-    display: flex;
-    gap: 8px;
-    font-size: 24px;
-    margin-top: 10px;
-}
-
-.login-link span {
-    color: var(--text-gray);
-}
-
-.login-link a {
-    color: var(--primary-green);
-    font-weight: 500;
-}
-
-
 /* =========================================
-   CATALOG PAGE STYLES
+   CATALOG PAGE
    ========================================= */
-
-/* Variabel Warna (Sesuaikan dengan global CSS Anda) */
-:root {
-    --primary-green: #83C442;
-    --dark-bg: #1E1E1E;
-    --light-gray: #F3F3F6;
-    --text-gray: rgba(30, 30, 30, 0.5);
-    --white: #FFFFFF;
-}
-
-/* Container Utama */
 .catalog-page-wrapper {
     position: relative;
     max-width: 1728px;
@@ -1501,27 +1224,12 @@ ul {
     background: var(--white);
 }
 
-/* --- Tombol Back (Panah Kiri) --- */
-.btn-back {
+.catalog-page-wrapper .btn-back {
     position: absolute;
     top: 264px;
     left: 97px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 70px;
-    height: 70px;
-    background: var(--light-gray);
-    border-radius: 50%;
-    transition: background 0.3s ease;
-    z-index: 10;
 }
 
-.btn-back:hover {
-    background: #e0e0e0;
-}
-
-/* --- Header Section --- */
 .catalog-header {
     text-align: center;
     display: flex;
@@ -1530,21 +1238,6 @@ ul {
     gap: 22px;
     margin-bottom: 90px;
     margin-top: 50px;
-}
-
-.badge {
-    display: inline-block;
-    padding: 12px 30px;
-    border-radius: 100px;
-    font-family: 'Google Sans Flex', sans-serif;
-    font-weight: 500;
-    font-size: 26px;
-    line-height: 33px;
-}
-
-.badge--green {
-    color: var(--primary-green);
-    background: transparent;
 }
 
 .catalog-title {
@@ -1565,7 +1258,6 @@ ul {
     margin: 0;
 }
 
-/* --- Search Bar --- */
 .search-bar {
     display: flex;
     align-items: center;
@@ -1579,7 +1271,8 @@ ul {
     margin-top: 50px;
 }
 
-.search-input {
+.search-input,
+.search-bar input {
     flex: 1;
     border: none;
     background: transparent;
@@ -1590,7 +1283,8 @@ ul {
     outline: none;
 }
 
-.search-input::placeholder {
+.search-input::placeholder,
+.search-bar input::placeholder {
     color: var(--text-gray);
 }
 
@@ -1612,19 +1306,11 @@ ul {
     background: #333333;
 }
 
-/* --- Product Grid --- */
 .product-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 90px 33px;
     width: 100%;
-}
-
-/* --- Product Card --- */
-.product-card {
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
 }
 
 .product-image-wrapper {
@@ -1688,73 +1374,493 @@ ul {
     color: var(--white);
 }
 
-/* --- Responsive Design --- */
-@media (max-width: 1440px) {
-    .catalog-page-wrapper {
-        padding: 60px 60px 100px;
-    }
-    .btn-back {
-        left: 60px;
-    }
+/* =========================================
+   CONTACT PAGE
+   ========================================= */
+.contact-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 100px 5% 60px;
+    max-width: 1733px;
+    margin: 0 auto;
 }
 
-@media (max-width: 1024px) {
-    .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .catalog-title {
-        font-size: 48px;
-        line-height: 58px;
-    }
-    .catalog-subtitle {
-        font-size: 24px;
-        line-height: 32px;
-    }
+.header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
 }
 
-@media (max-width: 768px) {
-    .catalog-page-wrapper {
-        padding: 40px 24px 80px;
-    }
-    .btn-back {
-        position: relative;
-        top: 0;
-        left: 0;
-        margin-bottom: 24px;
-        width: 50px;
-        height: 50px;
-    }
-    .btn-back svg {
-        width: 10px;
-        height: 18px;
-    }
-    .product-grid {
-        grid-template-columns: 1fr;
-        gap: 60px;
-    }
-    .catalog-title {
-        font-size: 32px;
-        line-height: 42px;
-    }
-    .search-bar {
-        height: 60px;
-        padding: 6px 6px 6px 20px;
-    }
-    .search-btn {
-        width: 48px;
-        height: 48px;
-    }
-    .search-btn svg {
-        width: 18px;
-        height: 18px;
-    }
-    .product-image-wrapper {
-        height: 250px;
-    }
-    .product-name {
-        font-size: 24px;
-        line-height: 30px;
-    }
+.header-content h1 {
+    font-size: 60px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--dark-bg);
+}
+
+.social-buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.btn-social {
+    background: var(--dark-bg);
+    color: var(--white);
+    padding: 20px 49px;
+    border-radius: 100px;
+    font-size: 26px;
+    font-weight: 700;
+    transition: 0.3s;
+    margin-top: 50px;
+}
+
+.btn-social:hover {
+    background: #333;
+}
+
+.contact-main {
+    max-width: 1733px;
+    margin: 0 auto;
+    padding: 0 97px 100px;
+    margin-top: 100px;
+}
+
+.contact-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 130px;
+}
+
+.owner-section {
+    width: 100%;
+    max-width: 630px;
+    flex-shrink: 0;
+}
+
+.owner-img {
+    width: 100%;
+    height: 542px;
+    object-fit: cover;
+    border-radius: 30px;
+    margin-bottom: 38px;
+}
+
+.owner-info h2 {
+    font-size: 40px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    color: var(--dark-bg);
+}
+
+.owner-info p {
+    font-size: 30px;
+    color: var(--dark-bg);
+}
+
+.contact-form-section {
+    width: 100%;
+    max-width: 779px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.contact-form-section h2 {
+    font-size: 60px;
+    font-weight: 500;
+    color: var(--dark-bg);
+}
+
+#form-pesan {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+#form-pesan .form-group input,
+#form-pesan .form-group textarea {
+    width: 100%;
+    padding: 20px 26px;
+    border: 1px solid rgba(30, 30, 30, 0.5);
+    border-radius: 26px;
+    font-size: 26px;
+    font-family: inherit;
+    outline: none;
+    background: var(--white);
+    transition: border-color 0.3s;
+}
+
+#form-pesan .form-group input:focus,
+#form-pesan .form-group textarea:focus {
+    border-color: var(--primary-green);
+}
+
+
+/* =========================================
+   CART PAGE STYLES
+   ========================================= */
+
+/* Container */
+.cart-page-wrapper {
+    max-width: 1728px;
+    margin: 0 auto;
+    padding: 0 94.5px 130px;
+    background: #FFFFFF;
+}
+
+/* --- Page Header --- */
+.page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 100px 0 80px;
+    gap: 22px;
+}
+
+.page-header__badge {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 100px;
+    font-size: 26px;
+    font-weight: 400;
+    color: #83C442;
+    background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(to left, rgba(131, 196, 66, 0.2), #83C442) border-box;
+    border: 2px solid transparent;
+}
+
+.page-header__title {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 60px;
+    font-weight: 500;
+    line-height: 70px;
+    color: #1E1E1E;
+    margin: 0;
+}
+
+.page-header__subtitle {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 38px;
+    color: rgba(30, 30, 30, 0.5);
+    margin: 0;
+}
+
+/* Stepper */
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 20px;
+    color: rgba(30, 30, 30, 0.5);
+}
+
+.stepper__item--active {
+    color: #1E1E1E;
+    font-weight: 500;
+}
+
+.stepper__divider {
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: rgba(30, 30, 30, 0.2);
+}
+
+/* --- Checkout Layout --- */
+.checkout-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+}
+
+/* --- Main (Kiri) --- */
+.checkout-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+}
+
+.cart-section-title {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 39px;
+    color: #1E1E1E;
+    margin: 0;
+}
+
+/* Divider */
+.cart-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(30, 30, 30, 0.15);
+}
+
+/* --- Cart Item --- */
+.cart-item {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.cart-item__img {
+    width: 180px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 22px;
+    background: #F3F3F6;
+    flex-shrink: 0;
+}
+
+.cart-item__details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+
+.cart-item__name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.cart-item__name {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 38px;
+    color: #1E1E1E;
+}
+
+.cart-item__remove {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 22px;
+    line-height: 28px;
+    color: rgba(30, 30, 30, 0.5);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.cart-item__remove:hover {
+    color: #1E1E1E;
+}
+
+.cart-item__sku {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 24px;
+    line-height: 30px;
+    color: rgba(30, 30, 30, 0.5);
+}
+
+.cart-item__bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.cart-item__qty-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 192px;
+    height: 71px;
+    padding: 0 26px;
+    border: 1px solid rgba(30, 30, 30, 0.2);
+    border-radius: 100px;
+    background: #FFFFFF;
+}
+
+.cart-item__qty-btn {
+    background: none;
+    border: none;
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 26px;
+    color: #1E1E1E;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.cart-item__qty-input {
+    width: 40px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: #1E1E1E;
+    outline: none;
+}
+
+.cart-item__price {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 38px;
+    color: #1E1E1E;
+}
+
+.cart-item__meta {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 22px;
+    line-height: 28px;
+    color: rgba(30, 30, 30, 0.5);
+}
+
+/* --- Tombol Continue Shopping --- */
+.cart-actions .btn--dark {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 49px;
+    background: #1E1E1E;
+    color: #FFFFFF;
+    border-radius: 100px;
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+    width: fit-content;
+}
+
+.cart-actions .btn--dark:hover {
+    background: #333333;
+}
+
+/* --- Sidebar (Kanan) --- */
+.checkout-sidebar {
+    width: 100%;
+    max-width: 535px;
+    flex-shrink: 0;
+}
+
+.summary-card {
+    background: #F3F3F6;
+    border-radius: 30px;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.summary-card__title {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 39px;
+    color: #1E1E1E;
+    margin: 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 24px;
+    line-height: 30px;
+}
+
+.summary-row--bold {
+    font-size: 30px;
+    line-height: 38px;
+    font-weight: 500;
+}
+
+.summary-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(30, 30, 30, 0.15);
+    margin: 4px 0;
+}
+
+.summary-note {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 24px;
+    line-height: 30px;
+    color: rgba(30, 30, 30, 0.5);
+    margin: 0;
+}
+
+/* Tombol Full Width */
+.btn--full {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    padding: 20px 49px;
+    font-size: 26px;
+    font-weight: 700;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn--dark {
+    background: #1E1E1E;
+    color: #FFFFFF;
+}
+
+.btn--green {
+    background: #83C442;
+    color: #FFFFFF;
+}
+
+.btn--green:hover {
+    background: #6fa936;
+}
+
+/* --- Wholesale Notice --- */
+.wholesale-notice {
+    margin-top: 80px;
+}
+
+.wholesale-notice__card {
+    background: #F3F3F6;
+    border-radius: 30px;
+    padding: 50px 55px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.wholesale-notice__title {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 39px;
+    color: #1E1E1E;
+    margin: 0;
+}
+
+.wholesale-notice__text {
+    font-family: 'Google Sans Flex', sans-serif;
+    font-size: 26px;
+    line-height: 33px;
+    color: rgba(30, 30, 30, 0.5);
+    margin: 0;
+    max-width: 1429px;
 }
 
 
@@ -1829,4 +1935,172 @@ ul {
     text-align: center;
     font-size: 24px;
     color: var(--dark-bg);
+}
+
+/* =========================================
+   RESPONSIVE (GABUNGAN)
+   ========================================= */
+@media (max-width: 1440px) {
+    .container {
+        padding: 0 60px;
+    }
+    .register-split,
+    .login-split {
+        gap: 60px;
+    }
+    .catalog-page-wrapper {
+        padding: 60px 60px 100px;
+    }
+    .catalog-page-wrapper .btn-back {
+        left: 60px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .requirements__inner {
+        gap: 60px;
+    }
+    .faq-section__inner {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .faq-section__header {
+        width: 100%;
+    }
+}
+
+@media (max-width: 1024px) {
+    .register-split,
+    .login-split {
+        flex-direction: column;
+    }
+    .register-story, 
+    .register-form-container,
+    .login-form-container,
+    .partner-story {
+        max-width: 100%;
+    }
+    .register-hero__title,
+    .register-form__heading,
+    .register-story__title,
+    .login-header h1,
+    .register-header h1,
+    .catalog-title {
+        font-size: 48px;
+        line-height: 58px;
+    }
+    .register-hero__subtitle,
+    .login-header p,
+    .register-header p,
+    .catalog-subtitle {
+        font-size: 24px;
+        line-height: 32px;
+    }
+    .requirements__inner {
+        flex-direction: column;
+    }
+    .requirements__image {
+        width: 100%;
+        max-width: 100%;
+    }
+    .requirements__title,
+    .faq-section__title {
+        font-size: 48px;
+        line-height: 58px;
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 24px;
+    }
+    .register-hero {
+        padding: 80px 0 60px;
+    }
+    .register-hero__title,
+    .register-form__heading,
+    .register-story__title,
+    .login-header h1,
+    .register-header h1,
+    .catalog-title,
+    .requirements__title,
+    .faq-section__title {
+        font-size: 32px;
+        line-height: 42px;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 24px;
+    }
+    .register-form input,
+    .register-form select,
+    .btn-submit,
+    .btn-primary {
+        height: 60px;
+        font-size: 20px;
+    }
+    .register-form label {
+        font-size: 20px;
+    }
+    .application-steps {
+        padding: 32px 24px;
+    }
+    .application-steps__title {
+        font-size: 28px;
+    }
+    .application-steps__list li {
+        font-size: 20px;
+    }
+    .requirements__actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .requirements__actions .btn {
+        width: 100%;
+    }
+    .faq-item__summary {
+        font-size: 20px;
+        line-height: 28px;
+    }
+    .catalog-page-wrapper {
+        padding: 40px 24px 80px;
+    }
+    .catalog-page-wrapper .btn-back {
+        position: relative;
+        top: 0;
+        left: 0;
+        margin-bottom: 24px;
+        width: 50px;
+        height: 50px;
+    }
+    .catalog-page-wrapper .btn-back svg {
+        width: 10px;
+        height: 18px;
+    }
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    .search-bar {
+        height: 60px;
+        padding: 6px 6px 6px 20px;
+    }
+    .search-btn {
+        width: 48px;
+        height: 48px;
+    }
+    .search-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+    .product-image-wrapper {
+        height: 250px;
+    }
+    .product-name {
+        font-size: 24px;
+        line-height: 30px;
+    }
 }

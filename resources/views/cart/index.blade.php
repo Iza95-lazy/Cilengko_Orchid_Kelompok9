@@ -27,7 +27,7 @@
 
             <!-- Produk 1 -->
             <div class="cart-item">
-                <img src="{{ asset('images/orchid-white.jpg') }}" class="cart-item__img" alt="Phalaenopsis White">
+                <img src="{{ asset('images/anggrek-putih.png') }}" class="cart-item__img" alt="Phalaenopsis White">
                 <div class="cart-item__details">
                     <div class="cart-item__name">Phalaenopsis White</div>
                     <div class="cart-item__sku">CO-PH-001 • Rp80.000 / pot</div>
@@ -47,7 +47,7 @@
 
             <!-- Produk 2 -->
             <div class="cart-item">
-                <img src="{{ asset('images/orchid-classic.jpg') }}" class="cart-item__img" alt="Phalaenopsis Classic">
+                <img src="{{ asset('images/anggrek-putih.png') }}" class="cart-item__img" alt="Phalaenopsis Classic">
                 <div class="cart-item__details">
                     <div class="cart-item__name">Phalaenopsis Classic</div>
                     <div class="cart-item__sku">CO-PH-002 • Rp85.000 / pot</div>

@@ -15,11 +15,11 @@
             <img src="{{ asset('images/logo.png') }}" alt="Logo">
         </div>
         <div class="nav-links">
-            <a href="{{ url('/partner') }}" class="navbar__link {{ Request::is('partner') ? 'active' : '' }}">Home</a>
-            <a href="{{ url('/partner-product') }}" class="navbar__link {{ Request::is('partner-products') ? 'active' : '' }}">Products</a>
-            <a href="{{ url('/partner-contact') }}" class="navbar__link {{ Request::is('partner-contact') ? 'active' : '' }}">Contact</a>
+            <a href="{{ url('/partner') }}" class="{{ Request::is('partner') ? 'active' : '' }}">Home</a>
+            <a href="{{ url('/partner-product') }}" class="{{ Request::is('partner-product') ? 'active' : '' }}">Product</a>
+            <a href="{{ url('/partner-contact') }}" class="{{ Request::is('partner-contact') ? 'active' : '' }}">Contact</a>
         </div>
-        <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
+        <a href="{{ url('/partner-login') }}" class="btn-partner">Login</a>
     </nav>
 
     <main>
@@ -44,8 +44,7 @@
                     <h4>Menu</h4>
                     <ul>
                         <li><a href="{{ url('/') }}">Home</a></li>
-                        <li><a href="{{ url('/about') }}">About</a></li>
-                        <li><a href="{{ url('/catalog') }}">Catalog</a></li>
+                        <li><a href="{{ url('/partner-product') }}">Product</a></li>
                         <li><a href="{{ url('/contact') }}">Contact</a></li>
                     </ul>
                 </div>
