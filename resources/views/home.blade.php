@@ -35,23 +35,18 @@
             <p>Discover the beauty ready to brighten your days</p>
             <a href="{{ url('/catalog') }}" class="btn-primary">More</a>
         </div>
-        
+
         <div class="catalog-grid">
-            <div class="catalog-card">
-                <img src="{{ asset('images/anggrek-putih.png') }}" alt="Catalog Anggrek">
-                <h3>Phalaenopsis</h3>
-                <p>Catch a glimpse of our serene</p>
-            </div>
-            <div class="catalog-card">
-                <img src="{{ asset('images/anggrek-putih.png') }}" alt="Catalog Anggrek">
-                <h3>Phalaenopsis</h3>
-                <p>Catch a glimpse of our serene</p>
-            </div>
-            <div class="catalog-card">
-                <img src="{{ asset('images/anggrek-putih.png') }}" alt="Catalog Anggrek">
-                <h3>Phalaenopsis</h3>
-                <p>Catch a glimpse of our serene</p>
-            </div>
+            @foreach ($featuredProducts as $product)
+                <div class="product-card">
+                    <div class="product-image-wrap" style="border-radius: 24px; overflow: hidden; margin-bottom: 16px; height: 350px;">
+                        <img src="{{ asset('images/anggrek-putih.png') }}" alt="{{ $product->name }}"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <h3 style="font-size: 24px; font-weight: 500; margin-bottom: 8px;">{{ $product->name }}</h3>
+                    <p style="font-size: 16px; color: #6B7280;">Catch a glimpse of our serene</p>
+                </div>
+            @endforeach
         </div>
     </section>
 

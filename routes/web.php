@@ -74,7 +74,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::view('/about', 'about');
 
 // Halaman Catalog
-Route::view('/catalog', 'catalog');
+Route::get('/catalog', [HomeController::class, 'catalog']);
 
 // Halaman Detail Catalog
 Route::view('/catalog/detail', 'catalog-detail');
