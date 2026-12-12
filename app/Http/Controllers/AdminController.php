@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+use App\Models\Product;
 use Illuminate\View\View;
 
 class AdminController extends Controller
@@ -96,44 +98,7 @@ class AdminController extends Controller
             ],
         ];
 
-        $orchids = [
-            [
-                'name' => 'Phalaenopsis White',
-                'sku' => 'CO-PH-001',
-                'stock' => '48 pot',
-                'status' => 'Aktif',
-                'status_key' => 'aktif',
-                'updated_at' => 'Hari ini',
-                'image' => 'images/anggrek-putih.png',
-            ],
-            [
-                'name' => 'Phalaenopsis Classic',
-                'sku' => 'CO-PH-002',
-                'stock' => '32 pot',
-                'status' => 'Aktif',
-                'status_key' => 'aktif',
-                'updated_at' => 'Hari ini',
-                'image' => 'images/giselle-rumput.png',
-            ],
-            [
-                'name' => 'Phalaenopsis Mini',
-                'sku' => 'CO-PH-003',
-                'stock' => '8 pot',
-                'status' => 'Aktif',
-                'status_key' => 'aktif',
-                'updated_at' => '29 Nov 2026',
-                'image' => 'images/haerin-hijau.png',
-            ],
-            [
-                'name' => 'Phalaenopsis Premium',
-                'sku' => 'CO-PH-004',
-                'stock' => '0 pot',
-                'status' => 'Draf',
-                'status_key' => 'draf',
-                'updated_at' => '29 Nov 2026',
-                'image' => 'images/hero-greenhouse.png',
-            ],
-        ];
+        $orchids = $orchids = Product::latest()->take(4)->get();
 
         $recentMessages = [
             [
@@ -157,5 +122,79 @@ class AdminController extends Controller
             'orchids',
             'recentMessages'
         ));
+    }
+
+    public function create()
+    {
+        // Memanggil file view resources/views/admin/product-create.blade.php
+        return view('admin.product-create');
+    }
+
+    public function edit($id)
+    {
+        // Cari produk berdasarkan ID
+        $product = Product::findOrFail($id);
+        
+        // Lempar ke view edit dengan membawa data produk
+        return view('admin.product-edit', compact('product'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        // 1. Validasi input
+        $request->validate([
+            'name' => 'required|string|max:255',
+            // Validasi SKU unik, kecuali untuk produk ini sendiri
+            'sku'  => 'required|string|unique:products,sku,' . $id,
+            'price'=> 'required|numeric',
+            'stock'=> 'required|integer',
+            'status' => 'required|in:aktif,draf',
+        ]);
+
+        // 2. Cari produk dan update datanya
+        $product = Product::findOrFail($id);
+        $product->update([
+            'name' => $request->name,
+            'sku' => $request->sku,
+            'price' => $request->price,
+            'stock' => $request->stock,
+            'status' => $request->status,
+        ]);
+
+        // 3. Kembali ke dashboard dengan pesan sukses
+        return redirect()->route('admin.dashboard')->with('success', 'Produk berhasil diperbarui!');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+        'name' => 'required|string|max:255',
+        'sku'  => 'required|string|unique:products,sku',
+        'price'=> 'required|numeric',
+        'stock'=> 'required|integer',
+        'status' => 'required|in:aktif,draf',
+        ]);
+
+        Product::create([
+        'name' => $request->name,
+        'sku' => $request->sku,
+        'price' => $request->price,
+        'stock' => $request->stock,
+        'status' => $request->status,
+        ]);
+
+        return redirect()->back()->with('success', 'Anggrek berhasil ditambahkan!');
+    }
+
+    public function destroy($id)
+    {
+        // Cari produk berdasarkan ID
+        $product = Product::findOrFail($id);
+        
+        // Hapus produk dari database
+        $product->delete();
+
+        // Kembali ke dashboard dengan pesan sukses
+        return redirect()->route('admin.dashboard')->with('success', 'Produk berhasil dihapus!');
     }
 }
