@@ -8,22 +8,17 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HomeController;
 
 
-// Halaman Utama (Home)
+// tampilam
 Route::get('/', [HomeController::class, 'index']);
-
-// Halaman Partner Login
 Route::get('/partner-login', function () {
     return view('partner.partner-login');
 });
-
 Route::get('/partner-register', function () {
     return view('partner.partner-register');
 });
-
 Route::get('/partner-product', function () {
     return view('partner-product');
 });
-
 Route::get('/partner-contact', function () {
     return view('partner-contact');
 });
@@ -44,13 +39,9 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/partner/cart', function () {
     return view('cart.index');
 });
-
-// Halaman Checkout (Form Pengiriman)
 Route::get('/partner/checkout', function () {
     return view('partner.checkout');
 });
-
-// Halaman Pembayaran (Payment Pending)
 Route::get('/payment', function () {
     return view('partner.payment');
 });
