@@ -10,12 +10,6 @@ use App\Http\Controllers\HomeController;
 
 // tampilam
 Route::get('/', [HomeController::class, 'index']);
-Route::get('/partner-login', function () {
-    return view('partner.partner-login');
-});
-Route::get('/partner-register', function () {
-    return view('partner.partner-register');
-});
 
 Route::get('/partner-product', [HomeController::class, 'partnerProduct']);
 
@@ -35,19 +29,7 @@ Route::post('/partner-login', [AuthController::class, 'login']);
 Route::post('/partner-register', [AuthController::class, 'register']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Halaman Keranjang Belanja
-Route::get('/partner/cart', function () {
-    return view('cart.index');
-});
-Route::get('/partner/checkout', function () {
-    return view('partner.checkout');
-});
-Route::get('/payment', function () {
-    return view('partner.payment');
-});
-
 // Halaman Admin Dashboard
-Route::get('/admin', [AdminController::class, 'dashboard'])->name('admin.dashboard');
 // Route::redirect('/admin/dashboard', '/admin');
 
 // route untuk halaman keranjang
@@ -65,8 +47,8 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
-    Route::get('/admin', [AdminController::class, 'dashboard']);
+    Route::get('/admin', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/admin/dashboard', fn () => redirect()->route('admin.dashboard'));
     Route::get('/admin/product/create', [AdminController::class, 'create'])->name('admin.product.create');
     Route::post('/admin/product/store', [AdminController::class, 'store'])->name('admin.product.store');
     Route::get('/admin/product/{id}/edit', [AdminController::class, 'edit'])->name('admin.product.edit');

@@ -18,7 +18,7 @@ class CheckRole
     {
         // 1. Cek apakah user sudah login
         if (!Auth::check()) {
-            return redirect('/login');
+            return redirect()->route('login');
         }
 
         // 2. Cek apakah role user sesuai (misal: 'partner')

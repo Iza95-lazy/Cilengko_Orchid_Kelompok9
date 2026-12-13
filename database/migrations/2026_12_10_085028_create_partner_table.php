@@ -12,7 +12,7 @@ return new class extends Migration
             $table->increments('id_partner');
             $table->string('nama_partner', 150);
             $table->text('alamat');
-            $table->string('email', 100)->unique('email');
+            $table->string('email', 100)->unique();
             $table->string('no_telepon', 20);
             $table->string('logo', 255)->nullable();
             $table->timestamp('created_at')->nullable()->useCurrent();
