@@ -59,45 +59,17 @@
                 A curated collection, ready for your customers to discover.
             </p>
 
-            @php
-                $products = [
-                    [
-                        'name' => 'Phalaenopsis White',
-                        'min_order' => '20 pots',
-                        'price' => 'Rp75.000',
-                        'image' => 'images/anggrek-putih.png',
-                    ],
-                    [
-                        'name' => 'Phalaenopsis Classic',
-                        'min_order' => '20 pots',
-                        'price' => 'Rp75.000',
-                        'image' => 'images/anggrek-putih.png',
-                    ],
-                    [
-                        'name' => 'Phalaenopsis Premium',
-                        'min_order' => '20 pots',
-                        'price' => 'Rp95.000',
-                        'image' => 'images/anggrek-putih.png',
-                    ],
-                ];
-            @endphp
-
             <div class="catalog__grid">
-                @foreach ($products as $product)
-                    <div class="product-card">
-                        <div class="product-card__image">
-                            <img src="{{ asset($product['image']) }}" alt="{{ $product['name'] }}">
-                        </div>
-                        <h3 class="product-card__title">{{ $product['name'] }}</h3>
-                        <p class="product-card__meta">
-                            Wholesale selection • Minimum {{ $product['min_order'] }}
-                        </p>
-                        <p class="product-card__price">
-                            From {{ $product['price'] }} / pot
-                        </p>
-                        <a href="{{ url('/partner-product') }}" class="btn btn--outline-green">View wholesale</a>
+                @foreach ($featuredProducts as $product)
+                <div class="product-card">
+                    <div class="product-image-wrap" style="border-radius: 24px; overflow: hidden; margin-bottom: 16px; height: 350px;">
+                        <img src="{{ asset('images/anggrek-putih.png') }}" alt="{{ $product->name }}"
+                            style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
-                @endforeach
+                    <h3 style="font-size: 24px; font-weight: 500; margin-bottom: 8px;">{{ $product->name }}</h3>
+                    <p style="font-size: 16px; color: #6B7280;">Catch a glimpse of our serene</p>
+                </div>
+            @endforeach
             </div>
         </div>
     </section>

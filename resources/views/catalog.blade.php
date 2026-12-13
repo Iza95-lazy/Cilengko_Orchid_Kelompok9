@@ -13,7 +13,6 @@
                 <h1>Grace in Every Petal</h1>
                 <p>Discover the beauty ready to brighten your days</p>
 
-
                     <div class="search-bar">
                         <input type="text" id="search-input" placeholder="Find your orchid" aria-label="Cari anggrek">
                         <div class="search-btn">
@@ -94,7 +93,7 @@
                     <span class="page-btn disabled">Next &raquo;</span>
                 @endif
             </div>
-        @endif
+            @endif
         </main>
 @endsection
 

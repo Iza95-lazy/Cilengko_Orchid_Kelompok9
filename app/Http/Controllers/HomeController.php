@@ -47,4 +47,22 @@ class HomeController extends Controller
 
         return view('catalog', compact('products'));
     }
+
+    public function partnerProduct(Request $request)
+    {
+        // Ambil semua produk (atau khusus yang aktif)
+        $query = Product::where('status', 'aktif');
+
+        // Fitur Search
+        if ($request->has('search') && $request->search != '') {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        // Ambil datanya (bisa pakai paginate atau get semua)
+        // Karena ini halaman partner-product (katalog internal), kita pakai paginate(12) juga
+        $products = $query->latest()->paginate(12)->withQueryString();
+
+        // Kirim variabel $products ke view
+        return view('partner-product', compact('products'));
+    }
 }

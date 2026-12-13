@@ -16,15 +16,15 @@ Route::get('/partner-login', function () {
 Route::get('/partner-register', function () {
     return view('partner.partner-register');
 });
-Route::get('/partner-product', function () {
-    return view('partner-product');
-});
+
+Route::get('/partner-product', [HomeController::class, 'partnerProduct']);
+
 Route::get('/partner-contact', function () {
     return view('partner-contact');
 });
 
 // Halaman Partner (Landing Page Partner)
-Route::view('/partner', 'partner.index');
+Route::get('/partner', [PartnerController::class, 'index']);
 
 // Menampilkan form
 Route::get('/partner-login', [AuthController::class, 'showLogin'])->name('login');
@@ -58,6 +58,9 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::delete('/keranjang/{product}', [PartnerCartController::class, 'destroy'])->name('cart.destroy');
     Route::get('/partner/checkout', [PartnerController::class, 'checkout'])->name('checkout');
     Route::get('/payment', [PartnerController::class, 'payment'])->name('payment');
+    Route::get('/partner/dashboard', [PartnerController::class, 'dashboard'])->name('partner.dashboard');
+    Route::get('/partner/profile', [PartnerController::class, 'profile'])->name('partner.profile');
+    Route::put('/partner/profile', [PartnerController::class, 'updateProfile'])->name('partner.profile.update');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {

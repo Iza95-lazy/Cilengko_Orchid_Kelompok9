@@ -34,7 +34,7 @@ class AuthController extends Controller
 
         // Jika yang login adalah partner, arahkan ke keranjang atau landing partner
         if ($request->user()->role === 'partner') {
-            return redirect()->intended(route('cart.index')); // mengarahkan ke halaman keranjang partner
+            return redirect()->intended(route('partner.dashboard')); // mengarahkan ke halaman keranjang partner
         }
 
         if ($request->user()->role === 'admin') {
@@ -81,8 +81,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        // Setelah daftar, langsung ke keranjang
-        return redirect()->route('cart.index');
+        return redirect()->route('partner.dashboard');
     }
 
     public function logout(Request $request): RedirectResponse

@@ -19,7 +19,63 @@
             <a href="{{ url('/partner-product') }}" class="{{ Request::is('partner-product') ? 'active' : '' }}">Product</a>
             <a href="{{ url('/partner-contact') }}" class="{{ Request::is('partner-contact') ? 'active' : '' }}">Contact</a>
         </div>
-        <a href="{{ url('/partner-login') }}" class="btn-partner">Login</a>
+        @auth
+            @if(Auth::user()->role === 'partner')
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <a href="{{ route('cart.index') }}"
+                        style="color: #1E1E1E; font-size: 24px; position: relative; text-decoration: none;">
+                        <i class="ph ph-shopping-cart"></i>
+                    </a>
+
+                    <a href="{{ route('cart.index') }}"
+                        style="color: #1E1E1E; font-size: 24px; text-decoration: none; display: flex; align-items: center;"
+                        title="Lihat Keranjang">
+                        <i class="ph ph-shopping-cart"></i>
+                    </a>
+
+                    <!-- Dropdown Profil -->
+                    <div class="profile-dropdown" style="position: relative; display: inline-block;">
+                        <button
+                            style="display: flex; align-items: center; gap: 10px; background: none; border: none; cursor: pointer; font-weight: 600; font-size: 16px; font-family: inherit;">
+                            @if(Auth::user()->avatar)
+                                <!-- Tampilkan Foto Profil -->
+                                <img src="{{ asset('images/avatars/' . Auth::user()->avatar) }}" alt="Profile"
+                                    style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                            @else
+                                <!-- Tampilkan Inisial jika belum upload foto -->
+                                <div
+                                    style="width: 40px; height: 40px; background: #83C442; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                                    {{ substr(Auth::user()->name, 0, 1) }}
+                                </div>
+                            @endif
+                            {{ Auth::user()->name }}
+                        </button>
+
+                        <!-- Isi Dropdown -->
+                        <div class="dropdown-content"
+                            style="display: none; position: absolute; right: 0; background: white; min-width: 200px; box-shadow: 0px 8px 16px rgba(0,0,0,0.1); border-radius: 12px; padding: 8px 0; z-index: 100; margin-top: 10px;">
+                            <a href="{{ route('partner.dashboard') }}"
+                                style="display: block; padding: 12px 20px; color: #1E1E1E; text-decoration: none;">Dashboard</a>
+                            <a href="{{ route('partner.profile') }}"
+                                style="display: block; padding: 12px 20px; color: #1E1E1E; text-decoration: none;">Profil Saya</a>
+                            <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+                                @csrf
+                                <button type="submit"
+                                    style="display: block; width: 100%; text-align: left; padding: 12px 20px; color: #ef4444; background: none; border: none; cursor: pointer; font-family: inherit; font-size: 16px;">Logout</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @else
+                <a href="{{ url('/admin/dashboard') }}" class="btn-login">Dashboard Admin</a>
+            @endif
+        @else
+            <a href="{{ url('/partner-login') }}"
+                style="background-color: #1A1A1A; color: #FFFFFF; padding: 12px 28px; border-radius: 100px; width: fit-content; font-weight: 700; font-size: 16px; text-decoration: none; display: inline-flex; transition: background-color 0.3s ease; max-width: 100px;"
+                onmouseover="this.style.backgroundColor='#333333'" onmouseout="this.style.backgroundColor='#1A1A1A'">
+                Login
+            </a>
+        @endauth
     </nav>
 
     <main>

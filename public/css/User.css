@@ -412,6 +412,22 @@ ul {
     background: #6da832;
 }
 
+.page-btn:hover {
+    background: #83C442; /* Berubah hijau saat disorot */
+}
+
+.page-btn.disabled {
+    background: #E5E7EB;
+    color: #9CA3AF;
+    cursor: not-allowed;
+}
+
+.page-info {
+    font-size: 14px;
+    color: #6B7280;
+    font-weight: 500;
+}
+
 .catalog-section {
     display: flex;
     justify-content: center;
