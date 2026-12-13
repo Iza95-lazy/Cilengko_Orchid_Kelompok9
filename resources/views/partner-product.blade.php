@@ -13,18 +13,18 @@
             <h1>Grace in Every Petal</h1>
             <p>Discover the beauty ready to brighten your days</p>
 
-            <div class="search-bar">
-                <input type="text" id="search-input" placeholder="Find your orchid" aria-label="Cari anggrek">
-                <button type="button" class="search-btn">
-                    <!-- SVG Search Icon (Putih) -->
-                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="11" cy="11" r="7" stroke="#FFFFFF" stroke-width="2.5"/>
-                        <path d="M16.5 16.5L21 21" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-                    </svg>
-                </button>
-            </div>
+            <form action="{{ url('/partner-product') }}" method="GET">
+                <div class="search-bar">
+                    <input type="text" id="search-input" name="search" value="{{ request('search') }}" placeholder="Find your orchid" aria-label="Cari anggrek">
+                    <button type="submit" class="search-btn" aria-label="Cari">
+                        <!-- SVG Search Icon (Putih) -->
+                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="11" cy="11" r="7" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <path d="M16.5 16.5L21 21" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
 
-            <form action="{{ url('/catalog') }}" method="GET">
                     <div class="filter-sort-wrapper">
                     <!-- Filter Tabs -->
                         <div class="filter-tabs">
@@ -42,11 +42,6 @@
                         </select>
 
                     </div>
-
-                    <!-- Simpan filter yang aktif saat melakukan search -->
-                    @if(request('filter'))
-                        <input type="hidden" name="filter" value="{{ request('filter') }}">
-                    @endif
                 </form>
         </div>
     </header>
@@ -101,21 +96,3 @@
             @endif
     </main>
 @endsection
-
-@push('scripts')
-    <script>
-        document.getElementById('search-input').addEventListener('input', function () {
-            const kata = this.value.toLowerCase();
-            const cards = document.querySelectorAll('.catalog-card');
-            
-            cards.forEach(card => {
-                const text = card.textContent.toLowerCase();
-                if (text.includes(kata)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
-    </script>
-@endpush

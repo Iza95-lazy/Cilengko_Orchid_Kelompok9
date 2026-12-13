@@ -13,14 +13,14 @@
                 <h1>Grace in Every Petal</h1>
                 <p>Discover the beauty ready to brighten your days</p>
 
+                <form action="{{ url('/catalog') }}" method="GET">
                     <div class="search-bar">
-                        <input type="text" id="search-input" placeholder="Find your orchid" aria-label="Cari anggrek">
-                        <div class="search-btn">
+                        <input type="text" id="search-input" name="search" value="{{ request('search') }}" placeholder="Find your orchid" aria-label="Cari anggrek">
+                        <button type="submit" class="search-btn" aria-label="Cari">
                             <img src="{{ asset('images/Search.png') }}" alt="Search">
-                        </div>
+                        </button>
                     </div>
 
-                <form action="{{ url('/catalog') }}" method="GET">
                     <div class="filter-sort-wrapper">
                     <!-- Filter Tabs -->
                         <div class="filter-tabs">
@@ -38,11 +38,6 @@
                         </select>
 
                     </div>
-
-                    <!-- Simpan filter yang aktif saat melakukan search -->
-                    @if(request('filter'))
-                        <input type="hidden" name="filter" value="{{ request('filter') }}">
-                    @endif
                 </form>
             </div>
         </header>
@@ -96,21 +91,3 @@
             @endif
         </main>
 @endsection
-
-@push('scripts')
-    <script>
-        document.getElementById('search-input').addEventListener('input', function () {
-            const kata = this.value.toLowerCase();
-            const cards = document.querySelectorAll('.catalog-card');
-            
-            cards.forEach(card => {
-                const text = card.textContent.toLowerCase();
-                if (text.includes(kata)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
-    </script>
-@endpush
