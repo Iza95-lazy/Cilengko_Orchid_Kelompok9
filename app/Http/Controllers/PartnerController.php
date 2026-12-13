@@ -144,13 +144,14 @@ class PartnerController extends Controller
         }
         $user->save();
 
-        // Update tabel partner (Data Bisnis)
-        $partner = Partner::where('email', $user->email)->first();
-        if ($partner) {
-            $partner->nama_partner = $request->business_name;
-            $partner->no_telepon = $request->whatsapp_number;
-            $partner->save();
-        }
+        // Update tabel partner (Data Bisnis), buat baru jika belum ada
+        $partner = Partner::firstOrNew(['email' => $user->email]);
+        $partner->nama_partner = $request->business_name;
+        $partner->no_telepon = $request->whatsapp_number;
+        // Kolom alamat & logo wajib terisi, form profil belum punya input-nya
+        $partner->alamat = $partner->alamat ?: '-';
+        $partner->logo = $partner->logo ?: '-';
+        $partner->save();
 
         return redirect()->back()->with('success', 'Profil berhasil diperbarui!');
     }
