@@ -16,23 +16,82 @@ class PartnerController extends Controller
         // Ambil 3 produk untuk ditampilkan di halaman /partner (mirip seperti Home)
      $featuredProducts = Product::where('status', 'aktif')
                                    ->inRandomOrder()
-                                   ->take(3)
+                                   ->take(5)
                                    ->get();
 
-        return view('home', compact('featuredProducts'));
+        return view('partner.index', compact('featuredProducts'));
+    }
+
+    public function productDetail($id)
+    {
+        // Ambil produk berdasarkan ID
+        $product = Product::findOrFail($id);
+
+        // Kirim ke view
+        return view('partner.product-detail', compact('product'));
     }
 
     public function checkout()
     {
-        // Pastikan kamu sudah punya file resources/views/partner/checkout.blade.php
-        return view('partner.checkout');
+        $user = Auth::user();
+        $partner = Partner::where('email', $user->email)->first();
+
+        // Ambil data keranjang dari Session
+        $cart = session()->get('cart', []);
+        $subtotal = 0;
+        $totalPots = 0;
+
+        foreach ($cart as $item) {
+            $subtotal += $item['price'] * $item['quantity'];
+            $totalPots += $item['quantity'];
+        }
+
+        $shippingCost = 250000;
+        $total = $subtotal + $shippingCost;
+        return view('partner.checkout', compact('partner', 'cart', 'subtotal', 'totalPots', 'shippingCost', 'total'));
     }
 
-    // TAMBAHKAN FUNGSI INI JUGA (Untuk halaman pembayaran nanti)
-    public function payment()
+    
+    public function payment(Request $request)
     {
-        // Pastikan kamu sudah punya file resources/views/partner/payment.blade.php
-        return view('partner.payment');
+        $cart = session()->get('cart', []);
+        $subtotal = 0;
+        $totalPots = 0;
+
+        foreach ($cart as $item) {
+        $subtotal += $item['price'] * $item['quantity'];
+        $totalPots += $item['quantity'];
+         }
+
+        $shippingCost = 250000;
+        $total = $subtotal + $shippingCost;
+
+        $paymentMethod = request('payment_method', 'BCA Virtual Account'); // Jika tidak ada, default ke BCA
+        $orderId = 'CO-' . date('Ymd') . '-' . rand(100, 999);
+
+        $businessName = $request->input('business_name', 'Nama Bisnis Tidak Diketahui');
+        $contactPerson = $request->input('contact_person', '-');
+        $whatsapp = $request->input('whatsapp', '-');
+        $address = $request->input('address', '-');
+        $city = $request->input('city', '-');
+        $postalCode = $request->input('postal_code', '-');
+
+        return view('partner.payment', compact(
+            'cart',
+            'subtotal',
+            'totalPots',
+            'shippingCost',
+            'total',
+            'paymentMethod',
+            'orderId',
+            'businessName',
+            'contactPerson',
+            'whatsapp',
+            'address',
+            'city',
+            'postalCode'
+        ));
+
     }
 
     public function dashboard()

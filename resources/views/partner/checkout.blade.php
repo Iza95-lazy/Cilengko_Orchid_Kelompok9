@@ -1,7 +1,9 @@
 @extends('layouts.app')
 
+@section('title', 'Checkout - Cilengko Orchid')
+
 @section('content')
-    <div class="container">
+    <div class="checkout-page-wrapper">
 
         <!-- Page Header -->
         <div class="page-header">
@@ -21,130 +23,139 @@
         <!-- Layout Kiri Kanan -->
         <div class="checkout-layout">
 
-            <!-- Kiri: Form -->
+            <!-- KIRI: FORMULIR -->
             <div class="checkout-main">
                 <h2 class="form-section__title">Delivery details</h2>
 
-                <form id="form-checkout" action="{{ url('/payment') }}" method="GET">
+                <form id="form-checkout" action="{{ route('payment') }}" method="GET">
                     <div class="form-grid form-grid--2col">
-                        <div class="form-group" style="grid-column: span 2;">
+                        <div class="form-group span-2">
                             <label class="form-label">Business name *</label>
-                            <input type="text" class="form-control" value="Taman Rasa Nursery">
+                            <!-- Auto-fill dari data bisnis partner -->
+                            <input type="text" class="form-control" name="business_name" value="{{ $partner->nama_partner ?? '' }}" required>
                         </div>
 
-                        <div class="form-group" style="grid-column: span 2;">
+                        <div class="form-group span-2">
                             <label class="form-label">Business e-mail *</label>
-                            <input type="email" class="form-control" value="hello@tamanrasa.id">
+                            <!-- Auto-fill dari email user login -->
+                            <input type="email" class="form-control" name="business_email" value="{{ Auth::user()->email }}" required>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label">Contact person *</label>
-                            <input type="text" class="form-control" value="Ayu Pratiwi">
+                            <!-- Auto-fill dari nama user login -->
+                            <input type="text" class="form-control" name="contact_person" value="{{ Auth::user()->name }}" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label">WhatsApp number *</label>
-                            <input type="text" class="form-control" value="+62 812 3456 7890">
+                            <!-- Auto-fill dari no telp partner -->
+                            <input type="text" class="form-control" name="whatsapp" value="{{ $partner->no_telepon ?? '' }}" required>
                         </div>
 
-                        <div class="form-group" style="grid-column: span 2;">
+                        <div class="form-group span-2">
                             <label class="form-label">Delivery address *</label>
-                            <textarea class="form-control">Jl. Anggrek No. 18, Sukajadi
-    Bandung, Jawa Barat</textarea>
+                            <!-- Auto-fill dari alamat partner (jika ada di database) -->
+                            <textarea class="form-control" name="address" rows="3" required>{{ $partner->alamat ?? '' }}</textarea>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label">City *</label>
-                            <input type="text" class="form-control" value="Bandung">
+                            <input type="text" class="form-control" name="city" placeholder="Nama Kota" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Postal code *</label>
-                            <input type="text" class="form-control" value="40161">
+                            <input type="text" class="form-control" name="postal_code" placeholder="Kode Pos" required>
                         </div>
                     </div>
 
-                    <div class="form-section" style="margin-top: 40px;">
+                    <!-- Metode Pengiriman -->
+                    <div class="form-section">
                         <h2 class="form-section__title">Delivery method</h2>
                         <label class="radio-card radio-card--active">
-                            <input type="radio" name="delivery" checked>
+                            <input type="radio" name="delivery" value="plant_cargo" checked>
                             <div class="radio-card__text">
                                 <div class="radio-card__title">Plant cargo</div>
                                 <div class="radio-card__desc">Estimated 2–4 business days after dispatch</div>
                             </div>
-                            <div class="radio-card__price">Rp250.000</div>
+                            <div class="radio-card__price">Rp{{ number_format($shippingCost, 0, ',', '.') }}</div>
                         </label>
                     </div>
 
+                    <!-- Metode Pembayaran -->
                     <div class="form-section">
                         <h2 class="form-section__title">Payment method</h2>
                         <label class="radio-card radio-card--active">
-                            <input type="radio" name="payment" checked>
+                            <input type="radio" name="payment_method" value="BCA Virtual Account" checked onchange="updatePaymentMethod(this.value)">
                             <div class="radio-card__text">
                                 <div class="radio-card__title">BCA Virtual Account</div>
                                 <div class="radio-card__desc">Automatic payment confirmation</div>
-                            </div>
+                             </div>
                         </label>
 
                         <label class="radio-card">
-                            <input type="radio" name="payment">
+                            <input type="radio" name="payment_method" value="Mandiri Virtual Account" onchange="updatePaymentMethod(this.value)">
                             <div class="radio-card__text">
                                 <div class="radio-card__title">Mandiri Virtual Account</div>
                                 <div class="radio-card__desc">Pay from your banking application</div>
                             </div>
                         </label>
                     </div>
-
-                    <!-- Tombol Submit disembunyikan di form, dieksekusi dari sidebar -->
-                    <!-- <button type="submit" id="submit-checkout" style="display: none;"></button> -->
                 </form>
             </div>
 
-            <!-- Kanan: Ringkasan Pesanan -->
+            <!-- KANAN: RINGKASAN PESANAN DINAMIS -->
             <div class="checkout-sidebar">
                 <div class="summary-card">
                     <h3 class="summary-card__title">Order summary</h3>
-                    <p class="summary-note" style="margin-top: 0; margin-bottom: 24px;">2 products • 70 pots</p>
+                    <p class="summary-note">{{ count($cart) }} products • {{ $totalPots }} pots</p>
 
-                    <div class="summary-row">
-                        <span>50 × White</span>
-                        <span>Rp4.000.000</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>20 × Classic</span>
-                        <span>Rp1.700.000</span>
-                    </div>
+                    <div class="summary-divider"></div>
+
+                    <!-- Looping produk dari cart -->
+                    @foreach($cart as $item)
+                        <div class="summary-row">
+                            <span>{{ $item['quantity'] }} × {{ $item['name'] }}</span>
+                            <span>Rp{{ number_format($item['price'] * $item['quantity'], 0, ',', '.') }}</span>
+                        </div>
+                    @endforeach
 
                     <div class="summary-divider"></div>
 
                     <div class="summary-row summary-row--bold">
                         <span>Subtotal</span>
-                        <span>Rp5.700.000</span>
+                        <span>Rp{{ number_format($subtotal, 0, ',', '.') }}</span>
                     </div>
                     <div class="summary-row summary-row--bold">
                         <span>Plant cargo</span>
-                        <span>Rp250.000</span>
+                        <span>Rp{{ number_format($shippingCost, 0, ',', '.') }}</span>
                     </div>
 
                     <div class="summary-divider"></div>
 
-                    <div class="summary-row summary-row--bold" style="font-size: 18px;">
+                    <div class="summary-row summary-row--bold total-row">
                         <span>Total</span>
-                        <span>Rp5.950.000</span>
+                        <span>Rp{{ number_format($total, 0, ',', '.') }}</span>
                     </div>
 
-                    <div style="margin-top: 24px;">
-                        <div class="summary-row summary-row--bold" style="margin-bottom: 8px;">BCA Virtual Account</div>
+                    <div class="payment-info">
+                        <div class="summary-row summary-row--bold" id="summary-payment-method">BCA Virtual Account</div>
                         <p class="summary-note">Your payment number will be created after you place this order.</p>
                     </div>
 
-                    <a href="{{ url('/payment') }}" class="btn btn--green"
-                        style="display:block; width:100%; text-align:center; text-decoration: none; padding: 16px; font-weight: bold; box-sizing: border-box;">
-                        Place order & pay
-                    </a>
+                    <!-- Tombol Submit via Form HTML (tanpa JS) -->
+                    <button type="submit" form="form-checkout" class="btn btn--green" style="display:block; width:100%; ...">Place order & pay</button>
 
-                    <p class="summary-note" style="text-align: center;">By placing your order, you agree to the Partner Terms and delivery conditions.</p>
+                    <p class="summary-note center-text">By placing your order, you agree to the Partner Terms and delivery conditions.</p>
                 </div>
             </div>
 
         </div>
     </div>
+    @push('scripts')
+        <script>
+            function updatePaymentMethod(selectedMethod) {
+                document.getElementById('summary-payment-method').innerText = selectedMethod;
+            }
+        </script>
+    @endpush
 @endsection

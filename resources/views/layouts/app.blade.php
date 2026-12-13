@@ -22,9 +22,13 @@
         @auth
             @if(Auth::user()->role === 'partner')
                 <div style="display: flex; align-items: center; gap: 20px;">
-                    <a href="{{ route('cart.index') }}"
-                        style="color: #1E1E1E; font-size: 24px; position: relative; text-decoration: none;">
-                        <i class="ph ph-shopping-cart"></i>
+                    <a href="{{ route('cart.index') }}" class="nav-cart-btn" title="Lihat Keranjang">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
                     </a>
 
                     <a href="{{ route('cart.index') }}"

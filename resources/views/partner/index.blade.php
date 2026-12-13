@@ -71,6 +71,11 @@
                 </div>
             @endforeach
             </div>
+            <br>
+            <p class="catalog__subtitle">
+                Click here to view our full wholesale catalog.
+            </p>
+            <a href="{{ url('/partner-product') }}" class="btn-primary">More</a>
         </div>
     </section>
 

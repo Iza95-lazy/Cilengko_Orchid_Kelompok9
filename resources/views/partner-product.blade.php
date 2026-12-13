@@ -65,7 +65,7 @@
                         <p class="product-price">Rp{{ number_format($product->price, 0, ',', '.') }} /pot</p>
 
                         <div class="product-actions">
-                            <a href="#" class="btn-add-cart">View Details</a>
+                            <a href="{{ route('partner.product.detail', $product->id) }}" class="btn-add-cart">View Details</a>
                         </div>
                     </div>
                 @empty

@@ -9,56 +9,67 @@ use Illuminate\View\View;
  
 class PartnerCartController extends Controller 
 { 
-    public function index(Request $request): View 
+    public function index() 
     { 
-        return view('cart.index', $this->cartData($request)); 
+        $cart = session()->get('cart', []);
+        $subtotal = 0;
+        $totalPots = 0;
+
+        // Hitung total
+        foreach ($cart as $item) {
+            $subtotal += $item['price'] * $item['quantity'];
+            $totalPots += $item['quantity'];
+        }
+
+        return view('cart.index', compact('cart', 'subtotal', 'totalPots'));
     } 
  
-    public function store(Request $request, Product $product): RedirectResponse 
+    public function store(Request $request, $id)
     { 
-        abort_unless($product->is_active, 404); 
+        $product = Product::findOrFail($id);
+        $cart = session()->get('cart', []);
+        
+        // Minimal pembelian grosir (misal 20)
+        $minOrder = 20; 
+
+        // Jika produk sudah ada di keranjang, tambah jumlahnya
+        if(isset($cart[$id])) {
+            $cart[$id]['quantity'] += $minOrder;
+        } else {
+            // Jika belum ada, buat baru
+            $cart[$id] = [
+                "name" => $product->name,
+                "sku" => $product->sku,
+                "quantity" => $minOrder,
+                "price" => $product->price,
+                "image" => "images/anggrek-putih.png"
+            ];
+        }
+
+        session()->put('cart', $cart);
+        return redirect()->route('cart.index')->with('success', 'Produk berhasil ditambahkan ke keranjang!');
+    } 
  
-        $data = $request->validate([ 
-            'quantity' => ['required', 'integer', 'min:20', 'multiple_of:10'], 
-        ]); 
+    public function update(Request $request, $id)
+    { 
+         if($id && $request->quantity) {
+            $cart = session()->get('cart');
+            $cart[$id]["quantity"] = $request->quantity;
+            session()->put('cart', $cart);
+            return response()->json(['success' => true]);
+        }
+    } 
  
-        $cart = $request->session()->get('cart', []); 
-        $newQty = ($cart[$product->id] ?? 0) + $data['quantity']; 
- 
-        if ($newQty > $product->stock) { 
-            return back()->withErrors(['quantity' => 'Jumlah melebihi stok yang tersedia.']); 
+    public function destroy($id) 
+    { 
+       if($id) {
+            $cart = session()->get('cart');
+            if(isset($cart[$id])) {
+                unset($cart[$id]);
+                session()->put('cart', $cart);
+            }
+            return redirect()->back()->with('success', 'Produk berhasil dihapus!');
         } 
- 
-        $cart[$product->id] = $newQty; 
-        $request->session()->put('cart', $cart); 
- 
-        return redirect()->route('cart.index')->with('success', 'Produk ditambahkan ke keranjang.'); 
-    } 
- 
-    public function update(Request $request, Product $product): RedirectResponse 
-    { 
-        $data = $request->validate([ 
-            'quantity' => ['required', 'integer', 'min:20', 'multiple_of:10'], 
-        ]); 
- 
-        if ($data['quantity'] > $product->stock) { 
-            return back()->withErrors(['quantity' => "Stok {$product->name} hanya {$product->stock}."]); 
-        } 
- 
-        $cart = $request->session()->get('cart', []); 
-        $cart[$product->id] = $data['quantity']; 
-        $request->session()->put('cart', $cart); 
- 
-        return back()->with('success', 'Keranjang diperbarui.'); 
-    } 
- 
-    public function destroy(Request $request, Product $product): RedirectResponse 
-    { 
-        $cart = $request->session()->get('cart', []); 
-        unset($cart[$product->id]); 
-        $request->session()->put('cart', $cart); 
- 
-        return back()->with('success', 'Produk dihapus dari keranjang.'); 
     } 
  
     private function cartData(Request $request): array 

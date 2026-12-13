@@ -1,147 +1,130 @@
 @extends('layouts.app')
 
+@section('title', 'Payment Pending - Cilengko Orchid')
+
 @section('content')
-<div class="container">
-    
-    <!-- Page Header -->
-    <div class="page-header">
-        <span class="page-header__badge">Partner checkout</span>
-        <h1 class="page-header__title">A few details before we grow</h1>
-        <p class="page-header__subtitle">Confirm your delivery details and choose how you'd like to pay.</p>
-        
-        <div class="stepper">
-            <span>01 Cart</span>
-            <span class="stepper__divider"></span>
-            <span>02 Checkout</span>
-            <span class="stepper__divider"></span>
-            <span class="stepper__item--active">03 Payment</span>
-        </div>
-    </div>
+    <div class="payment-page-wrapper">
 
-    <!-- Layout Kiri Kanan -->
-    <div class="checkout-layout">
-        
-        <!-- Kiri: Form -->
-        <div class="checkout-main">
-            <h2 class="form-section__title">Delivery details</h2>
-            
-            <form action="{{ url('/payment') }}" method="GET">
-                <div class="form-grid form-grid--2col">
-                    <div class="form-group" style="grid-column: span 2;">
-                        <label class="form-label">Business name *</label>
-                        <input type="text" class="form-control" value="Taman Rasa Nursery">
-                    </div>
-                    
-                    <div class="form-group" style="grid-column: span 2;">
-                        <label class="form-label">Business e-mail *</label>
-                        <input type="email" class="form-control" value="hello@tamanrasa.id">
-                    </div>
+        <!-- Page Header -->
+        <div class="page-header">
+            <span class="page-header__badge">Payment pending</span>
+            <h1 class="page-header__title">Complete your payment</h1>
+            <p class="page-header__subtitle">Your order is placed. One more step before we prepare your orchids.</p>
 
-                    <div class="form-group">
-                        <label class="form-label">Contact person *</label>
-                        <input type="text" class="form-control" value="Ayu Pratiwi">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">WhatsApp number *</label>
-                        <input type="text" class="form-control" value="+62 812 3456 7890">
-                    </div>
-
-                    <div class="form-group" style="grid-column: span 2;">
-                        <label class="form-label">Delivery address *</label>
-                        <textarea class="form-control">Jl. Anggrek No. 18, Sukajadi
-Bandung, Jawa Barat</textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">City *</label>
-                        <input type="text" class="form-control" value="Bandung">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Postal code *</label>
-                        <input type="text" class="form-control" value="40161">
-                    </div>
-                </div>
-
-                <div class="form-section" style="margin-top: 40px;">
-                    <h2 class="form-section__title">Delivery method</h2>
-                    <label class="radio-card radio-card--active">
-                        <input type="radio" name="delivery" checked>
-                        <div class="radio-card__text">
-                            <div class="radio-card__title">Plant cargo</div>
-                            <div class="radio-card__desc">Estimated 2–4 business days after dispatch</div>
-                        </div>
-                        <div class="radio-card__price">Rp250.000</div>
-                    </label>
-                </div>
-
-                <div class="form-section">
-                    <h2 class="form-section__title">Payment method</h2>
-                    <label class="radio-card radio-card--active">
-                        <input type="radio" name="payment" checked>
-                        <div class="radio-card__text">
-                            <div class="radio-card__title">BCA Virtual Account</div>
-                            <div class="radio-card__desc">Automatic payment confirmation</div>
-                        </div>
-                    </label>
-                    
-                    <label class="radio-card">
-                        <input type="radio" name="payment">
-                        <div class="radio-card__text">
-                            <div class="radio-card__title">Mandiri Virtual Account</div>
-                            <div class="radio-card__desc">Pay from your banking application</div>
-                        </div>
-                    </label>
-                </div>
-                
-                <!-- Tombol Submit disembunyikan di form, dieksekusi dari sidebar -->
-                <button type="submit" id="submit-checkout" style="display: none;"></button>
-            </form>
-        </div>
-
-        <!-- Kanan: Ringkasan Pesanan -->
-        <div class="checkout-sidebar">
-            <div class="summary-card">
-                <h3 class="summary-card__title">Order summary</h3>
-                <p class="summary-note" style="margin-top: 0; margin-bottom: 24px;">2 products • 70 pots</p>
-                
-                <div class="summary-row">
-                    <span>50 × White</span>
-                    <span>Rp4.000.000</span>
-                </div>
-                <div class="summary-row">
-                    <span>20 × Classic</span>
-                    <span>Rp1.700.000</span>
-                </div>
-                
-                <div class="summary-divider"></div>
-                
-                <div class="summary-row summary-row--bold">
-                    <span>Subtotal</span>
-                    <span>Rp5.700.000</span>
-                </div>
-                <div class="summary-row summary-row--bold">
-                    <span>Plant cargo</span>
-                    <span>Rp250.000</span>
-                </div>
-                
-                <div class="summary-divider"></div>
-                
-                <div class="summary-row summary-row--bold" style="font-size: 18px;">
-                    <span>Total</span>
-                    <span>Rp5.950.000</span>
-                </div>
-
-                <div style="margin-top: 24px;">
-                    <div class="summary-row summary-row--bold" style="margin-bottom: 8px;">BCA Virtual Account</div>
-                    <p class="summary-note">Your payment number will be created after you place this order.</p>
-                </div>
-
-                <button type="button" onclick="document.getElementById('submit-checkout').click()" class="btn btn--green" style="display:block; width:100%; text-align:center; border:none; cursor:pointer;">Place order & pay</button>
-
-                <p class="summary-note" style="text-align: center;">By placing your order, you agree to the Partner Terms and delivery conditions.</p>
+            <div class="stepper">
+                <span>01 Cart</span>
+                <span class="stepper__divider"></span>
+                <span>02 Checkout</span>
+                <span class="stepper__divider"></span>
+                <span class="stepper__item--active">03 Payment</span>
             </div>
         </div>
 
+        <!-- Layout Kiri Kanan -->
+        <div class="checkout-layout">
+
+            <!-- KIRI: INSTRUKSI PEMBAYARAN -->
+            <div class="checkout-main">
+
+                <!-- Card Instruksi Transfer -->
+                <div class="payment-instruction-card">
+                    <h3 class="payment-instruction-title">{{ $paymentMethod }}</h3>
+                    <p class="payment-instruction-label">Total payment</p>
+                    <h2 class="payment-instruction-amount">Rp{{ number_format($total, 0, ',', '.') }}</h2>
+                    <p class="payment-instruction-deadline">Pay before {{ date('d M Y, H:i', strtotime('+1 day')) }} WIB</p>
+
+                    <div class="summary-divider"></div>
+
+                    <!-- Kotak Nomor VA -->
+                    <div class="va-box">
+                        <p class="va-label">Example virtual account number</p>
+                        <h3 class="va-number">0000 1234 5678 9012</h3>
+                        <p class="va-name">Cilengko Orchid • Example account</p>
+
+                        <button type="button" class="btn btn--dark" style="padding: 10px 24px; font-size: 14px; margin-top: 16px;">Copy number</button>
+                    </div>
+
+                    <p class="payment-warning">Preview only. Do not transfer to this example account.</p>
+                </div>
+
+                <!-- Tombol Aksi Bawah -->
+                <div class="payment-actions">
+                    <a href="#" class="btn btn--green">Check payment status</a>
+                    <a href="{{ url('/partner-product') }}" class="btn btn--green">Back to catalog</a>
+                </div>
+
+                <!-- Panduan Pembayaran -->
+                <div class="how-to-pay">
+                    <h3 class="how-to-pay-title">How to pay</h3>
+                    <div class="how-to-pay-step">
+                        <span class="step-number">01</span>
+                        <p>Open your banking app and select Virtual Account.</p>
+                    </div>
+                    <div class="how-to-pay-step">
+                        <span class="step-number">02</span>
+                        <p>Enter your payment number and check the amount.</p>
+                    </div>
+                    <div class="how-to-pay-step">
+                        <span class="step-number">03</span>
+                        <p>Confirm the transfer and keep your payment receipt.</p>
+                    </div>
+                    <p class="payment-warning">Your payment status will update after confirmation from the bank. We will also send an update to your business e-mail.</p>
+                </div>
+
+                <!-- Bantuan -->
+                <div class="help-card">
+                    <h3 class="help-card-title">Need a hand?</h3>
+                    <p class="help-card-desc">Contact our team and mention your order number. We're here to help your business grow.</p>
+                    <a href="#" class="btn btn--dark">Contact us</a>
+                </div>
+            </div>
+
+            <!-- KANAN: RINCIAN PESANAN -->
+            <div class="checkout-sidebar">
+                <div class="summary-card">
+                    <h3 class="summary-card__title">Your order</h3>
+                    <p class="order-id-text">{{ $orderId }}</p>
+                    <p class="order-date-text">{{ date('d M Y') }} • Awaiting payment</p>
+
+                    <div class="summary-divider"></div>
+
+                    <!-- Looping Produk -->
+                    @foreach($cart as $item)
+                        <div class="summary-row">
+                            <span>{{ $item['quantity'] }} × {{ $item['name'] }}</span>
+                            <span>Rp{{ number_format($item['price'] * $item['quantity'], 0, ',', '.') }}</span>
+                        </div>
+                    @endforeach
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>Rp{{ number_format($subtotal, 0, ',', '.') }}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Plant cargo</span>
+                        <span>Rp{{ number_format($shippingCost, 0, ',', '.') }}</span>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-row summary-row--bold" style="font-size: 18px;">
+                        <span>Total</span>
+                        <span>Rp{{ number_format($total, 0, ',', '.') }}</span>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <p class="va-label">Deliver to</p>
+                    <p class="summary-row summary-row--bold" style="margin-bottom: 4px;">{{ $businessName }}</p>
+                    <p class="order-date-text">{{ $contactPerson }}<br>{{ $whatsapp }}</p>
+                    <p class="order-date-text">{{ $address }}<br>{{ $city }}, {{ $postalCode }}</p>
+
+                    <p class="payment-warning">Your order will be prepared after payment has been confirmed.</p>
+                </div>
+            </div>
+
+        </div>
     </div>
-</div>
 @endsection

@@ -61,6 +61,7 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::get('/partner/dashboard', [PartnerController::class, 'dashboard'])->name('partner.dashboard');
     Route::get('/partner/profile', [PartnerController::class, 'profile'])->name('partner.profile');
     Route::put('/partner/profile', [PartnerController::class, 'updateProfile'])->name('partner.profile.update');
+    Route::get('/partner-product/detail/{id}', [PartnerController::class, 'productDetail'])->name('partner.product.detail');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -80,7 +81,7 @@ Route::view('/about', 'about');
 Route::get('/catalog', [HomeController::class, 'catalog']);
 
 // Halaman Detail Catalog
-Route::view('/catalog/detail', 'catalog-detail');
+Route::get('/catalog/detail/{id}', [HomeController::class, 'showDetail'])->name('catalog.detail');
 
 // Halaman Contact
 Route::view('/contact', 'contact');

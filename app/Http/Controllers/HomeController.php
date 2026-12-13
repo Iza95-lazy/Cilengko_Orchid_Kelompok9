@@ -65,4 +65,13 @@ class HomeController extends Controller
         // Kirim variabel $products ke view
         return view('partner-product', compact('products'));
     }
+
+    public function showDetail($id)
+    {
+        // Cari produk berdasarkan ID yang diklik
+        $product = Product::findOrFail($id);
+
+        // Kirim data produk ke view catalog-detail
+        return view('catalog-detail', compact('product'));
+    }
 }

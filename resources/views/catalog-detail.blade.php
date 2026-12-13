@@ -21,7 +21,11 @@
             </div>
 
             <div class="product-info-container">
-                <h2>Phalaenopsis, Classic White Elegance</h2>
+                <h2>{{ $product->name }}</h2>
+                <h3 class="product-price-detail">
+                    Rp{{ number_format($product->price, 0, ',', '.') }} <span>/ pot</span>
+                </h3>
+                <p class="product-sku-detail">SKU: {{ $product->sku }}</p>
                 <p class="product-desc">
                     Phalaenopsis orchids are beloved for their graceful, long-lasting blooms and effortless indoor charm. Grown with care and sustainable practices, each stem brings refined natural beauty to homes, gifts, and modern spaces.
                 </p>
@@ -58,7 +62,7 @@
                 <span class="stat-label">Likes</span>
             </div>
             <div class="stat-item">
-                <span class="stat-number">100</span>
+                <span class="stat-number">{{ $product->stock }}</span>
                 <span class="stat-label">Stock</span>
             </div>
             <div class="stat-item">
