@@ -485,6 +485,13 @@
             });
         });
 
+                // Tekan Enter di pencarian atas untuk loncat ke katalog
+        globalSearch?.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                document.getElementById('katalog-anggrek')?.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        
         catalogSearch?.addEventListener('input', applyCatalogFilter);
         globalSearch?.addEventListener('input', () => {
             if (catalogSearch && globalSearch) {
