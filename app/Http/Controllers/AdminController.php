@@ -98,7 +98,7 @@ class AdminController extends Controller
             ],
         ];
 
-        $orchids = $orchids = Product::latest()->take(4)->get();
+        $orchids = Product::latest()->get();
 
         $recentMessages = [
             [
