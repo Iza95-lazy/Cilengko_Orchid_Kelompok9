@@ -20,7 +20,7 @@
             <a href="{{ url('/catalog') }}" class="{{ Request::is('catalog*') ? 'active' : '' }}">Catalog</a>
             <a href="{{ url('/contact') }}" class="{{ Request::is('contact') ? 'active' : '' }}">Contact</a>
         </div>
-        <a href="{{ url('/partner') }}" class="btn-partner">Partner</a>
+        <a href="{{ url('/partner-login') }}" class="btn-partner">Partner</a>
     </nav>
 
     <main>
@@ -53,17 +53,17 @@
                 <div class="footer-col">
                     <h4>Find</h4>
                     <ul>
-                        <li><a href="#">Shopee</a></li>
-                        <li><a href="#">Tiktok</a></li>
-                        <li><a href="#">Instagram</a></li>
+                        <li><a href="https://shopee.co.id/" target="_blank" rel="noopener noreferrer">Shopee</a></li>
+                        <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">Tiktok</a></li>
+                        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h4>Contact</h4>
                     <ul>
-                        <li><a href="#">1-23-4 Sakura, Shibuya-ku,<br>Tokyo 150-0002, Japan</a></li>
-                        <li><a href="#">CilengkoOrchid@gmail.com</a></li>
-                        <li><a href="#">+971 4 888 8888</a></li>
+                        <li><a href="https://maps.app.goo.gl/vxJciy28PkwP1o3U8" target="_blank" rel="noopener noreferrer">1-23-4 Sakura, Shibuya-ku,<br>Tokyo 150-0002, Japan</a></li>
+                        <li><a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">CilengkoOrchid@gmail.com</a></li>
+                        <li><a href="https://wa.me/6281225555823" target="_blank" rel="noopener noreferrer">+62 812-2555-5823</a></li>
                     </ul>
                 </div>
             </div>
