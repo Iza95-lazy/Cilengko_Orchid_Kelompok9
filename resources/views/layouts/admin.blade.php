@@ -204,6 +204,21 @@
                 }
             });
         })();
+        
+            // Pindahkan warna hijau ke menu yang diklik
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+            function setActiveLink() {
+                const target = document.querySelector('.sidebar-link[href="' + window.location.hash + '"]');
+                if (!target) {
+                    return;
+                }
+                sidebarLinks.forEach((link) => link.classList.remove('sidebar-link--active'));
+                target.classList.add('sidebar-link--active');
+            }
+
+            window.addEventListener('hashchange', setActiveLink);
+            setActiveLink();
     </script>
     @stack('scripts')
 </body>
