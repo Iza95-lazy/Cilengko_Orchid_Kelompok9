@@ -227,7 +227,7 @@
                                     <h2 class="panel-card__title">Katalog anggrek</h2>
                                     <p class="panel-card__subtitle">Kelola koleksi dan ketersediaan anggrek Anda.</p>
                                 </div>
-                                <a href="{{ url('/partner-product') }}" class="panel-card__link">
+                                <a href="{{ url('/catalog') }}" class="panel-card__link">
                                     <span>Lihat semua</span>
                                     <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
                                 </a>
