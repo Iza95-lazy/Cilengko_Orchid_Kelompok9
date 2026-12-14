@@ -4,6 +4,11 @@
 @section('breadcrumb', 'Dashboard')
 
 @section('content')
+@if (session('success'))
+    <div style="padding: 14px 18px; margin-bottom: 16px; border-radius: 12px; background: #eef8e6; color: #3f7d1f;">
+        {{ session('success') }}
+    </div>
+@endif
                     <!-- PAGE HEADER -->
                     <section class="page-head">
                         <div>
