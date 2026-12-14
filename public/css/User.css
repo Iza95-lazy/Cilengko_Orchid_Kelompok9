@@ -125,34 +125,78 @@ ul {
     justify-content: center;
     align-items: center;
     gap: 16px;
+    margin-top: 20px;
 }
 
 .filter-tabs {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    background: var(--light-gray);
+    border-radius: 100px;
 }
 
 .filter-btn {
     padding: 10px 24px;
-    border-radius: 50px;
-    background: #F3F4F6;
-    color: #1E1E1E;
-    text-decoration: none;
-    font-weight: 500;
+    border: none;
+    border-radius: 100px;
+    background: transparent;
+    color: var(--dark-bg);
+    font-family: inherit;
     font-size: 15px;
-    transition: 0.3s;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .filter-btn:hover {
-    background: #E5E7EB;
+    background: rgba(30, 30, 30, 0.07);
+}
+
+.filter-btn:focus-visible {
+    outline: 2px solid var(--primary-green);
+    outline-offset: 2px;
 }
 
 .filter-btn.active {
-    background: #83C442;
-    color: white;
+    background: var(--primary-green);
+    color: var(--white);
+    box-shadow: 0 6px 16px rgba(131, 196, 66, 0.32);
+}
+
+.filter-btn.active:hover {
+    background: #75b236;
+}
+
+.sort-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 12px 44px 12px 20px;
+    border: 1px solid rgba(30, 30, 30, 0.12);
+    border-radius: 100px;
+    background-color: var(--white);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%231E1E1E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    background-size: 12px;
+    color: var(--dark-bg);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sort-select:hover {
+    border-color: rgba(30, 30, 30, 0.28);
+}
+
+.sort-select:focus {
+    outline: none;
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 4px rgba(131, 196, 66, 0.18);
 }
 
 .product-card {
