@@ -276,7 +276,7 @@
                                         @foreach ($orchids as $orchid)
                                             <tr
                                                 class="catalog-row"
-                                                data-status="{{ $orchid['status_key'] }}"
+                                                data-status="{{ $orchid->status === 'aktif' ? 'aktif' : 'draf' }}"
                                                 data-search="{{ strtolower($orchid['name'] . ' ' . $orchid['sku']) }}"
                                             >
                                                 <td>
