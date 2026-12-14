@@ -118,10 +118,13 @@
                         <div class="sidebar-user__role">Administrator</div>
                     </div>
                 </div>
-                <a href="{{ url('/') }}" class="sidebar-logout">
-                    <i class="ph ph-sign-out" aria-hidden="true"></i>
-                    <span>Keluar</span>
-                </a>
+                <form action="{{ route('logout') }}" method="POST">
+    @csrf
+    <button type="submit" class="sidebar-logout" style="background: none; border: 0; cursor: pointer; font: inherit;">
+        <i class="ph ph-sign-out" aria-hidden="true"></i>
+        <span>Keluar</span>
+    </button>
+</form>
             </div>
         </aside>
 
