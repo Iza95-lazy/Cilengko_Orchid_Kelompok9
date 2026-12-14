@@ -237,15 +237,15 @@
                                 <div class="filter-tabs" role="tablist" aria-label="Filter status katalog">
                                     <button type="button" class="filter-tab is-active" data-status-filter="all" role="tab" aria-selected="true">
                                         <span>Semua</span>
-                                        <span class="filter-tab__count">128</span>
+                                        <span class="filter-tab__count">{{ $orchids->count() }}</span>
                                     </button>
                                     <button type="button" class="filter-tab" data-status-filter="aktif" role="tab" aria-selected="false">
                                         <span>Aktif</span>
-                                        <span class="filter-tab__count">124</span>
+                                        <span class="filter-tab__count">{{ $orchids->where('status', 'aktif')->count() }}</span>
                                     </button>
                                     <button type="button" class="filter-tab" data-status-filter="draf" role="tab" aria-selected="false">
                                         <span>Draf</span>
-                                        <span class="filter-tab__count">4</span>
+                                        <span class="filter-tab__count">{{ $orchids->where('status', '!=', 'aktif')->count() }}</span>
                                     </button>
                                 </div>
 
@@ -334,7 +334,7 @@
                             </div>
 
                             <div class="catalog-footer">
-                                <span class="catalog-footer__info" id="catalogCountInfo">Menampilkan 1&ndash;4 dari 128 anggrek</span>
+                                <span class="catalog-footer__info" id="catalogCountInfo">Menampilkan {{ $orchids->count() }} anggrek</span>
                                 <div class="pagination" aria-label="Navigasi halaman katalog">
                                     <button type="button" class="pagination__btn" aria-label="Halaman sebelumnya">
                                         <i class="ph ph-caret-left" aria-hidden="true"></i>
@@ -464,7 +464,7 @@
             if (countInfo) {
                 countInfo.textContent = visibleCount === 0
                     ? 'Menampilkan 0 anggrek'
-                    : `Menampilkan 1\u2013${visibleCount} dari 128 anggrek`;
+                    : `Menampilkan ${visibleCount} dari ${rows.length} anggrek`;
             }
         }
 
