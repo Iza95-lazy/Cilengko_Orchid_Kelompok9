@@ -11,16 +11,16 @@ use App\Http\Controllers\HomeController;
 // tampilam
 Route::get('/', [HomeController::class, 'index']);
 
-Route::get('/partner-product', [HomeController::class, 'partnerProduct']);
-
-Route::get('/partner-contact', function () {
-    return view('partner-contact');
+// Area partner: wajib login sebagai partner
+Route::middleware(['auth', 'role:partner'])->group(function () {
+    Route::get('/partner', [PartnerController::class, 'index']);
+    Route::get('/partner-product', [HomeController::class, 'partnerProduct']);
+    Route::get('/partner-contact', function () {
+        return view('partner-contact');
+    });
 });
 
-// Halaman Partner (Landing Page Partner)
-Route::get('/partner', [PartnerController::class, 'index']);
-
-// Menampilkan form
+// Menampilkan form (publik, agar partner bisa login/daftar)
 Route::get('/partner-login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/partner-register', [AuthController::class, 'showRegister'])->name('register');
 
