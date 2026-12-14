@@ -24,8 +24,8 @@ class AdminController extends Controller
             [
                 'label' => 'Katalog aktif',
                 'icon' => 'ph-cube',
-                'value' => '124',
-                'badge' => '+ 8',
+                'value' => Product::where('status', 'aktif')->count(),
+                'badge' => '+ ' . Product::where('created_at', '>=', now()->startOfMonth())->count(),
                 'hint' => 'anggrek baru bulan ini',
             ],
             [
