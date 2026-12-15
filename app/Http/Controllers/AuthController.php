@@ -77,7 +77,6 @@ class AuthController extends Controller
         'logo' => '-',
         ]);
 
-
         Auth::login($user);
         $request->session()->regenerate();
 

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.partner')
 
 @section('content')
     <div class="container" style="margin: 80px auto; padding: 50px; max-width: 1000px; width: 90%; background: #ffffff; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); min-height: 60vh; display: flex; flex-direction: column; justify-content: center;">

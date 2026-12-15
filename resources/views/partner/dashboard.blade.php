@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.partner')
 
 @section('content')
 <div class="container" style="padding: 80px 20px; text-align: center;">
