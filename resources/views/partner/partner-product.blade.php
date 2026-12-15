@@ -4,7 +4,7 @@
 
 @section('content')
     <header class="catalog-header">
-        <a href="{{ route('partner.dashboard') }}" class="btn-back" aria-label="Kembali ke Home">
+        <a href="/partner" class="btn-back" aria-label="Kembali ke Home">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
         </a>
 
@@ -15,15 +15,11 @@
 
             <form action="{{ url('/partner-product') }}" method="GET">
                 <div class="search-bar">
-                    <input type="text" id="search-input" name="search" value="{{ request('search') }}" placeholder="Find your orchid" aria-label="Cari anggrek">
-                    <button type="submit" class="search-btn" aria-label="Cari">
-                        <!-- SVG Search Icon (Putih) -->
-                        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="11" cy="11" r="7" stroke="#FFFFFF" stroke-width="2.5"/>
-                            <path d="M16.5 16.5L21 21" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-                        </svg>
-                    </button>
-                </div>
+                        <input type="text" id="search-input" name="search" value="{{ request('search') }}" placeholder="Find your orchid" aria-label="Cari anggrek">
+                        <button type="submit" class="search-btn" aria-label="Cari">
+                            <img src="{{ asset('images/Search.png') }}" alt="Search">
+                        </button>
+                    </div>
 
                     <div class="filter-sort-wrapper">
                     <!-- Filter Tabs -->

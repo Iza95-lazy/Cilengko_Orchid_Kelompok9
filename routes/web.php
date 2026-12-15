@@ -46,6 +46,7 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::put('/partner/profile', [PartnerController::class, 'updateProfile'])->name('partner.profile.update');
     Route::get('/partner-product/detail/{id}', [PartnerController::class, 'productDetail'])->name('partner.product.detail');
     Route::post('/partner-product/detail/{id}/buy-now', [PartnerController::class, 'buyNow'])->name('partner.buy-now');
+    Route::post('/checkout/buy-now/{product}', [PartnerCartController::class, 'buyNow'])->name('checkout.buy-now');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {

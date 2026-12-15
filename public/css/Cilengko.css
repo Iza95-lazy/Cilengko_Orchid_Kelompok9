@@ -358,6 +358,18 @@ ul {
 }
 
 /* Kartu Produk */
+.product-actions {
+    margin-top: 16px;
+}
+
+.product-actions form {
+    margin: 0;
+}
+
+.product-actions .btn {
+    margin: 0;
+}
+
 .product-card {
     display: flex;
     flex-direction: column;
@@ -486,7 +498,7 @@ ul {
 /* Tombol Back */
 .catalog-header .btn-back {
     position: absolute;
-    top: 208px; /* Disesuaikan dengan posisi di Figma */
+    top: 208px;
     left: 370px;
     display: flex;
     justify-content: center;
@@ -553,16 +565,19 @@ ul {
 
 /* --- Search Bar --- */
 .search-bar {
+    box-sizing: border-box;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    width: 848px;
-    max-width: 100%;
+    font-family: 'Google Sans Flex';
+    align-items: center;
+    width: 100%;
+    max-width: 864px;
     height: 75px;
-    background: #F3F3F6;
+    background: var(--light-gray);
     border-radius: 100px;
-    padding: 9px 9px 9px 30px;
-    margin-top: 50px;
+    margin: 0 auto 60px;
+    padding: 9px 9px 9px 46px;
+    transition: border-color 0.3s;
 }
 
 .search-bar input {
@@ -600,38 +615,35 @@ ul {
 
 /* --- Main Grid --- */
 .catalog-main {
-    max-width: 1728px;
+    max-width: 1733px;
     margin: 0 auto;
-    padding: 40px 94px 120px;
+    padding: 0 97px 100px;
 }
 
 .catalog-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 90px 33px;
-    width: 100%;
 }
 
-/* --- Card Produk --- */
 .catalog-card {
     display: flex;
     flex-direction: column;
     gap: 36px;
+    background: transparent;
 }
 
 .card-image {
     width: 100%;
-    height: 309px;
+    height: 310px;
     border-radius: 22px;
     overflow: hidden;
-    background: #F3F3F6;
 }
 
 .card-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
 }
 
 .card-content {
@@ -641,44 +653,18 @@ ul {
 }
 
 .card-content h3 {
-    font-family: 'Google Sans', sans-serif;
-    font-weight: 500;
     font-size: 30px;
-    line-height: 35px;
-    color: #1E1E1E;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--dark-bg);
     margin: 0;
 }
 
 .card-content p {
-    font-family: 'Google Sans Flex', sans-serif;
-    font-weight: 400;
     font-size: 22px;
-    line-height: 28px;
-    color: rgba(30, 30, 30, 0.5);
+    line-height: 1.4;
+    color: var(--text-gray);
     margin: 0;
-}
-
-/* Tombol See More */
-.btn-see-more {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    padding: 10px 26px;
-    width: fit-content;
-    border: 1px solid #83C442;
-    border-radius: 100px;
-    font-family: 'Google Sans', sans-serif;
-    font-weight: 500;
-    font-size: 22px;
-    line-height: 28px;
-    color: #83C442;
-    text-decoration: none;
-    transition: 0.3s ease;
-}
-
-.btn-see-more:hover {
-    background: #83C442;
-    color: #FFFFFF;
 }
 
 /* --- Responsive Design --- */
@@ -1340,7 +1326,10 @@ ul {
 }
 
 .product-actions {
-    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 30px;
 }
 
 
@@ -2502,37 +2491,6 @@ ul {
 }
 
 /* Tombol Aksi & Form Keranjang */
-.product-actions-detail {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.btn-heart {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    border: 1px solid #E5E7EB;
-    background: transparent;
-    color: #1E1E1E;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn-heart:hover, .btn-heart[aria-pressed="true"] {
-    background: #FEE2E2;
-    color: #EF4444;
-    border-color: #FEE2E2;
-}
-
-.btn-heart svg {
-    width: 24px;
-    height: 24px;
-}
-
 .add-to-cart-form {
     margin: 0;
     flex: 1; /* Agar tombol mengisi sisa ruang */
@@ -2552,6 +2510,22 @@ ul {
 }
 
 .btn-add-cart-full:hover {
+    background: #73b036;
+}
+
+.btn-add-cart {
+    display: inline-block;
+    background: #83C442;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-add-cart:hover {
     background: #73b036;
 }
 
@@ -2587,33 +2561,32 @@ ul {
 
 /* Stats Section (Bawah) */
 .stats-section {
-    max-width: 1200px;
-    margin: 0 auto 60px;
-    padding: 0 20px;
-}
-
-.stats-container {
     display: flex;
     justify-content: space-around;
-    padding: 30px;
-    border-top: 1px solid #E5E7EB;
+    align-items: center;
+    padding: 80px 0;
+    background: var(--white);
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
 }
 
 .stat-item {
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
 }
 
 .stat-number {
-    display: block;
-    font-size: 32px;
-    font-weight: 600;
-    color: #1E1E1E;
+    font-size: 110px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--dark-bg);
 }
 
 .stat-label {
-    font-size: 14px;
-    color: #6B7280;
-    margin-top: 4px;
+    font-size: 36px;
+    color: var(--text-gray);
 }
 
 .cart-page-wrapper {

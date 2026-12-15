@@ -5,9 +5,12 @@
 @section('content')
     <header class="detail-header">
         <a href="{{ url('/partner-product') }}" class="btn-back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
         </a>
-        
+
         <div class="header-content">
             <span class="badge">{{ explode(',', $product->name)[0] }}</span>
             <h1>{{ $product->name }}</h1>
@@ -22,14 +25,16 @@
 
             <div class="product-info-container">
                 <h2>{{ $product->name }}</h2>
-                
+
                 <h3 class="product-price-detail">
                     Rp{{ number_format($product->price, 0, ',', '.') }} <span>/ pot</span>
                 </h3>
                 <p class="product-sku-detail">SKU: {{ $product->sku }}</p>
 
                 <p class="product-desc">
-                    Phalaenopsis orchids are beloved for their graceful, long-lasting blooms and effortless indoor charm. Grown with care and sustainable practices, each stem brings refined natural beauty to homes, gifts, and modern spaces.
+                    Phalaenopsis orchids are beloved for their graceful, long-lasting blooms and effortless indoor charm.
+                    Grown with care and sustainable practices, each stem brings refined natural beauty to homes, gifts, and
+                    modern spaces.
                 </p>
 
                 <!-- KOTAK INFORMASI GROSIR (Hanya muncul untuk partner) -->
@@ -37,21 +42,23 @@
                     <p class="b2b-info-text">Minimum Order: 20 pot</p>
                     <p class="b2b-info-subtext">Tersedia stok: {{ $product->stock }} pot</p>
                 </div>
-                
-                <div class="product-actions-detail">
-                    <button type="button" class="btn-heart" aria-label="Suka" aria-pressed="false" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                    </button>
-                    
-                    <!-- TOMBOL ADD TO CART GROSIR -->
+
+                <!-- TOMBOL ADD TO CART GROSIR -->
+                <div class="product-actions">
+                    <form action="{{ route('checkout.buy-now', $product->id) }}" method="POST" style="display:inline;">
+                        @csrf
+                        <input type="hidden" name="qty" value="20">
+                        <button type="submit" class="btn btn--green">Buy Now</button>
+                    </form>
+
                     <form action="{{ route('cart.store', $product->id) }}" method="POST" class="add-to-cart-form">
                         @csrf
-                        <button type="submit" class="btn-add-cart-full">
-                            Tambah ke Keranjang Grosir
-                        </button>
+                        <input type="hidden" name="qty" value="20">
+                        <button type="submit" class="btn btn--green">Add to cart</button>
                     </form>
                 </div>
             </div>
+        </div>
         </div>
     </main>
 
@@ -59,18 +66,19 @@
         <div class="tips-trick-grid">
             <article class="info-box">
                 <h3>Tips</h3>
-                <p>Place your Phalaenopsis in bright, indirect light and water only when the potting mix feels slightly dry. Avoid letting excess water sit in the pot so the roots stay healthy and strong.</p>
+                <p>Place your Phalaenopsis in bright, indirect light and water only when the potting mix feels slightly dry.
+                    Avoid letting excess water sit in the pot so the roots stay healthy and strong.</p>
             </article>
-            
+
             <article class="info-box">
                 <h3>Trick</h3>
-                <p>For longer-lasting blooms, keep temperatures steady and away from direct air-conditioning drafts or harsh midday sun. After flowers fade, trim the spike properly to encourage a fresh growth cycle.</p>
+                <p>For longer-lasting blooms, keep temperatures steady and away from direct air-conditioning drafts or harsh
+                    midday sun. After flowers fade, trim the spike properly to encourage a fresh growth cycle.</p>
             </article>
         </div>
     </section>
 
     <section class="stats-section">
-        <div class="stats-container">
             <div class="stat-item">
                 <span class="stat-number">1K</span>
                 <span class="stat-label">Likes</span>
@@ -83,6 +91,6 @@
                 <span class="stat-number">22K</span>
                 <span class="stat-label">Sale</span>
             </div>
-        </div>
     </section>
+    
 @endsection

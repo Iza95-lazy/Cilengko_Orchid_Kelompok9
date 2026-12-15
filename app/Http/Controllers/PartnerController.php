@@ -14,10 +14,10 @@ class PartnerController extends Controller
     public function index()
     {
         // Ambil 3 produk untuk ditampilkan di halaman /partner (mirip seperti Home)
-     $featuredProducts = Product::where('status', 'aktif')
-                                   ->inRandomOrder()
-                                   ->take(5)
-                                   ->get();
+        $featuredProducts = Product::where('status', 'aktif')
+            ->inRandomOrder()
+            ->take(5)
+            ->get();
 
         return view('partner.index', compact('featuredProducts'));
     }
@@ -51,7 +51,25 @@ class PartnerController extends Controller
         return view('partner.checkout', compact('partner', 'cart', 'subtotal', 'totalPots', 'shippingCost', 'total'));
     }
 
-    
+    public function buyNow(Request $request, $productId)
+    {
+        $product = Product::where('status', 'aktif')->findOrFail($productId);
+        $qty = max((int) $request->input('qty', 20), 20); // minimum 20 pot
+
+        // Isi session cart hanya dengan produk ini
+        session()->put('cart', [
+            $product->id => [
+                'name' => $product->name,
+                'price' => $product->price,
+                'quantity' => $qty,
+                'sku' => $product->sku ?? null,
+            ],
+        ]);
+
+        return redirect()->route('checkout');
+    }
+
+
     public function payment(Request $request)
     {
         $cart = session()->get('cart', []);
@@ -59,9 +77,9 @@ class PartnerController extends Controller
         $totalPots = 0;
 
         foreach ($cart as $item) {
-        $subtotal += $item['price'] * $item['quantity'];
-        $totalPots += $item['quantity'];
-         }
+            $subtotal += $item['price'] * $item['quantity'];
+            $totalPots += $item['quantity'];
+        }
 
         $shippingCost = 250000;
         $total = $subtotal + $shippingCost;
@@ -104,7 +122,7 @@ class PartnerController extends Controller
         $user = Auth::user();
         // Ambil data bisnis dari tabel partner berdasarkan email user
         $partner = Partner::where('email', $user->email)->first();
-        
+
         return view('partner.profile', compact('user', 'partner'));
     }
 
