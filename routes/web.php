@@ -39,11 +39,13 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::patch('/keranjang/{product}', [PartnerCartController::class, 'update'])->name('cart.update');
     Route::delete('/keranjang/{product}', [PartnerCartController::class, 'destroy'])->name('cart.destroy');
     Route::get('/partner/checkout', [PartnerController::class, 'checkout'])->name('checkout');
-    Route::get('/payment', [PartnerController::class, 'payment'])->name('payment');
+    Route::match(['get', 'post'], '/payment', [PartnerController::class, 'payment'])->name('payment');
+    Route::get('/partner/orders', [PartnerController::class, 'orders'])->name('partner.orders');
     Route::get('/partner/dashboard', [PartnerController::class, 'dashboard'])->name('partner.dashboard');
     Route::get('/partner/profile', [PartnerController::class, 'profile'])->name('partner.profile');
     Route::put('/partner/profile', [PartnerController::class, 'updateProfile'])->name('partner.profile.update');
     Route::get('/partner-product/detail/{id}', [PartnerController::class, 'productDetail'])->name('partner.product.detail');
+    Route::post('/partner-product/detail/{id}/buy-now', [PartnerController::class, 'buyNow'])->name('partner.buy-now');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -54,16 +56,14 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/product/{id}/edit', [AdminController::class, 'edit'])->name('admin.product.edit');
     Route::put('/admin/product/{id}', [AdminController::class, 'update'])->name('admin.product.update');
     Route::delete('/admin/product/{id}', [AdminController::class, 'destroy'])->name('admin.product.destroy');
+    Route::patch('/admin/orders/{order}/validate-payment', [AdminController::class, 'validatePayment'])->name('admin.orders.validate');
+    Route::get('/admin/messages', [AdminController::class, 'messages'])->name('admin.messages');
+    Route::patch('/admin/messages/{id}/read', [AdminController::class, 'markMessageRead'])->name('admin.messages.read');
 });
 
-// Halaman About
+
 Route::view('/about', 'about');
-
-// Halaman Catalog
 Route::get('/catalog', [HomeController::class, 'catalog']);
-
-// Halaman Detail Catalog
 Route::get('/catalog/detail/{id}', [HomeController::class, 'showDetail'])->name('catalog.detail');
-
-// Halaman Contact
-Route::view('/contact', 'contact');
+Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::post('/contact', [HomeController::class, 'sendContact'])->name('contact.send');

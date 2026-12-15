@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Phosphor Icons (https://phosphoricons.com/) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
@@ -16,6 +18,7 @@
     <link rel="stylesheet" href="{{ asset('css/Dashboard.css') }}">
     @stack('styles')
 </head>
+
 <body>
     <div class="admin-shell">
         <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -24,9 +27,13 @@
         <aside class="admin-sidebar" id="adminSidebar" aria-label="Navigasi Admin">
             <div class="admin-sidebar__top">
                 <a href="{{ route('admin.dashboard') }}" class="admin-brand">
-                    <svg class="admin-brand__logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M26 8C17.1634 8 10 15.1634 10 24C10 32.8366 17.1634 40 26 40" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-                        <path d="M26 17L28.1 20.4L32 20.5L30.1 24L32 27.5L28.1 27.6L26 31L23.9 27.6L20 27.5L21.9 24L20 20.5L23.9 20.4L26 17Z" fill="currentColor"/>
+                    <svg class="admin-brand__logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path d="M26 8C17.1634 8 10 15.1634 10 24C10 32.8366 17.1634 40 26 40" stroke="currentColor"
+                            stroke-width="6.5" stroke-linecap="round" />
+                        <path
+                            d="M26 17L28.1 20.4L32 20.5L30.1 24L32 27.5L28.1 27.6L26 31L23.9 27.6L20 27.5L21.9 24L20 20.5L23.9 20.4L26 17Z"
+                            fill="currentColor" />
                     </svg>
                     <div class="admin-brand__text">
                         <span class="admin-brand__name">Cilengko</span>
@@ -39,7 +46,8 @@
                 <div class="sidebar-group">
                     <div class="sidebar-group__label">Kelola Website</div>
                     <nav class="sidebar-nav">
-                        <a href="{{ route('admin.dashboard') }}" class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'sidebar-link--active' : '' }}">
+                        <a href="{{ route('admin.dashboard') }}"
+                            class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'sidebar-link--active' : '' }}">
                             <span class="sidebar-link__left">
                                 <i class="ph ph-squares-four" aria-hidden="true"></i>
                                 <span>Dashboard</span>
@@ -57,12 +65,13 @@
                                 <span>Halaman web</span>
                             </span>
                         </a>
-                        <a href="#pesan-masuk" class="sidebar-link">
+                        <a href="{{ route('admin.messages') }}"
+                            class="sidebar-link {{ request()->routeIs('admin.messages') ? 'sidebar-link--active' : '' }}">
                             <span class="sidebar-link__left">
                                 <i class="ph ph-chat-text" aria-hidden="true"></i>
                                 <span>Pesan masuk</span>
                             </span>
-                            <span class="sidebar-link__badge">8</span>
+                            <span class="sidebar-link__badge">{{ $unreadCount ?? 0 }}</span>
                         </a>
                         <a href="#ulasan-pelanggan" class="sidebar-link">
                             <span class="sidebar-link__left">
@@ -99,7 +108,8 @@
 
                 <div class="sidebar-promo">
                     <div class="sidebar-promo__img-wrap">
-                        <img src="{{ asset('images/petani.png') }}" alt="Kebun Cilengko Orchid" class="sidebar-promo__img">
+                        <img src="{{ asset('images/petani.png') }}" alt="Kebun Cilengko Orchid"
+                            class="sidebar-promo__img">
                     </div>
                     <div class="sidebar-promo__title">Grace in Every Petal</div>
                     <p class="sidebar-promo__desc">Website siap menyambut pencinta anggrek.</p>
@@ -119,12 +129,13 @@
                     </div>
                 </div>
                 <form action="{{ route('logout') }}" method="POST">
-    @csrf
-    <button type="submit" class="sidebar-logout" style="background: none; border: 0; cursor: pointer; font: inherit;">
-        <i class="ph ph-sign-out" aria-hidden="true"></i>
-        <span>Keluar</span>
-    </button>
-</form>
+                    @csrf
+                    <button type="submit" class="sidebar-logout"
+                        style="background: none; border: 0; cursor: pointer; font: inherit;">
+                        <i class="ph ph-sign-out" aria-hidden="true"></i>
+                        <span>Keluar</span>
+                    </button>
+                </form>
             </div>
         </aside>
 
@@ -145,13 +156,9 @@
 
                 <div class="topbar-search">
                     <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
-                    <input
-                        type="search"
-                        id="globalAdminSearch"
-                        class="topbar-search__input"
+                    <input type="search" id="globalAdminSearch" class="topbar-search__input"
                         placeholder="Cari katalog, pesan, atau halaman..."
-                        aria-label="Cari katalog, pesan, atau halaman"
-                    >
+                        aria-label="Cari katalog, pesan, atau halaman">
                 </div>
 
                 <div class="topbar-actions">
@@ -166,7 +173,8 @@
                     </button>
 
                     <button type="button" class="topbar-profile" aria-label="Profil Administrator">
-                        <img src="{{ asset('images/haerin-hijau.png') }}" alt="Admin Cilengko" class="topbar-profile__avatar">
+                        <img src="{{ asset('images/haerin-hijau.png') }}" alt="Admin Cilengko"
+                            class="topbar-profile__avatar">
                         <div class="topbar-profile__meta">
                             <span class="topbar-profile__name">Admin Cilengko</span>
                             <span class="topbar-profile__role">Administrator</span>
@@ -207,22 +215,23 @@
                 }
             });
         })();
-        
-            // Pindahkan warna hijau ke menu yang diklik
-            const sidebarLinks = document.querySelectorAll('.sidebar-link');
 
-            function setActiveLink() {
-                const target = document.querySelector('.sidebar-link[href="' + window.location.hash + '"]');
-                if (!target) {
-                    return;
-                }
-                sidebarLinks.forEach((link) => link.classList.remove('sidebar-link--active'));
-                target.classList.add('sidebar-link--active');
+        // Pindahkan warna hijau ke menu yang diklik
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+        function setActiveLink() {
+            const target = document.querySelector('.sidebar-link[href="' + window.location.hash + '"]');
+            if (!target) {
+                return;
             }
+            sidebarLinks.forEach((link) => link.classList.remove('sidebar-link--active'));
+            target.classList.add('sidebar-link--active');
+        }
 
-            window.addEventListener('hashchange', setActiveLink);
-            setActiveLink();
+        window.addEventListener('hashchange', setActiveLink);
+        setActiveLink();
     </script>
     @stack('scripts')
 </body>
+
 </html>

@@ -7,6 +7,7 @@
     
     <div style="margin-top: 40px; display: flex; justify-content: center; gap: 20px;">
         <a href="{{ url('/partner-product') }}" class="btn-primary" style="padding: 16px 32px; border-radius: 50px; background: #83C442; color: white; text-decoration: none;">Mulai Belanja</a>
+        <a href="{{ route('partner.orders') }}" class="btn-primary" style="padding: 16px 32px; border-radius: 50px; background: #4B5563; color: white; text-decoration: none;">Cek Pesanan</a>
         <a href="{{ route('partner.profile') }}" class="btn-primary" style="padding: 16px 32px; border-radius: 50px; background: #1E1E1E; color: white; text-decoration: none;">Edit Profil</a>
     </div>
 </div>

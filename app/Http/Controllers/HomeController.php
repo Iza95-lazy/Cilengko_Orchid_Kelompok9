@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Message;
 use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
+
 
 class HomeController extends Controller
 {
@@ -19,7 +23,6 @@ class HomeController extends Controller
 
     public function catalog(Request $request)
     {
-        // mengambil data yang status nya akftif di database
         $query = Product::where('status', 'aktif');
 
         // 2. Logika Pencarian (Search bar)
@@ -68,10 +71,32 @@ class HomeController extends Controller
 
     public function showDetail($id)
     {
-        // Cari produk berdasarkan ID yang diklik
-        $product = Product::findOrFail($id);
+        $product = Product::where('status', 'aktif')->findOrFail($id);
 
         // Kirim data produk ke view catalog-detail
         return view('catalog-detail', compact('product'));
+    }
+
+    public function contact(): View
+    {
+        return view('contact');
+    }
+
+    public function sendContact(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'sender_name'    => ['required', 'string', 'max:120'],
+            'sender_contact' => ['nullable', 'string', 'max:120'],
+            'body'           => ['required', 'string', 'max:2000'],
+        ]);
+
+        Message::create([
+            'sender_name'    => $validated['sender_name'],
+            'sender_contact' => $validated['sender_contact'] ?? null,
+            'body'           => $validated['body'],
+            'is_read'        => false,
+        ]);
+
+        return back()->with('success', 'Pesan Anda berhasil dikirim.');
     }
 }

@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Message;
+use App\Models\Order;
 use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class AdminController extends Controller
@@ -13,6 +16,8 @@ class AdminController extends Controller
      */
     public function dashboard(): View
     {
+        $totalMessages = Message::count();
+        $unreadCount = Message::where('is_read', false)->count();
         $kpis = [
             [
                 'label' => 'Total pengunjung',
@@ -31,8 +36,8 @@ class AdminController extends Controller
             [
                 'label' => 'Pesan masuk',
                 'icon' => 'ph-chat-text',
-                'value' => '38',
-                'badge' => '8 belum dibaca',
+                'value' => $totalMessages,
+                'badge' => $unreadCount . ' belum dibaca',
                 'hint' => 'butuh tanggapan Anda',
             ],
             [
@@ -100,54 +105,53 @@ class AdminController extends Controller
 
         $orchids = Product::latest()->get();
 
-        $recentMessages = [
-            [
-                'sender' => 'Siti Rahma',
-                'time' => '8 menit lalu',
-                'excerpt' => 'Apakah Phalaenopsis White masih tersedia?',
-                'unread' => true,
-            ],
-            [
-                'sender' => 'Budi Santoso',
-                'time' => '24 menit lalu',
-                'excerpt' => 'Boleh minta informasi perawatan anggrek?',
-                'unread' => true,
-            ],
-        ];
+        $recentMessages = Message::latest()->take(5)->get();
+        $recentMessages = \App\Models\Message::latest()->take(2)->get()->map(function ($m) {
+            return [
+                'sender' => $m->sender_name,
+                'time' => $m->created_at->diffForHumans(),
+                'excerpt' => \Illuminate\Support\Str::limit($m->body, 60),
+                'unread' => !$m->is_read,
+            ];
+        });
+
+        $orders = Order::latest()->get();
 
         return view('admin.dashboard', compact(
             'kpis',
             'visitorSeries',
             'marketplaceClicks',
             'orchids',
-            'recentMessages'
+            'recentMessages',
+            'orders',
+            'unreadCount'
         ));
     }
 
-    public function create()
+    public function create(): View
     {
         // Memanggil file view resources/views/admin/product-create.blade.php
         return view('admin.product-create');
     }
 
-    public function edit($id)
+    public function edit($id): View
     {
         // Cari produk berdasarkan ID
         $product = Product::findOrFail($id);
-        
+
         // Lempar ke view edit dengan membawa data produk
         return view('admin.product-edit', compact('product'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, $id): RedirectResponse
     {
         // 1. Validasi input
         $request->validate([
             'name' => 'required|string|max:255',
             // Validasi SKU unik, kecuali untuk produk ini sendiri
-            'sku'  => 'required|string|unique:products,sku,' . $id,
-            'price'=> 'required|numeric',
-            'stock'=> 'required|integer',
+            'sku' => 'required|string|unique:products,sku,' . $id,
+            'price' => 'required|numeric',
+            'stock' => 'required|integer',
             'status' => 'required|in:aktif,draf',
         ]);
 
@@ -168,19 +172,19 @@ class AdminController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-        'name' => 'required|string|max:255',
-        'sku'  => 'required|string|unique:products,sku',
-        'price'=> 'required|numeric',
-        'stock'=> 'required|integer',
-        'status' => 'required|in:aktif,draf',
+            'name' => 'required|string|max:255',
+            'sku' => 'required|string|unique:products,sku',
+            'price' => 'required|numeric',
+            'stock' => 'required|integer',
+            'status' => 'required|in:aktif,draf',
         ]);
 
         Product::create([
-        'name' => $request->name,
-        'sku' => $request->sku,
-        'price' => $request->price,
-        'stock' => $request->stock,
-        'status' => $request->status,
+            'name' => $request->name,
+            'sku' => $request->sku,
+            'price' => $request->price,
+            'stock' => $request->stock,
+            'status' => $request->status,
         ]);
 
         return redirect()->back()->with('success', 'Anggrek berhasil ditambahkan!');
@@ -190,11 +194,27 @@ class AdminController extends Controller
     {
         // Cari produk berdasarkan ID
         $product = Product::findOrFail($id);
-        
+
         // Hapus produk dari database
         $product->delete();
 
         // Kembali ke dashboard dengan pesan sukses
         return redirect()->route('admin.dashboard')->with('success', 'Produk berhasil dihapus!');
+    }
+
+    public function messages(): View
+    {
+        $messages = Message::latest()->get();
+        $unreadCount = Message::where('is_read', false)->count();
+
+        return view('admin.messages', compact('messages', 'unreadCount'));
+    }
+
+    public function markMessageRead($id): RedirectResponse
+    {
+        $message = Message::findOrFail($id);
+        $message->update(['is_read' => true]);
+
+        return back()->with('success', 'Pesan ditandai sudah dibaca.');
     }
 }
