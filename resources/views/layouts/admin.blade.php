@@ -118,10 +118,13 @@
                         <div class="sidebar-user__role">Administrator</div>
                     </div>
                 </div>
-                <a href="{{ url('/') }}" class="sidebar-logout">
-                    <i class="ph ph-sign-out" aria-hidden="true"></i>
-                    <span>Keluar</span>
-                </a>
+                <form action="{{ route('logout') }}" method="POST">
+    @csrf
+    <button type="submit" class="sidebar-logout" style="background: none; border: 0; cursor: pointer; font: inherit;">
+        <i class="ph ph-sign-out" aria-hidden="true"></i>
+        <span>Keluar</span>
+    </button>
+</form>
             </div>
         </aside>
 
@@ -204,6 +207,21 @@
                 }
             });
         })();
+        
+            // Pindahkan warna hijau ke menu yang diklik
+            const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+            function setActiveLink() {
+                const target = document.querySelector('.sidebar-link[href="' + window.location.hash + '"]');
+                if (!target) {
+                    return;
+                }
+                sidebarLinks.forEach((link) => link.classList.remove('sidebar-link--active'));
+                target.classList.add('sidebar-link--active');
+            }
+
+            window.addEventListener('hashchange', setActiveLink);
+            setActiveLink();
     </script>
     @stack('scripts')
 </body>

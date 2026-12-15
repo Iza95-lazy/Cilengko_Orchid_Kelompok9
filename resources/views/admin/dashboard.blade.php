@@ -4,6 +4,11 @@
 @section('breadcrumb', 'Dashboard')
 
 @section('content')
+@if (session('success'))
+    <div style="padding: 14px 18px; margin-bottom: 16px; border-radius: 12px; background: #eef8e6; color: #3f7d1f;">
+        {{ session('success') }}
+    </div>
+@endif
                     <!-- PAGE HEADER -->
                     <section class="page-head">
                         <div>
@@ -227,7 +232,7 @@
                                     <h2 class="panel-card__title">Katalog anggrek</h2>
                                     <p class="panel-card__subtitle">Kelola koleksi dan ketersediaan anggrek Anda.</p>
                                 </div>
-                                <a href="{{ url('/partner-product') }}" class="panel-card__link">
+                                <a href="{{ url('/catalog') }}" class="panel-card__link">
                                     <span>Lihat semua</span>
                                     <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
                                 </a>
@@ -237,15 +242,15 @@
                                 <div class="filter-tabs" role="tablist" aria-label="Filter status katalog">
                                     <button type="button" class="filter-tab is-active" data-status-filter="all" role="tab" aria-selected="true">
                                         <span>Semua</span>
-                                        <span class="filter-tab__count">128</span>
+                                        <span class="filter-tab__count">{{ $orchids->count() }}</span>
                                     </button>
                                     <button type="button" class="filter-tab" data-status-filter="aktif" role="tab" aria-selected="false">
                                         <span>Aktif</span>
-                                        <span class="filter-tab__count">124</span>
+                                        <span class="filter-tab__count">{{ $orchids->where('status', 'aktif')->count() }}</span>
                                     </button>
                                     <button type="button" class="filter-tab" data-status-filter="draf" role="tab" aria-selected="false">
                                         <span>Draf</span>
-                                        <span class="filter-tab__count">4</span>
+                                        <span class="filter-tab__count">{{ $orchids->where('status', '!=', 'aktif')->count() }}</span>
                                     </button>
                                 </div>
 
@@ -276,7 +281,7 @@
                                         @foreach ($orchids as $orchid)
                                             <tr
                                                 class="catalog-row"
-                                                data-status="{{ $orchid['status_key'] }}"
+                                                data-status="{{ $orchid->status === 'aktif' ? 'aktif' : 'draf' }}"
                                                 data-search="{{ strtolower($orchid['name'] . ' ' . $orchid['sku']) }}"
                                             >
                                                 <td>
@@ -334,7 +339,7 @@
                             </div>
 
                             <div class="catalog-footer">
-                                <span class="catalog-footer__info" id="catalogCountInfo">Menampilkan 1&ndash;4 dari 128 anggrek</span>
+                                <span class="catalog-footer__info" id="catalogCountInfo">Menampilkan {{ $orchids->count() }} anggrek</span>
                                 <div class="pagination" aria-label="Navigasi halaman katalog">
                                     <button type="button" class="pagination__btn" aria-label="Halaman sebelumnya">
                                         <i class="ph ph-caret-left" aria-hidden="true"></i>
@@ -464,7 +469,7 @@
             if (countInfo) {
                 countInfo.textContent = visibleCount === 0
                     ? 'Menampilkan 0 anggrek'
-                    : `Menampilkan 1\u2013${visibleCount} dari 128 anggrek`;
+                    : `Menampilkan ${visibleCount} dari ${rows.length} anggrek`;
             }
         }
 
@@ -480,6 +485,13 @@
             });
         });
 
+                // Tekan Enter di pencarian atas untuk loncat ke katalog
+        globalSearch?.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                document.getElementById('katalog-anggrek')?.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        
         catalogSearch?.addEventListener('input', applyCatalogFilter);
         globalSearch?.addEventListener('input', () => {
             if (catalogSearch && globalSearch) {
