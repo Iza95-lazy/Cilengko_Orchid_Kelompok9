@@ -66,7 +66,7 @@ class HomeController extends Controller
         $products = $query->latest()->paginate(12)->withQueryString();
 
         // Kirim variabel $products ke view
-        return view('partner-product', compact('products'));
+        return view('partner.partner-product', compact('products'));
     }
 
     public function showDetail($id)
@@ -79,7 +79,7 @@ class HomeController extends Controller
 
     public function contact(): View
     {
-        return view('contact');
+        return view('partner.partner-contact');
     }
 
     public function sendContact(Request $request): RedirectResponse

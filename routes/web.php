@@ -16,7 +16,7 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::get('/partner', [PartnerController::class, 'index']);
     Route::get('/partner-product', [HomeController::class, 'partnerProduct']);
     Route::get('/partner-contact', function () {
-        return view('partner-contact');
+        return view('partner.partner-contact');
     });
 });
 
