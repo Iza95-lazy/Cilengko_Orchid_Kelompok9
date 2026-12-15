@@ -1343,31 +1343,6 @@ button.btn-primary {
     margin-top: 30px;
 }
 
-.btn-heart {
-    width: 71px;
-    height: 71px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--dark-bg);
-    transition: 0.3s;
-}
-
-.btn-heart svg {
-    width: 100%;
-    height: 100%;
-    stroke-width: 1.5;
-}
-
-.btn-heart[aria-pressed="true"] svg {
-    fill: #FF0000;
-    stroke: #FF0000;
-}
-
 .btn-social {
     background: var(--primary-green);
     color: var(--white);
@@ -1602,6 +1577,7 @@ button.btn-primary {
     width: fit-content;
     margin-top: 10px;
 }
+
 
 @media (max-width: 900px) {
     .catalog-grid { grid-template-columns: repeat(2, 1fr); }
