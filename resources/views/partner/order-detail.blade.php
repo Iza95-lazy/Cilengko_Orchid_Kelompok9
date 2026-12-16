@@ -1,7 +1,5 @@
 @extends('layouts.partner')
 
-@extends('layouts.partner')
-
 @section('title', 'Detail Pesanan - Cilengko Orchid')
 
 @section('content')

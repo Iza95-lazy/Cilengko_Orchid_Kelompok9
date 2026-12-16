@@ -96,8 +96,30 @@ class PartnerController extends Controller
         $address = $request->input('address', '-');
         $city = $request->input('city', '-');
         $postalCode = $request->input('postal_code', '-');
-
         $orderCode = session('current_order_code');
+
+        $existingOrder = null;
+        if ($request->has('order_code')) {
+            $existingOrder = Order::where('order_code', $request->order_code)
+                ->where('user_id', Auth::id())
+                ->with('items')
+                ->first();
+
+            if ($existingOrder) {
+                $businessName = $existingOrder->business_name;
+                $contactPerson = $existingOrder->contact_person;
+                $whatsapp = $existingOrder->whatsapp;
+                $address = $existingOrder->address;
+                $city = $existingOrder->city;
+                $postalCode = $existingOrder->postal_code;
+                $paymentMethod = $existingOrder->payment_method;
+                $subtotal = $existingOrder->subtotal;
+                $shippingCost = $existingOrder->shipping_cost;
+                $total = $existingOrder->total;
+                $totalPots = $existingOrder->total_pots;
+                $orderCode = $existingOrder->order_code;
+            }
+        }
 
         if (!$orderCode) {
             $orderCode = 'CO-' . date('Ymd') . '-' . rand(100, 999);
@@ -172,9 +194,68 @@ class PartnerController extends Controller
         return view('partner.order-detail', compact('order'));
     }
 
+    public function checkPaymentStatus($order_code)
+    {
+        $order = Order::where('order_code', $order_code)
+            ->where('user_id', Auth::id())
+            ->first();
+
+        if (!$order) {
+            return redirect()->route('partner.orders')
+                ->with('error', 'Pesanan tidak ditemukan.');
+        }
+
+        if ($order->payment_status === 'paid') {
+            // ngapus produk di keranjang kalau udah dibeli
+            $orderProductIds = $order->items->pluck('product_id')->toArray();
+            $cart = session()->get('cart', []);
+
+            foreach ($orderProductIds as $pid) {
+                unset($cart[$pid]);
+            }
+
+            session()->put('cart', $cart);
+            session()->forget('current_order_code');
+
+            return redirect()->route('partner.order.detail', $order->id)
+                ->with('success', 'Pembayaran sudah dikonfirmasi. Produk telah dihapus dari keranjang.');
+        }
+
+        return redirect()->route('payment', ['order_code' => $order->order_code])
+            ->with('info', 'Pembayaran belum dikonfirmasi oleh admin. Silakan cek lagi nanti.');
+    }
+
     public function dashboard()
     {
-        return view('partner.dashboard');
+        $userId = Auth::id();
+
+        // hitung statistik pesanan yang tampil di dashboard partner
+        $totalOrders = Order::where('user_id', $userId)->count();
+        $pendingPayment = Order::where('user_id', $userId)
+            ->where('payment_status', 'pending')
+            ->count();
+        $processingOrders = Order::where('user_id', $userId)
+            ->whereIn('order_status', ['pending', 'shipped'])
+            ->count();
+
+        $totalSpent = Order::where('user_id', $userId)
+            ->where('payment_status', 'paid')
+            ->sum('total');
+
+        $recentOrders = Order::where('user_id', $userId)
+            ->with('items')
+            ->latest()
+            ->take(5)
+            ->get();
+
+
+        return view('partner.dashboard', compact(
+            'totalOrders',
+            'pendingPayment',
+            'processingOrders',
+            'totalSpent',
+            'recentOrders'
+        ));
     }
 
     public function profile()

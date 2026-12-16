@@ -65,6 +65,15 @@
                                 <span>Halaman web</span>
                             </span>
                         </a>
+
+                        <a href="{{ route('admin.orders') }}"
+                            class="sidebar-link {{ request()->routeIs('admin.orders') || request()->routeIs('admin.order.detail') ? 'sidebar-link--active' : '' }}">
+                            <span class="sidebar-link__left">
+                                <i class="ph ph-shopping-bag" aria-hidden="true"></i>
+                                <span>Pesanan</span>
+                            </span>
+                        </a>
+                        
                         <a href="{{ route('admin.messages') }}"
                             class="sidebar-link {{ request()->routeIs('admin.messages') ? 'sidebar-link--active' : '' }}">
                             <span class="sidebar-link__left">

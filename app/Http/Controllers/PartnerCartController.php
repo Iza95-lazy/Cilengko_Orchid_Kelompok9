@@ -2,20 +2,34 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\OrderItem;
 use App\Models\Product;
-use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class PartnerCartController extends Controller
 {
     public function index()
     {
         $cart = session()->get('cart', []);
-        $subtotal = 0;
-        $totalPots = 0;
+
+        // Cari produk yang sudah ada di order paid milik user ini
+        $paidProductIds = OrderItem::whereHas('order', function ($q) {
+            $q->where('user_id', Auth::id())
+                ->where('payment_status', 'paid');
+        })->pluck('product_id')->toArray();
+
+        // Filter cart: buang produk yang sudah paid
+        foreach ($paidProductIds as $pid) {
+            if (isset($cart[$pid])) {
+                unset($cart[$pid]);
+            }
+        }
+        session()->put('cart', $cart); // simpan perubahan
 
         // Hitung total
+        $subtotal = 0;
+        $totalPots = 0;
         foreach ($cart as $item) {
             $subtotal += $item['price'] * $item['quantity'];
             $totalPots += $item['quantity'];

@@ -3821,6 +3821,16 @@ textarea.form-control {
     margin: 0;
 }
 
+.alert-info, .alert-success, .alert-danger {
+    margin-bottom: 24px;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
     .pd-stats {

@@ -71,6 +71,7 @@
                                 <a href="{{ route('payment', ['order_code' => $order->order_code]) }}" class="btn btn--green">Lanjut Bayar</a>
                             @endif
                             <a href="{{ route('partner.order.detail', $order->id) }}" class="btn btn--dark">Lihat Detail</a>
+                            <a href="{{ route('partner.orders') }}" class="btn btn--dark">Refresh Status</a>
                         </div>
                     </div>
                 </div>

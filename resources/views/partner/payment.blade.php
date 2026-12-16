@@ -5,6 +5,16 @@
 @section('content')
     <div class="payment-page-wrapper">
 
+        @if(session('info'))
+            <div class="alert-info">{{ session('info') }}</div>
+        @endif
+        @if(session('success'))
+            <div class="alert-success">{{ session('success') }}</div>
+        @endif
+        @if(session('error'))
+            <div class="alert-danger">{{ session('error') }}</div>
+        @endif
+
         <!-- Page Header -->
         <div class="page-header">
             <span class="page-header__badge">Payment pending</span>
@@ -49,7 +59,7 @@
 
                 <!-- Tombol Aksi Bawah -->
                 <div class="payment-actions">
-                    <a href="{{ route('partner.orders') }}" class="btn btn--green">Check payment status</a>
+                    <a href="{{ route('payment.status', $orderCode) }}" class="btn btn--green">Check payment status</a>
                     <a href="{{ url('/partner-product') }}" class="btn btn--green">Back to catalog</a>
                 </div>
 

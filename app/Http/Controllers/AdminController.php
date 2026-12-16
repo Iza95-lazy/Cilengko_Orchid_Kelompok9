@@ -202,6 +202,53 @@ class AdminController extends Controller
         return redirect()->route('admin.dashboard')->with('success', 'Produk berhasil dihapus!');
     }
 
+    public function orders()
+    {
+        $orders = Order::with('items', 'user')
+            ->latest()
+            ->paginate(15);
+
+        return view('admin.orders', compact('orders'));
+    }
+
+    public function orderDetail($id)
+    {
+        $order = Order::with('items', 'user')->findOrFail($id);
+
+        return view('admin.order-detail', compact('order'));
+    }
+
+    public function validatePayment($id)
+    {
+        $order = Order::findOrFail($id);
+
+        if ($order->payment_status === 'pending') {
+            $order->payment_status = 'paid';
+            $order->save();
+        }
+
+        return redirect()->back()->with('success', 'Pembayaran berhasil divalidasi. Status pesanan menjadi LUNAS.');
+    }
+
+    public function updateShipping(Request $request, $id)
+    {
+        $request->validate([
+            'order_status' => 'required|in:pending,shipped,delivered',
+        ]);
+
+        $order = Order::findOrFail($id);
+
+        // Hanya bisa update pengiriman jika sudah dibayar
+        if ($order->payment_status !== 'paid') {
+            return redirect()->back()->with('error', 'Pembayaran belum divalidasi. Tidak bisa mengubah status pengiriman.');
+        }
+
+        $order->order_status = $request->order_status;
+        $order->save();
+
+        return redirect()->back()->with('success', 'Status pengiriman berhasil diupdate.');
+    }
+
     public function messages(): View
     {
         $messages = Message::latest()->get();

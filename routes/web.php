@@ -48,6 +48,7 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::get('/partner-product/detail/{id}', [PartnerController::class, 'productDetail'])->name('partner.product.detail');
     Route::post('/partner-product/detail/{id}/buy-now', [PartnerController::class, 'buyNow'])->name('partner.buy-now');
     Route::post('/checkout/buy-now/{product}', [PartnerController::class, 'buyNow'])->name('checkout.buy-now');
+    Route::get('/payment/status/{order_code}', [PartnerController::class, 'checkPaymentStatus'])->name('payment.status');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -58,9 +59,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/product/{id}/edit', [AdminController::class, 'edit'])->name('admin.product.edit');
     Route::put('/admin/product/{id}', [AdminController::class, 'update'])->name('admin.product.update');
     Route::delete('/admin/product/{id}', [AdminController::class, 'destroy'])->name('admin.product.destroy');
-    Route::patch('/admin/orders/{order}/validate-payment', [AdminController::class, 'validatePayment'])->name('admin.orders.validate');
     Route::get('/admin/messages', [AdminController::class, 'messages'])->name('admin.messages');
     Route::patch('/admin/messages/{id}/read', [AdminController::class, 'markMessageRead'])->name('admin.messages.read');
+    Route::get('/admin/orders', [AdminController::class, 'orders'])->name('admin.orders');
+    Route::get('/admin/orders/{id}', [AdminController::class, 'orderDetail'])->name('admin.order.detail');
+    Route::patch('/admin/orders/{id}/validate-payment', [AdminController::class, 'validatePayment'])->name('admin.orders.validate');
+    Route::patch('/admin/orders/{id}/update-shipping', [AdminController::class, 'updateShipping'])->name('admin.orders.shipping');
 });
 
 
