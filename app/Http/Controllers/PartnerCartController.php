@@ -93,22 +93,22 @@ class PartnerCartController extends Controller
         return compact('items', 'subtotal');
     }
 
-    public function buyNow(Request $request, $productId)
-    {
-        $product = \App\Models\Product::where('status', 'aktif')->findOrFail($productId);
-        $qty = max((int) $request->input('qty', 20), 20);
+    // public function buyNow(Request $request, $productId)
+    // {
+    //     $product = \App\Models\Product::where('status', 'aktif')->findOrFail($productId);
+    //     $qty = max((int) $request->input('qty', 20), 20);
 
-        session([
-            'buy_now' => [
-                'product_id' => $product->id,
-                'name' => $product->name,
-                'sku' => $product->sku ?? null,
-                'price' => $product->price,
-                'qty' => $qty,
-                'subtotal' => $product->price * $qty,
-            ]
-        ]);
+    //     session([
+    //         'buy_now' => [
+    //             'product_id' => $product->id,
+    //             'name' => $product->name,
+    //             'sku' => $product->sku ?? null,
+    //             'price' => $product->price,
+    //             'qty' => $qty,
+    //             'subtotal' => $product->price * $qty,
+    //         ]
+    //     ]);
 
-        return redirect()->route('checkout', ['mode' => 'buy_now']);
-    }
+    //     return redirect()->route('checkout', ['mode' => 'buy_now']);
+    // }
 }

@@ -63,6 +63,7 @@ class PartnerController extends Controller
                 'price' => $product->price,
                 'quantity' => $qty,
                 'sku' => $product->sku ?? null,
+                'image' => 'images/anggrek-putih.png',
             ],
         ]);
 
