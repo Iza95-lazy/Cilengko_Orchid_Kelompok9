@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Mail\OrderStatusMail;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Mail;
 
 class Order extends Model
 {
@@ -34,5 +36,20 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function sendStatusEmail(string $event): void
+    {
+        $this->loadMissing(['user', 'items']);
+
+        if (! $this->user?->email) {
+            return;
+        }
+
+        try {
+            Mail::to($this->user->email)->send(new OrderStatusMail($this, $event));
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 }

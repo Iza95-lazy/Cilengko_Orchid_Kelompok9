@@ -23,10 +23,14 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
 // Menampilkan form (publik, agar partner bisa login/daftar)
 Route::get('/partner-login', [AuthController::class, 'showLogin'])->name('login');
 Route::get('/partner-register', [AuthController::class, 'showRegister'])->name('register');
+Route::get('/partner-forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+Route::get('/partner-reset-password/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
 
 // Memproses form (POST)
 Route::post('/partner-login', [AuthController::class, 'login']);
 Route::post('/partner-register', [AuthController::class, 'register']);
+Route::post('/partner-forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
+Route::post('/partner-reset-password', [AuthController::class, 'resetPassword'])->name('password.store');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Halaman Admin Dashboard

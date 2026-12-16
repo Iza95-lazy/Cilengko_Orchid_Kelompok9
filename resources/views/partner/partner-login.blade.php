@@ -29,13 +29,24 @@
             <div class="login-form-container">
                 <h2>Login</h2>
 
+                @if (session('status'))
+                    <div class="alert-success">{{ session('status') }}</div>
+                @endif
+                @if ($errors->any())
+                    <div class="alert-danger">
+                        @foreach ($errors->all() as $error)
+                            <div>{{ $error }}</div>
+                        @endforeach
+                    </div>
+                @endif
+
                 <form action="{{ url('/partner-login') }}" method="POST">
                     @csrf
                     
                     <!-- Business Email -->
                     <div class="form-group">
                         <label for="email">Business e-mail <span class="required">*</span></label>
-                        <input type="email" id="email" name="email" placeholder="Enter your business e-mail" required>
+                        <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="Enter your business e-mail" required>
                     </div>
 
                     <!-- Password -->
@@ -50,7 +61,7 @@
                             <input type="checkbox" name="remember">
                             <span>Remember me</span>
                         </label>
-                        <a href="#" class="forgot-password">Forgot password?</a>
+                        <a href="{{ route('password.request') }}" class="forgot-password">Forgot password?</a>
                     </div>
 
                     <!-- Submit Button -->
