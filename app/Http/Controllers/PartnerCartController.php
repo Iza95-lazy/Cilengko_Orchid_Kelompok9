@@ -45,16 +45,23 @@ class PartnerCartController extends Controller
 
         // Minimal pembelian grosir (misal 20)
         $minOrder = 20;
+        $currentQty = isset($cart[$id]) ? (int) $cart[$id]['quantity'] : 0;
+        $newQty = $currentQty + $minOrder;
+
+        // Jangan izinkan jumlah di keranjang melebihi stok produk
+        if ($newQty > $product->stock) {
+            return redirect()->back()->with('error', 'Stok ' . $product->name . ' tidak cukup. Tersedia ' . $product->stock . ' pot.');
+        }
 
         // Jika produk sudah ada di keranjang, tambah jumlahnya
         if (isset($cart[$id])) {
-            $cart[$id]['quantity'] += $minOrder;
+            $cart[$id]['quantity'] = $newQty;
         } else {
             // Jika belum ada, buat baru
             $cart[$id] = [
                 "name" => $product->name,
                 "sku" => $product->sku,
-                "quantity" => $minOrder,
+                "quantity" => $newQty,
                 "price" => $product->price,
                 "image" => "images/anggrek-putih.png"
             ];
@@ -66,12 +73,29 @@ class PartnerCartController extends Controller
 
     public function update(Request $request, $id)
     {
-        if ($id && $request->quantity) {
-            $cart = session()->get('cart');
-            $cart[$id]["quantity"] = $request->quantity;
-            session()->put('cart', $cart);
-            return response()->json(['success' => true]);
+        $product = Product::find($id);
+        $cart = session()->get('cart', []);
+        $quantity = (int) $request->quantity;
+
+        if (!$product || !isset($cart[$id])) {
+            return response()->json(['success' => false, 'message' => 'Produk tidak ditemukan di keranjang.'], 404);
         }
+
+        if ($quantity < 20) {
+            return response()->json(['success' => false, 'message' => 'Minimal pembelian adalah 20 pot.'], 422);
+        }
+
+        if ($quantity > $product->stock) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Stok ' . $product->name . ' tidak cukup. Tersedia ' . $product->stock . ' pot.',
+            ], 422);
+        }
+
+        $cart[$id]["quantity"] = $quantity;
+        session()->put('cart', $cart);
+
+        return response()->json(['success' => true]);
     }
 
     public function destroy($id)

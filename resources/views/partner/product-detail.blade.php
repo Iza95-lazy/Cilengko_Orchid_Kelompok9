@@ -18,6 +18,9 @@
     </header>
 
     <main class="product-detail-main">
+        @if(session('error'))
+            <div class="alert-danger" style="max-width: 900px; margin: 16px auto 0;">{{ session('error') }}</div>
+        @endif
         <div class="product-split">
             <div class="product-image-container">
                 <img src="{{ asset('images/anggrek-putih.png') }}" alt="{{ $product->name }}">
