@@ -19,8 +19,10 @@ class AdminController extends Controller
     {
         $totalMessages = Message::count();
         $unreadCount = Message::where('is_read', false)->count();
-        $reviewCount = Testimoni::count();
-        $averageRating = $reviewCount > 0 ? round((float) Testimoni::avg('rating'), 1) : 0;
+        $approvedReviews = Testimoni::where('is_approved', true);
+        $reviewCount = (clone $approvedReviews)->count();
+        $pendingReviewCount = Testimoni::where('is_approved', false)->count();
+        $averageRating = $reviewCount > 0 ? round((float) (clone $approvedReviews)->avg('rating'), 1) : 0;
         $kpis = [
             [
                 'label' => 'Total pengunjung',
@@ -119,7 +121,10 @@ class AdminController extends Controller
         });
 
         $orders = Order::latest()->get();
-        $latestReviews = Testimoni::latest('created_at')->take(2)->get();
+        $latestReviews = Testimoni::where('is_approved', true)
+            ->latest('created_at')
+            ->take(2)
+            ->get();
 
         return view('admin.dashboard', compact(
             'kpis',
@@ -130,6 +135,7 @@ class AdminController extends Controller
             'orders',
             'unreadCount',
             'reviewCount',
+            'pendingReviewCount',
             'averageRating',
             'latestReviews'
         ));
@@ -270,5 +276,51 @@ class AdminController extends Controller
         $message->update(['is_read' => true]);
 
         return back()->with('success', 'Pesan ditandai sudah dibaca.');
+    }
+
+    public function reviews(): View
+    {
+        $reviews = Testimoni::latest('created_at')->get();
+        $pendingCount = Testimoni::where('is_approved', false)->count();
+        $approvedCount = Testimoni::where('is_approved', true)->count();
+
+        return view('admin.reviews', compact('reviews', 'pendingCount', 'approvedCount'));
+    }
+
+    public function approveReview($id): RedirectResponse
+    {
+        $review = Testimoni::findOrFail($id);
+        $review->update(['is_approved' => true]);
+
+        return back()->with('success', 'Ulasan berhasil disetujui dan tampil di halaman utama.');
+    }
+
+    public function unapproveReview($id): RedirectResponse
+    {
+        $review = Testimoni::findOrFail($id);
+        $review->update(['is_approved' => false]);
+
+        return back()->with('success', 'Ulasan berhasil disembunyikan dari halaman utama.');
+    }
+
+    public function replyReview(Request $request, $id): RedirectResponse
+    {
+        $request->validate([
+            'admin_reply' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $review = Testimoni::findOrFail($id);
+        $review->admin_reply = $request->filled('admin_reply') ? trim($request->input('admin_reply')) : null;
+        $review->save();
+
+        return back()->with('success', 'Balasan ulasan berhasil disimpan.');
+    }
+
+    public function deleteReview($id): RedirectResponse
+    {
+        $review = Testimoni::findOrFail($id);
+        $review->delete();
+
+        return back()->with('success', 'Ulasan berhasil dihapus.');
     }
 }

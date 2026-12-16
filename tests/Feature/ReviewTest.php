@@ -18,6 +18,7 @@ class ReviewTest extends TestCase
             'role' => 'Florist Bandung',
             'isi_ulasan' => 'Anggreknya segar dan pengiriman rapi.',
             'rating' => 4,
+            'is_approved' => true,
         ]);
 
         $response = $this->get('/');
@@ -54,6 +55,10 @@ class ReviewTest extends TestCase
             'isi_ulasan' => 'Bunganya cantik dan tahan lama.',
             'rating' => 5,
         ]);
+        $this->assertFalse(Testimoni::firstOrFail()->is_approved);
+
+        // Ulasan baru belum tampil di homepage sebelum disetujui admin.
+        $this->get('/')->assertOk()->assertDontSee('Budi Santoso');
     }
 
     public function test_review_submission_requires_valid_fields(): void
@@ -77,12 +82,14 @@ class ReviewTest extends TestCase
             'role' => 'Florist',
             'isi_ulasan' => 'Bagus sekali.',
             'rating' => 5,
+            'is_approved' => true,
         ]);
         Testimoni::create([
             'nama_pelanggan' => 'Budi Santoso',
             'role' => 'Collector',
             'isi_ulasan' => 'Pengiriman cepat.',
             'rating' => 4,
+            'is_approved' => true,
         ]);
 
         $admin = User::factory()->create(['role' => 'admin']);
@@ -94,7 +101,100 @@ class ReviewTest extends TestCase
             ->assertSee('2 ulasan')
             ->assertSee('dari 2 ulasan')
             ->assertSee('Siti Aminah')
-            ->assertDontSee('126 ulasan')
-            ->assertDontSee('menunggu persetujuan');
+            ->assertDontSee('126 ulasan');
+    }
+
+    public function test_pending_review_is_hidden_until_approved_by_admin(): void
+    {
+        $review = Testimoni::create([
+            'nama_pelanggan' => 'Rina Wijaya',
+            'role' => 'Florist',
+            'isi_ulasan' => 'Menunggu moderasi.',
+            'rating' => 5,
+            'is_approved' => false,
+        ]);
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->get('/')->assertOk()->assertDontSee('Rina Wijaya');
+
+        $this->actingAs($admin)
+            ->from(route('admin.reviews'))
+            ->patch(route('admin.reviews.approve', $review->id_testimoni))
+            ->assertRedirect(route('admin.reviews'));
+
+        $this->assertTrue($review->fresh()->is_approved);
+        $this->get('/')->assertOk()->assertSee('Rina Wijaya');
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('1 ulasan');
+    }
+
+    public function test_admin_can_reply_hide_and_delete_review(): void
+    {
+        $review = Testimoni::create([
+            'nama_pelanggan' => 'Dewi Lestari',
+            'role' => 'Florist',
+            'isi_ulasan' => 'Ulasan untuk dimoderasi.',
+            'rating' => 4,
+            'is_approved' => true,
+        ]);
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.reviews'))
+            ->assertOk()
+            ->assertSee('Dewi Lestari')
+            ->assertSee('Ulasan untuk dimoderasi.');
+
+        $this->actingAs($admin)
+            ->from(route('admin.reviews'))
+            ->patch(route('admin.reviews.reply', $review->id_testimoni), [
+                'admin_reply' => 'Terima kasih atas ulasannya!',
+            ])
+            ->assertRedirect(route('admin.reviews'));
+
+        $this->assertSame('Terima kasih atas ulasannya!', $review->fresh()->admin_reply);
+        $this->get('/')->assertOk()->assertSee('Terima kasih atas ulasannya!');
+
+        $this->actingAs($admin)
+            ->from(route('admin.reviews'))
+            ->patch(route('admin.reviews.unapprove', $review->id_testimoni))
+            ->assertRedirect(route('admin.reviews'));
+
+        $this->assertFalse($review->fresh()->is_approved);
+        $this->get('/')->assertOk()->assertDontSee('Dewi Lestari');
+
+        $this->actingAs($admin)
+            ->from(route('admin.reviews'))
+            ->delete(route('admin.reviews.destroy', $review->id_testimoni))
+            ->assertRedirect(route('admin.reviews'));
+
+        $this->assertDatabaseMissing('testimoni', ['id_testimoni' => $review->id_testimoni]);
+    }
+
+    public function test_admin_dashboard_shows_pending_review_count(): void
+    {
+        Testimoni::create([
+            'nama_pelanggan' => 'Rina Wijaya',
+            'role' => 'Florist',
+            'isi_ulasan' => 'Menunggu moderasi.',
+            'rating' => 5,
+            'is_approved' => false,
+        ]);
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('1 ulasan menunggu persetujuan');
+    }
+
+    public function test_only_admin_can_access_review_moderation(): void
+    {
+        $this->get(route('admin.reviews'))->assertRedirect(route('login'));
+
+        $partner = User::factory()->create(['role' => 'partner']);
+        $this->actingAs($partner)->get(route('admin.reviews'))->assertForbidden();
     }
 }

@@ -31,6 +31,7 @@ class TestimoniSeeder extends Seeder
                     'role' => $review['role'],
                     'isi_ulasan' => $review['isi_ulasan'],
                     'rating' => $review['rating'],
+                    'is_approved' => true,
                 ]
             );
         }

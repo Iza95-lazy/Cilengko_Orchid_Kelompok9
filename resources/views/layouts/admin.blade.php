@@ -82,11 +82,13 @@
                             </span>
                             <span class="sidebar-link__badge">{{ $unreadCount ?? 0 }}</span>
                         </a>
-                        <a href="#ulasan-pelanggan" class="sidebar-link">
+                        <a href="{{ route('admin.reviews') }}"
+                            class="sidebar-link {{ request()->routeIs('admin.reviews') ? 'sidebar-link--active' : '' }}">
                             <span class="sidebar-link__left">
                                 <i class="ph ph-star" aria-hidden="true"></i>
                                 <span>Ulasan</span>
                             </span>
+                            <span class="sidebar-link__badge">{{ $pendingReviewCount ?? \App\Models\Testimoni::where('is_approved', false)->count() }}</span>
                         </a>
                         <a href="#statistik-pengunjung" class="sidebar-link">
                             <span class="sidebar-link__left">

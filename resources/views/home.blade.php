@@ -69,6 +69,12 @@
                             <div class="star {{ $i <= $review->rating ? '' : 'star--empty' }}"></div>
                         @endfor
                     </div>
+                    @if ($review->admin_reply)
+                        <div class="review-reply">
+                            <strong>Balasan Cilengko Orchid:</strong>
+                            <span>{{ $review->admin_reply }}</span>
+                        </div>
+                    @endif
                 </div>
             @empty
                 <div class="review-card card-top">

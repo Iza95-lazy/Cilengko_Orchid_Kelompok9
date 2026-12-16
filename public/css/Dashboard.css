@@ -1104,6 +1104,144 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     margin: 0;
 }
 
+/* Kelola ulasan (moderasi) */
+.review-admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.review-admin-item {
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 18px;
+    background: var(--white);
+}
+
+.review-admin-item__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.review-admin-item__name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.review-admin-item__meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.review-admin-item__rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    color: #FFD000;
+    font-size: 16px;
+}
+
+.review-admin-item__rating span {
+    margin-left: 4px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.review-admin-item__text {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-main);
+}
+
+.review-admin-item__reply {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-body);
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.review-admin-item__reply strong {
+    color: var(--text-main);
+    margin-right: 4px;
+}
+
+.review-admin-item__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.review-admin-item__actions form {
+    margin: 0;
+}
+
+.review-admin-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1px solid #f3c4c4;
+    color: #b42318;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.review-admin-delete:hover {
+    background: #fdecec;
+}
+
+.review-admin-reply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.review-admin-reply-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.review-admin-reply-form textarea {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+    background: var(--white);
+    color: var(--text-main);
+}
+
+.review-admin-reply-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-green);
+}
+
+.review-admin-reply-form .btn-mark-read {
+    align-self: flex-start;
+}
+
 /* =========================================================
    HALAMAN PESAN MASUK
    ========================================================= */
