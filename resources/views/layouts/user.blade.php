@@ -20,7 +20,21 @@
             <a href="{{ url('/catalog') }}" class="{{ Request::is('catalog*') ? 'active' : '' }}">Catalog</a>
             <a href="{{ url('/contact') }}" class="{{ Request::is('contact') ? 'active' : '' }}">Contact</a>
         </div>
-        <a href="{{ url('/partner-login') }}" class="btn-partner">Partner</a>
+        @guest
+    <a href="{{ url('/partner-login') }}" class="btn-partner">Partner</a>
+@endguest
+
+@auth
+    <div style="display: flex; align-items: center; gap: 12px;">
+        <a href="{{ Auth::user()->role === 'admin' ? url('/admin') : url('/partner/dashboard') }}" class="btn-partner">
+            {{ Auth::user()->name }}
+        </a>
+        <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+            @csrf
+            <button type="submit" class="btn-partner" style="border: 0; cursor: pointer; font: inherit;">Keluar</button>
+        </form>
+    </div>
+@endauth
     </nav>
 
     <main>
