@@ -347,24 +347,35 @@
             <hr class="section-divider" id="ulasan-pelanggan">
 
             <h2 class="panel-card__title">Ulasan pelanggan</h2>
-            <div class="reviews-summary">
-                <span class="reviews-summary__score">4,9</span>
-                <div>
-                    <div class="reviews-summary__stars" aria-label="Rating 5 dari 5 bintang">
-                        <i class="ph-fill ph-star" aria-hidden="true"></i>
-                        <i class="ph-fill ph-star" aria-hidden="true"></i>
-                        <i class="ph-fill ph-star" aria-hidden="true"></i>
-                        <i class="ph-fill ph-star" aria-hidden="true"></i>
-                        <i class="ph-fill ph-star" aria-hidden="true"></i>
+            @if ($reviewCount > 0)
+                <div class="reviews-summary">
+                    <span class="reviews-summary__score">{{ number_format($averageRating, 1, ',', '.') }}</span>
+                    <div>
+                        <div class="reviews-summary__stars" aria-label="Rating {{ number_format($averageRating, 1, ',', '.') }} dari 5 bintang">
+                            @for ($i = 1; $i <= 5; $i++)
+                                <i class="ph{{ $i <= round($averageRating) ? '-fill' : '' }} ph-star" aria-hidden="true"></i>
+                            @endfor
+                        </div>
+                        <div class="reviews-summary__count">dari {{ $reviewCount }} ulasan</div>
                     </div>
-                    <div class="reviews-summary__count">dari 126 ulasan</div>
                 </div>
-            </div>
 
-            <a href="#ulasan-pelanggan" class="reviews-pending-pill">
-                <span>3 ulasan menunggu persetujuan</span>
-                <i class="ph ph-arrow-right" aria-hidden="true"></i>
-            </a>
+                @if ($latestReviews->isNotEmpty())
+                    <div class="reviews-latest">
+                        @foreach ($latestReviews as $review)
+                            <div class="reviews-latest__item">
+                                <div class="reviews-latest__head">
+                                    <span class="reviews-latest__name">{{ $review->nama_pelanggan }}</span>
+                                    <span class="reviews-latest__rating">{{ $review->rating }}/5</span>
+                                </div>
+                                <p class="reviews-latest__text">{{ \Illuminate\Support\Str::limit($review->isi_ulasan, 90) }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            @else
+                <p class="reviews-summary__count">Belum ada ulasan pelanggan.</p>
+            @endif
         </article>
     </section>
 @endsection

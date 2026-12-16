@@ -1063,6 +1063,47 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     font-weight: 500;
 }
 
+.reviews-latest {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.reviews-latest__item {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-body);
+}
+
+.reviews-latest__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.reviews-latest__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.reviews-latest__rating {
+    font-size: 12px;
+    font-weight: 500;
+    color: #b98600;
+    white-space: nowrap;
+}
+
+.reviews-latest__text {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin: 0;
+}
+
 /* =========================================================
    HALAMAN PESAN MASUK
    ========================================================= */
