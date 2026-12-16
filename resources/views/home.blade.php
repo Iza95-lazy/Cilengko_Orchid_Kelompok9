@@ -51,36 +51,15 @@
     </section>
 
     <section class="review-section" id="review">
-        <div class="reviews-list">
-            @forelse ($reviews as $review)
-                <div class="review-card {{ $loop->first ? 'card-top' : 'card-bottom' }}">
-                    <div class="review-header">
-                        <div class="review-avatar" aria-hidden="true">
-                            {{ strtoupper(mb_substr($review->nama_pelanggan, 0, 1)) }}
-                        </div>
-                        <div>
-                            <h4>{{ $review->nama_pelanggan }}</h4>
-                            <span>{{ $review->role ?: 'Pelanggan' }}</span>
-                        </div>
-                    </div>
-                    <p class="review-text">{{ $review->isi_ulasan }}</p>
-                    <div class="stars" aria-label="Rating {{ $review->rating }} dari 5 bintang">
-                        @for ($i = 1; $i <= 5; $i++)
-                            <div class="star {{ $i <= $review->rating ? '' : 'star--empty' }}"></div>
-                        @endfor
-                    </div>
-                    @if ($review->admin_reply)
-                        <div class="review-reply">
-                            <strong>Balasan Cilengko Orchid:</strong>
-                            <span>{{ $review->admin_reply }}</span>
-                        </div>
-                    @endif
-                </div>
-            @empty
+        <div class="reviews-list" id="reviewsList">
+            @if($reviews->isEmpty())
                 <div class="review-card card-top">
                     <p class="review-text">Belum ada ulasan. Jadilah yang pertama memberikan ulasan!</p>
                 </div>
-            @endforelse
+            @else
+                <div class="review-card card-top" id="reviewCardTop"></div>
+                <div class="review-card card-bottom" id="reviewCardBottom"></div>
+            @endif
         </div>
 
         <div class="review-form-container">
@@ -219,7 +198,7 @@
         document.querySelectorAll('.faq-item').forEach(item => {
             item.addEventListener('click', () => {
                 const isActive = item.classList.contains('active');
-                
+
                 document.querySelectorAll('.faq-item').forEach(i => {
                     i.classList.remove('active');
                     i.querySelector('.faq-icon').textContent = '+';
@@ -234,4 +213,65 @@
             });
         });
     </script>
+
+    @if($reviews->isNotEmpty())
+        <script>
+            (function () {
+                // Data ulasan dari database dikirim ke JS via JSON
+                const reviews = @json($reviews);
+
+                const cardTop = document.getElementById('reviewCardTop');
+                const cardBottom = document.getElementById('reviewCardBottom');
+
+                if (!reviews.length || !cardTop || !cardBottom) return;
+
+                let idxTop = 0;
+                let idxBottom = reviews.length > 1 ? 1 : 0;
+
+                function renderCard(el, review) {
+                    const rating = Number(review.rating) || 5;
+                    const avatar = (review.nama_pelanggan || '?').trim().charAt(0).toUpperCase();
+
+                    let starsHtml = '';
+                    for (let i = 1; i <= 5; i++) {
+                        starsHtml += `<div class="star ${i <= rating ? '' : 'star--empty'}"></div>`;
+                    }
+
+                    const replyHtml = review.admin_reply
+                        ? `<div class="review-reply">
+                           <strong>Balasan Cilengko Orchid:</strong>
+                           <span>${review.admin_reply}</span>
+                       </div>`
+                        : '';
+
+                    el.innerHTML = `
+                    <div class="review-header">
+                        <div class="review-avatar" aria-hidden="true">${avatar}</div>
+                        <div>
+                            <h4>${review.nama_pelanggan ?? ''}</h4>
+                            <span>${review.role || 'Pelanggan'}</span>
+                        </div>
+                    </div>
+                    <p class="review-text">${review.isi_ulasan ?? ''}</p>
+                    <div class="stars" aria-label="Rating ${rating} dari 5 bintang">${starsHtml}</div>
+                    ${replyHtml}
+                `;
+                }
+
+                function updateCards() {
+                    renderCard(cardTop, reviews[idxTop]);
+                    renderCard(cardBottom, reviews[idxBottom]);
+                }
+
+                updateCards();
+
+                // Rotasi tiap 4 detik
+                setInterval(() => {
+                    idxTop = (idxTop + 1) % reviews.length;
+                    idxBottom = (idxBottom + 1) % reviews.length;
+                    updateCards();
+                }, 4000);
+            })();
+        </script>
+    @endif
 @endpush

@@ -20,8 +20,7 @@ class HomeController extends Controller
                                    ->get();
 
          $reviews = Testimoni::where('is_approved', true)
-                             ->latest('created_at')
-                             ->take(2)
+                             ->orderBy('id_testimoni', 'asc')
                              ->get();
 
         return view('home', compact('featuredProducts', 'reviews'));
