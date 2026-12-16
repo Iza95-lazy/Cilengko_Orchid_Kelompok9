@@ -4,11 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Partner;
 use App\Models\User;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules\Password;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -58,7 +61,7 @@ class AuthController extends Controller
             'email' => ['required', 'email', 'max:150', 'unique:users,email'],
             'whatsapp_number' => ['required', 'max:20'],
             'business_type' => ['required'],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'password' => ['required', 'confirmed', PasswordRule::min(8)],
         ]);
 
         $user = User::create([
@@ -89,5 +92,80 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/');
+    }
+
+    public function showForgotPassword(): View
+    {
+        return view('partner.forgot-password');
+    }
+
+    public function sendResetLink(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'email' => ['required', 'email'],
+        ]);
+
+        try {
+            $status = Password::sendResetLink($request->only('email'));
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()
+                ->withErrors(['email' => 'Email reset gagal dikirim. Periksa konfigurasi SMTP server lalu coba lagi.'])
+                ->onlyInput('email');
+        }
+
+        if ($status === Password::RESET_LINK_SENT) {
+            return back()->with('status', 'Link reset password sudah dikirim ke email Anda. Silakan cek inbox email Anda.');
+        }
+
+        if ($status === Password::RESET_THROTTLED) {
+            return back()
+                ->withErrors(['email' => 'Tunggu sebentar sebelum meminta link reset password lagi.'])
+                ->onlyInput('email');
+        }
+
+        return back()
+            ->withErrors(['email' => 'Email tidak terdaftar sebagai akun.'])
+            ->onlyInput('email');
+    }
+
+    public function showResetPassword(Request $request, string $token): View
+    {
+        return view('partner.reset-password', [
+            'token' => $token,
+            'email' => $request->query('email', ''),
+        ]);
+    }
+
+    public function resetPassword(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'token' => ['required'],
+            'email' => ['required', 'email'],
+            'password' => ['required', 'confirmed', PasswordRule::min(8)],
+        ]);
+
+        $status = Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function (User $user, string $password) {
+                $user->forceFill([
+                    'password' => Hash::make($password),
+                    'remember_token' => Str::random(60),
+                ])->save();
+
+                event(new PasswordReset($user));
+            }
+        );
+
+        if ($status === Password::PASSWORD_RESET) {
+            return redirect()
+                ->route('login')
+                ->with('status', 'Password berhasil direset. Silakan login dengan password baru Anda.');
+        }
+
+        return back()
+            ->withErrors(['email' => 'Token reset tidak valid atau sudah kedaluwarsa.'])
+            ->onlyInput('email');
     }
 }

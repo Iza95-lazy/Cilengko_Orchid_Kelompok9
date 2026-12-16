@@ -129,6 +129,7 @@ class PartnerController extends Controller
 
         if (!$orderCode) {
             $orderCode = 'CO-' . date('Ymd') . '-' . rand(100, 999);
+            $createdOrder = null;
 
             try {
                 DB::transaction(function () use (
@@ -144,7 +145,8 @@ class PartnerController extends Controller
                     $subtotal,
                     $shippingCost,
                     $total,
-                    $totalPots
+                    $totalPots,
+                    &$createdOrder
                 ) {
                     $products = Product::whereIn('id', array_keys($cart))
                         ->lockForUpdate()
@@ -191,6 +193,8 @@ class PartnerController extends Controller
                         'order_status' => 'pending',
                     ]);
 
+                    $createdOrder = $order;
+
                     foreach ($cart as $productId => $item) {
                         OrderItem::create([
                             'order_id' => $order->id,
@@ -203,6 +207,10 @@ class PartnerController extends Controller
                 });
             } catch (RuntimeException $e) {
                 return redirect()->route('cart.index')->with('error', $e->getMessage());
+            }
+
+            if ($createdOrder) {
+                $createdOrder->sendStatusEmail('created');
             }
 
             // Simpan kode ke session

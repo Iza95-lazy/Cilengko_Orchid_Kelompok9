@@ -238,6 +238,7 @@ class AdminController extends Controller
         if ($order->payment_status === 'pending') {
             $order->payment_status = 'paid';
             $order->save();
+            $order->sendStatusEmail('paid');
         }
 
         return redirect()->back()->with('success', 'Pembayaran berhasil divalidasi. Status pesanan menjadi LUNAS.');
@@ -256,8 +257,13 @@ class AdminController extends Controller
             return redirect()->back()->with('error', 'Pembayaran belum divalidasi. Tidak bisa mengubah status pengiriman.');
         }
 
+        $oldStatus = $order->order_status;
         $order->order_status = $request->order_status;
         $order->save();
+
+        if ($oldStatus !== $order->order_status) {
+            $order->sendStatusEmail('shipping');
+        }
 
         return redirect()->back()->with('success', 'Status pengiriman berhasil diupdate.');
     }
