@@ -19,7 +19,8 @@ class HomeController extends Controller
                                    ->take(3)
                                    ->get();
 
-         $reviews = Testimoni::latest('created_at')
+         $reviews = Testimoni::where('is_approved', true)
+                             ->latest('created_at')
                              ->take(2)
                              ->get();
 
@@ -35,9 +36,11 @@ class HomeController extends Controller
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
         ]);
 
-        Testimoni::create($validated);
+        Testimoni::create(array_merge($validated, [
+            'is_approved' => false,
+        ]));
 
-        return back()->with('review_success', 'Terima kasih! Ulasan Anda berhasil dikirim.');
+        return back()->with('review_success', 'Terima kasih! Ulasan Anda berhasil dikirim dan menunggu persetujuan admin.');
     }
 
     public function catalog(Request $request)

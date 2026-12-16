@@ -61,6 +61,11 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('/admin/product/{id}', [AdminController::class, 'destroy'])->name('admin.product.destroy');
     Route::get('/admin/messages', [AdminController::class, 'messages'])->name('admin.messages');
     Route::patch('/admin/messages/{id}/read', [AdminController::class, 'markMessageRead'])->name('admin.messages.read');
+    Route::get('/admin/reviews', [AdminController::class, 'reviews'])->name('admin.reviews');
+    Route::patch('/admin/reviews/{id}/approve', [AdminController::class, 'approveReview'])->name('admin.reviews.approve');
+    Route::patch('/admin/reviews/{id}/unapprove', [AdminController::class, 'unapproveReview'])->name('admin.reviews.unapprove');
+    Route::patch('/admin/reviews/{id}/reply', [AdminController::class, 'replyReview'])->name('admin.reviews.reply');
+    Route::delete('/admin/reviews/{id}', [AdminController::class, 'deleteReview'])->name('admin.reviews.destroy');
     Route::get('/admin/orders', [AdminController::class, 'orders'])->name('admin.orders');
     Route::get('/admin/orders/{id}', [AdminController::class, 'orderDetail'])->name('admin.order.detail');
     Route::patch('/admin/orders/{id}/validate-payment', [AdminController::class, 'validatePayment'])->name('admin.orders.validate');

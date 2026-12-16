@@ -376,6 +376,11 @@
             @else
                 <p class="reviews-summary__count">Belum ada ulasan pelanggan.</p>
             @endif
+
+            <a href="{{ route('admin.reviews') }}" class="reviews-pending-pill">
+                <span>{{ $pendingReviewCount > 0 ? $pendingReviewCount . ' ulasan menunggu persetujuan' : 'Kelola ulasan pelanggan' }}</span>
+                <i class="ph ph-arrow-right" aria-hidden="true"></i>
+            </a>
         </article>
     </section>
 @endsection

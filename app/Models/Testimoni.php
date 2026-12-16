@@ -15,9 +15,12 @@ class Testimoni extends Model
         'role',
         'isi_ulasan',
         'rating',
+        'is_approved',
+        'admin_reply',
     ];
 
     protected $casts = [
         'rating' => 'integer',
+        'is_approved' => 'boolean',
     ];
 }
