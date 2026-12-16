@@ -105,7 +105,15 @@ class AuthController extends Controller
             'email' => ['required', 'email'],
         ]);
 
-        $status = Password::sendResetLink($request->only('email'));
+        try {
+            $status = Password::sendResetLink($request->only('email'));
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()
+                ->withErrors(['email' => 'Email reset gagal dikirim. Periksa konfigurasi SMTP server lalu coba lagi.'])
+                ->onlyInput('email');
+        }
 
         if ($status === Password::RESET_LINK_SENT) {
             return back()->with('status', 'Link reset password sudah dikirim ke email Anda. Silakan cek inbox email Anda.');
