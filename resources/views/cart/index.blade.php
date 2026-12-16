@@ -27,6 +27,12 @@
         </div>
     @endif
 
+    @if(session('error'))
+        <div class="alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
     <!-- LAYOUT KIRI KANAN -->
     <div class="checkout-layout">
         
@@ -118,9 +124,12 @@
                     'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 },
                 body: JSON.stringify({ quantity: newQuantity })
-            }).then(response => {
+            }).then(async response => {
                 if(response.ok) {
                     window.location.reload(); 
+                } else {
+                    const data = await response.json().catch(() => ({}));
+                    alert(data.message || 'Gagal memperbarui jumlah.');
                 }
             });
         };

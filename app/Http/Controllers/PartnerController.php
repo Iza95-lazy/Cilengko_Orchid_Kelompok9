@@ -7,8 +7,10 @@ use App\Models\OrderItem;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Partner;
+use RuntimeException;
 
 class PartnerController extends Controller
 {
@@ -57,6 +59,10 @@ class PartnerController extends Controller
     {
         $product = Product::where('status', 'aktif')->findOrFail($productId);
         $qty = max((int) $request->input('qty', 20), 20); // minimum 20 pot
+
+        if ($qty > $product->stock) {
+            return redirect()->back()->with('error', 'Stok ' . $product->name . ' tidak cukup. Tersedia ' . $product->stock . ' pot.');
+        }
 
         // Isi session cart hanya dengan produk ini
         session()->put('cart', [
@@ -124,32 +130,79 @@ class PartnerController extends Controller
         if (!$orderCode) {
             $orderCode = 'CO-' . date('Ymd') . '-' . rand(100, 999);
 
-            $order = Order::create([
-                'user_id' => Auth::id(),
-                'order_code' => $orderCode,
-                'business_name' => $businessName,
-                'contact_person' => $contactPerson,
-                'whatsapp' => $whatsapp,
-                'address' => $address,
-                'city' => $city,
-                'postal_code' => $postalCode,
-                'payment_method' => $paymentMethod,
-                'subtotal' => $subtotal,
-                'shipping_cost' => $shippingCost,
-                'total' => $total,
-                'total_pots' => $totalPots,
-                'payment_status' => 'pending',
-                'order_status' => 'pending',
-            ]);
+            try {
+                DB::transaction(function () use (
+                    $cart,
+                    $orderCode,
+                    $businessName,
+                    $contactPerson,
+                    $whatsapp,
+                    $address,
+                    $city,
+                    $postalCode,
+                    $paymentMethod,
+                    $subtotal,
+                    $shippingCost,
+                    $total,
+                    $totalPots
+                ) {
+                    $products = Product::whereIn('id', array_keys($cart))
+                        ->lockForUpdate()
+                        ->get()
+                        ->keyBy('id');
 
-            foreach ($cart as $productId => $item) {
-                OrderItem::create([
-                    'order_id' => $order->id,
-                    'product_id' => $productId,
-                    'product_name' => $item['name'],
-                    'price' => $item['price'],
-                    'quantity' => $item['quantity'],
-                ]);
+                    // Validasi stok dulu sebelum membuat order & mengurangi stok
+                    foreach ($cart as $productId => $item) {
+                        $product = $products->get($productId);
+                        $quantity = (int) ($item['quantity'] ?? 0);
+
+                        if (!$product) {
+                            throw new RuntimeException('Produk ' . ($item['name'] ?? $productId) . ' sudah tidak tersedia.');
+                        }
+
+                        if ($quantity < 1 || $quantity > $product->stock) {
+                            throw new RuntimeException(
+                                'Stok ' . $product->name . ' tidak cukup. Tersedia ' . $product->stock . ' pot, diminta ' . $quantity . ' pot.'
+                            );
+                        }
+                    }
+
+                    // Kurangi stok produk sesuai jumlah yang dipesan
+                    foreach ($cart as $productId => $item) {
+                        $product = $products->get($productId);
+                        $product->decrement('stock', (int) $item['quantity']);
+                    }
+
+                    $order = Order::create([
+                        'user_id' => Auth::id(),
+                        'order_code' => $orderCode,
+                        'business_name' => $businessName,
+                        'contact_person' => $contactPerson,
+                        'whatsapp' => $whatsapp,
+                        'address' => $address,
+                        'city' => $city,
+                        'postal_code' => $postalCode,
+                        'payment_method' => $paymentMethod,
+                        'subtotal' => $subtotal,
+                        'shipping_cost' => $shippingCost,
+                        'total' => $total,
+                        'total_pots' => $totalPots,
+                        'payment_status' => 'pending',
+                        'order_status' => 'pending',
+                    ]);
+
+                    foreach ($cart as $productId => $item) {
+                        OrderItem::create([
+                            'order_id' => $order->id,
+                            'product_id' => $productId,
+                            'product_name' => $item['name'],
+                            'price' => $item['price'],
+                            'quantity' => $item['quantity'],
+                        ]);
+                    }
+                });
+            } catch (RuntimeException $e) {
+                return redirect()->route('cart.index')->with('error', $e->getMessage());
             }
 
             // Simpan kode ke session

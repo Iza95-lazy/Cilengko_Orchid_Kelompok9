@@ -5,6 +5,10 @@
 @section('content')
     <div class="checkout-page-wrapper">
 
+        @if(session('error'))
+            <div class="alert-danger">{{ session('error') }}</div>
+        @endif
+
         <!-- Page Header -->
         <div class="page-header">
             <span class="page-header__badge">Partner checkout</span>
