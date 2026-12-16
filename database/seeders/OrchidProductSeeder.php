@@ -33,13 +33,15 @@ class OrchidProductSeeder extends Seeder
         ];
 
         foreach ($products as $product) {
-            Product::create([
-                'name' => $product['name'],
-                'sku' => $product['sku'],
-                'price' => $product['price'],
-                'stock' => $product['stock'],
-                'status' => 'aktif', // Semua diset aktif agar muncul di katalog
-            ]);
+            Product::updateOrCreate(
+                ['sku' => $product['sku']],
+                [
+                    'name' => $product['name'],
+                    'price' => $product['price'],
+                    'stock' => $product['stock'],
+                    'status' => 'aktif', // Semua diset aktif agar muncul di katalog
+                ]
+            );
         }
     }
 }
