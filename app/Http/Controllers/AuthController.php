@@ -47,7 +47,7 @@ class AuthController extends Controller
     public function showRegister(): View
     {
         // mengarahkan ke halaman register parter, jika ingin menjadi partner
-        return view('partner-register');
+        return view('partner.partner-register');
     }
 
     public function register(Request $request): RedirectResponse
