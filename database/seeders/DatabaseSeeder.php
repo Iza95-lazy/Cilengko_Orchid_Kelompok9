@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             PartnerUserSeeder::class,
             OrchidProductSeeder::class,
+            TestimoniSeeder::class,
         ]);
     }
 }

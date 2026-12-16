@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Message;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\Testimoni;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -18,6 +19,8 @@ class AdminController extends Controller
     {
         $totalMessages = Message::count();
         $unreadCount = Message::where('is_read', false)->count();
+        $reviewCount = Testimoni::count();
+        $averageRating = $reviewCount > 0 ? round((float) Testimoni::avg('rating'), 1) : 0;
         $kpis = [
             [
                 'label' => 'Total pengunjung',
@@ -43,8 +46,8 @@ class AdminController extends Controller
             [
                 'label' => 'Rata-rata ulasan',
                 'icon' => 'ph-star',
-                'value' => '4,9 / 5',
-                'badge' => '126 ulasan',
+                'value' => $reviewCount > 0 ? number_format($averageRating, 1, ',', '.') . ' / 5' : '-',
+                'badge' => $reviewCount . ' ulasan',
                 'hint' => 'dari pencinta anggrek',
             ],
         ];
@@ -116,6 +119,7 @@ class AdminController extends Controller
         });
 
         $orders = Order::latest()->get();
+        $latestReviews = Testimoni::latest('created_at')->take(2)->get();
 
         return view('admin.dashboard', compact(
             'kpis',
@@ -124,7 +128,10 @@ class AdminController extends Controller
             'orchids',
             'recentMessages',
             'orders',
-            'unreadCount'
+            'unreadCount',
+            'reviewCount',
+            'averageRating',
+            'latestReviews'
         ));
     }
 

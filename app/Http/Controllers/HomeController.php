@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Message;
 use App\Models\Product;
+use App\Models\Testimoni;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -18,7 +19,25 @@ class HomeController extends Controller
                                    ->take(3)
                                    ->get();
 
-        return view('home', compact('featuredProducts'));
+         $reviews = Testimoni::latest('created_at')
+                             ->take(2)
+                             ->get();
+
+        return view('home', compact('featuredProducts', 'reviews'));
+    }
+
+    public function storeReview(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'nama_pelanggan' => ['required', 'string', 'max:100'],
+            'role' => ['required', 'string', 'max:100'],
+            'isi_ulasan' => ['required', 'string', 'max:1000'],
+            'rating' => ['required', 'integer', 'min:1', 'max:5'],
+        ]);
+
+        Testimoni::create($validated);
+
+        return back()->with('review_success', 'Terima kasih! Ulasan Anda berhasil dikirim.');
     }
 
     public function catalog(Request $request)

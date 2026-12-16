@@ -606,6 +606,20 @@ ul {
     object-fit: cover;
 }
 
+.review-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary-green);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
 .review-header h4 {
     font-size: 24px;
     font-weight: 700;
@@ -634,6 +648,28 @@ ul {
     height: 24px;
     background: #FFD000;
     clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.star.star--empty {
+    background: #D4D4D4;
+}
+
+.review-alert {
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    border-radius: 16px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.review-alert--success {
+    background: #eef8e6;
+    color: #3f7d1f;
+}
+
+.review-alert--error {
+    background: #fdecec;
+    color: #b42318;
 }
 
 .review-form-container {
@@ -699,7 +735,8 @@ ul {
     transition: background 0.3s;
 }
 
-.rating-input .star:hover {
+.rating-input .star:hover,
+.rating-input .star.active {
     background: #FFD000;
 }
 

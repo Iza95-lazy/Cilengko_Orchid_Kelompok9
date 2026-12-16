@@ -50,56 +50,69 @@
         </div>
     </section>
 
-    <section class="review-section">
+    <section class="review-section" id="review">
         <div class="reviews-list">
-            <div class="review-card card-top">
-                <div class="review-header">
-                    <img src="{{ asset('images/giselle-rumput.png') }}" alt="Profile Review">
-                    <div>
-                        <h4>Aeri Uchinaga</h4>
-                        <span>Plant Collector</span>
+            @forelse ($reviews as $review)
+                <div class="review-card {{ $loop->first ? 'card-top' : 'card-bottom' }}">
+                    <div class="review-header">
+                        <div class="review-avatar" aria-hidden="true">
+                            {{ strtoupper(mb_substr($review->nama_pelanggan, 0, 1)) }}
+                        </div>
+                        <div>
+                            <h4>{{ $review->nama_pelanggan }}</h4>
+                            <span>{{ $review->role ?: 'Pelanggan' }}</span>
+                        </div>
+                    </div>
+                    <p class="review-text">{{ $review->isi_ulasan }}</p>
+                    <div class="stars" aria-label="Rating {{ $review->rating }} dari 5 bintang">
+                        @for ($i = 1; $i <= 5; $i++)
+                            <div class="star {{ $i <= $review->rating ? '' : 'star--empty' }}"></div>
+                        @endfor
                     </div>
                 </div>
-                <p class="review-text">The orchid collection at Cilengko Orchid is truly amazing! The flowers are fresh, vibrant, and they continue to thrive even after bringing them home. The staff is so friendly and gave great care tips.</p>
-                <div class="stars">
-                    <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+            @empty
+                <div class="review-card card-top">
+                    <p class="review-text">Belum ada ulasan. Jadilah yang pertama memberikan ulasan!</p>
                 </div>
-            </div>
-
-            <div class="review-card card-bottom">
-                <div class="review-header">
-                    <img src="{{ asset('images/haerin-hijau.png') }}" alt="Profile Review">
-                    <div>
-                        <h4>Kim Haerin</h4>
-                        <span>Plant Collector</span>
-                    </div>
-                </div>
-                <p class="review-text">The orchid collection at Cilengko Orchid is truly amazing! The flowers are fresh, vibrant, and they continue to thrive even after bringing them home. The staff is so friendly and gave great care tips.</p>
-                <div class="stars">
-                    <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
-                </div>
-            </div>
+            @endforelse
         </div>
 
         <div class="review-form-container">
+            @if (session('review_success'))
+                <div class="review-alert review-alert--success">{{ session('review_success') }}</div>
+            @endif
+
+            @if ($errors->any())
+                <div class="review-alert review-alert--error">
+                    @foreach ($errors->all() as $error)
+                        <div>{{ $error }}</div>
+                    @endforeach
+                </div>
+            @endif
+
             <h2>Add Review</h2>
-            <form>
+            <form action="{{ route('review.store') }}" method="POST">
+                @csrf
                 <div class="form-group">
-                    <label>Name <span class="required">*</span></label>
-                    <input type="text" placeholder="Type here">
+                    <label for="review-name">Name <span class="required">*</span></label>
+                    <input type="text" id="review-name" name="nama_pelanggan" value="{{ old('nama_pelanggan') }}" placeholder="Type here" required maxlength="100">
                 </div>
                 <div class="form-group">
-                    <label>Role <span class="required">*</span></label>
-                    <input type="text" placeholder="Type here">
+                    <label for="review-role">Role <span class="required">*</span></label>
+                    <input type="text" id="review-role" name="role" value="{{ old('role') }}" placeholder="Type here" required maxlength="100">
                 </div>
                 <div class="form-group">
-                    <label>Message <span class="required">*</span></label>
-                    <input type="text" placeholder="Type here">
+                    <label for="review-message">Message <span class="required">*</span></label>
+                    <input type="text" id="review-message" name="isi_ulasan" value="{{ old('isi_ulasan') }}" placeholder="Type here" required maxlength="1000">
                 </div>
                 <div class="form-group">
                     <label>Rating <span class="required">*</span></label>
-                    <div class="rating-input">
-                        <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+                    <input type="hidden" name="rating" id="ratingInput" value="{{ old('rating', 5) }}">
+                    <div class="rating-input" aria-label="Pilih rating 1 sampai 5 bintang">
+                        @for ($i = 1; $i <= 5; $i++)
+                            <div class="star {{ $i <= (int) old('rating', 5) ? 'active' : '' }}" data-value="{{ $i }}"
+                                role="button" tabindex="0" aria-label="{{ $i }} bintang"></div>
+                        @endfor
                     </div>
                 </div>
                 <button type="submit" class="btn-primary" style="border: none; cursor: pointer;">Submit</button>
@@ -170,6 +183,33 @@
 
 @push('scripts')
     <script>
+        (function () {
+            const ratingInput = document.getElementById('ratingInput');
+            const ratingStars = document.querySelectorAll('.rating-input .star');
+
+            if (ratingInput && ratingStars.length) {
+                const setRating = (value) => {
+                    const rating = Math.min(5, Math.max(1, Number(value) || 5));
+                    ratingInput.value = rating;
+                    ratingStars.forEach((star) => {
+                        star.classList.toggle('active', Number(star.dataset.value) <= rating);
+                    });
+                };
+
+                ratingStars.forEach((star) => {
+                    star.addEventListener('click', () => setRating(star.dataset.value));
+                    star.addEventListener('keydown', (event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            setRating(star.dataset.value);
+                        }
+                    });
+                });
+
+                setRating(ratingInput.value);
+            }
+        })();
+
         document.querySelectorAll('.faq-item').forEach(item => {
             item.addEventListener('click', () => {
                 const isActive = item.classList.contains('active');
