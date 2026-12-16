@@ -49,7 +49,7 @@
 
                 <!-- Tombol Aksi Bawah -->
                 <div class="payment-actions">
-                    <a href="#" class="btn btn--green">Check payment status</a>
+                    <a href="{{ route('partner.orders') }}" class="btn btn--green">Check payment status</a>
                     <a href="{{ url('/partner-product') }}" class="btn btn--green">Back to catalog</a>
                 </div>
 
@@ -83,7 +83,7 @@
             <div class="checkout-sidebar">
                 <div class="summary-card">
                     <h3 class="summary-card__title">Your order</h3>
-                    <p class="order-id-text">{{ $orderId }}</p>
+                    <p class="order-id-text">{{ $orderCode }}</p>
                     <p class="order-date-text">{{ date('d M Y') }} • Awaiting payment</p>
 
                     <div class="summary-divider"></div>

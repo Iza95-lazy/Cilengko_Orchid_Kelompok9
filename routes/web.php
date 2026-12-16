@@ -41,6 +41,7 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::get('/partner/checkout', [PartnerController::class, 'checkout'])->name('checkout');
     Route::match(['get', 'post'], '/payment', [PartnerController::class, 'payment'])->name('payment');
     Route::get('/partner/orders', [PartnerController::class, 'orders'])->name('partner.orders');
+    Route::get('/partner/orders/{id}', [PartnerController::class, 'orderDetail'])->name('partner.order.detail');
     Route::get('/partner/dashboard', [PartnerController::class, 'dashboard'])->name('partner.dashboard');
     Route::get('/partner/profile', [PartnerController::class, 'profile'])->name('partner.profile');
     Route::put('/partner/profile', [PartnerController::class, 'updateProfile'])->name('partner.profile.update');

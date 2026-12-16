@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -95,6 +97,44 @@ class PartnerController extends Controller
         $city = $request->input('city', '-');
         $postalCode = $request->input('postal_code', '-');
 
+        $orderCode = session('current_order_code');
+
+        if (!$orderCode) {
+            $orderCode = 'CO-' . date('Ymd') . '-' . rand(100, 999);
+
+            $order = Order::create([
+                'user_id' => Auth::id(),
+                'order_code' => $orderCode,
+                'business_name' => $businessName,
+                'contact_person' => $contactPerson,
+                'whatsapp' => $whatsapp,
+                'address' => $address,
+                'city' => $city,
+                'postal_code' => $postalCode,
+                'payment_method' => $paymentMethod,
+                'subtotal' => $subtotal,
+                'shipping_cost' => $shippingCost,
+                'total' => $total,
+                'total_pots' => $totalPots,
+                'payment_status' => 'pending',
+                'order_status' => 'pending',
+            ]);
+
+            foreach ($cart as $productId => $item) {
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'product_id' => $productId,
+                    'product_name' => $item['name'],
+                    'price' => $item['price'],
+                    'quantity' => $item['quantity'],
+                ]);
+            }
+
+            // Simpan kode ke session
+            session(['current_order_code' => $orderCode]);
+        }
+
+
         return view('partner.payment', compact(
             'cart',
             'subtotal',
@@ -102,7 +142,7 @@ class PartnerController extends Controller
             'shippingCost',
             'total',
             'paymentMethod',
-            'orderId',
+            'orderCode',
             'businessName',
             'contactPerson',
             'whatsapp',
@@ -111,6 +151,25 @@ class PartnerController extends Controller
             'postalCode'
         ));
 
+    }
+
+    public function orders()
+    {
+        $orders = Order::where('user_id', Auth::id())
+            ->with('items')
+            ->latest()
+            ->get();
+
+        return view('partner.orders', compact('orders'));
+    }
+
+    public function orderDetail($id)
+    {
+        $order = Order::where('user_id', Auth::id())
+            ->with('items')
+            ->findOrFail($id);
+
+        return view('partner.order-detail', compact('order'));
     }
 
     public function dashboard()

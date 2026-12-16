@@ -1,0 +1,107 @@
+@extends('layouts.partner')
+
+@extends('layouts.partner')
+
+@section('title', 'Detail Pesanan - Cilengko Orchid')
+
+@section('content')
+<div class="orders-page-wrapper">
+
+    <!-- Back Button -->
+    <a href="{{ route('partner.orders') }}" class="btn-back-link">
+        <i class="ph ph-arrow-left"></i> Kembali ke Daftar Pesanan
+    </a>
+
+    <div class="page-header" style="text-align: left; margin-top: 20px;">
+        <span class="page-header__badge">Detail Pesanan</span>
+        <h1 class="page-header__title">{{ $order->order_code }}</h1>
+        <p class="page-header__subtitle">{{ $order->created_at->format('d M Y, H:i') }} WIB</p>
+    </div>
+
+    <div class="order-detail-layout">
+
+        <!-- KIRI: Rincian Produk & Total -->
+        <div class="order-detail-main">
+            <div class="order-detail-card">
+                <h3 class="order-detail-title">Produk Dipesan</h3>
+
+                <div class="order-items">
+                    @foreach($order->items as $item)
+                        <div class="order-item-row">
+                            <span>{{ $item->quantity }} × {{ $item->product_name }}</span>
+                            <span>Rp{{ number_format($item->price * $item->quantity, 0, ',', '.') }}</span>
+                        </div>
+                    @endforeach
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+                    <span>Subtotal ({{ $order->total_pots }} pot)</span>
+                    <span>Rp{{ number_format($order->subtotal, 0, ',', '.') }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Plant Cargo</span>
+                    <span>Rp{{ number_format($order->shipping_cost, 0, ',', '.') }}</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row summary-row--bold total-row">
+                    <span>Total</span>
+                    <span>Rp{{ number_format($order->total, 0, ',', '.') }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- KANAN: Info Pengiriman & Status -->
+        <div class="order-detail-sidebar">
+            <div class="order-detail-card">
+                <h3 class="order-detail-title">Status Pesanan</h3>
+
+                @php
+                    $paymentBadge = [
+                        'pending' => ['label' => 'Menunggu Pembayaran', 'class' => 'badge-status--warning'],
+                        'paid'    => ['label' => 'Pembayaran Lunas',   'class' => 'badge-status--success'],
+                        'failed'  => ['label' => 'Pembayaran Gagal',   'class' => 'badge-status--danger'],
+                    ];
+                    $shippingBadge = [
+                        'pending'   => ['label' => 'Belum Dikirim',  'class' => 'badge-status--muted'],
+                        'shipped'   => ['label' => 'Dalam Pengiriman','class' => 'badge-status--info'],
+                        'delivered' => ['label' => 'Diterima',        'class' => 'badge-status--success'],
+                    ];
+                @endphp
+
+                <div class="order-detail-status-row">
+                    <span class="status-label">Pembayaran</span>
+                    <span class="badge-status {{ $paymentBadge[$order->payment_status]['class'] ?? 'badge-status--muted' }}">
+                        {{ $paymentBadge[$order->payment_status]['label'] ?? $order->payment_status }}
+                    </span>
+                </div>
+
+                <div class="order-detail-status-row">
+                    <span class="status-label">Pengiriman</span>
+                    <span class="badge-status {{ $shippingBadge[$order->order_status]['class'] ?? 'badge-status--muted' }}">
+                        {{ $shippingBadge[$order->order_status]['label'] ?? $order->order_status }}
+                    </span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <h3 class="order-detail-title">Metode Pembayaran</h3>
+                <p class="order-detail-text">{{ $order->payment_method }}</p>
+
+                <div class="summary-divider"></div>
+
+                <h3 class="order-detail-title">Alamat Pengiriman</h3>
+                <p class="order-detail-text">
+                    <strong>{{ $order->business_name }}</strong><br>
+                    {{ $order->contact_person }}<br>
+                    {{ $order->whatsapp }}<br><br>
+                    {{ $order->address }}<br>
+                    {{ $order->city }}, {{ $order->postal_code }}
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+@endsection

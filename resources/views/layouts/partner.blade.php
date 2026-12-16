@@ -62,6 +62,8 @@
                                 style="display: block; padding: 12px 20px; color: #1E1E1E; text-decoration: none;">Dashboard</a>
                             <a href="{{ route('partner.profile') }}"
                                 style="display: block; padding: 12px 20px; color: #1E1E1E; text-decoration: none;">Profil Saya</a>
+                            <a href="{{ route('partner.orders') }}"
+                                style="display: block; padding: 12px 20px; color: #1E1E1E; text-decoration: none;">Pesanan Saya</a>
                             <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
                                 @csrf
                                 <button type="submit"
