@@ -29,8 +29,7 @@ class PartnerController extends Controller
     public function productDetail($id)
     {
         // Ambil produk berdasarkan ID
-        $product = Product::findOrFail($id);
-
+        $product = Product::with('catalog')->findOrFail($id);
         // Kirim ke view
         return view('partner.product-detail', compact('product'));
     }

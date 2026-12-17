@@ -48,8 +48,11 @@
                     <div class="product-card">
                         <div class="product-image-wrap">
                             <!-- Gunakan placeholder dulu, nanti bisa diganti dengan $product->image -->
-                            <img src="{{ asset('images/anggrek-putih.png') }}" alt="{{ $product->name }}" class="product-image">
-                        </div>
+                            <img src="{{ $product->catalog && $product->catalog->gambar
+                                ? asset('images/' . $product->catalog->gambar)
+                                : asset('images/anggrek-putih.png') }}"
+                            alt="{{ $product->name }}">
+                       </div>
 
                         <h3 class="product-title">{{ $product->name }}</h3>
                         <p class="product-sku">SKU: {{ $product->sku }}</p>

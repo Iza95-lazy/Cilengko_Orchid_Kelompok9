@@ -14,15 +14,10 @@ class HomeController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Product::where('status', 'aktif');
-
-        if ($request->filled('search')) {
-            $query->where('name', 'like', '%' . $request->search . '%');
-        }
-
-        $featuredProducts = $query->inRandomOrder()
-            ->take($request->filled('search') ? 9 : 3)
-            ->get();
+         $featuredProducts = Product::where('status', 'aktif')
+                                   ->inRandomOrder()
+                                   ->take(3)
+                                   ->get();
 
         $reviews = Testimoni::where('is_approved', true)
             ->orderBy('id_testimoni', 'asc')
@@ -72,7 +67,7 @@ class HomeController extends Controller
             $query->latest();
         }
 
-        $products = $query->latest()->paginate(12)->withQueryString();
+       $products = $query->latest()->paginate(12)->withQueryString(); 
 
         return view('catalog', compact('products'));
     }
@@ -87,9 +82,7 @@ class HomeController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         }
 
-        // Ambil datanya (bisa pakai paginate atau get semua)
-        // Karena ini halaman partner-product (katalog internal), kita pakai paginate(12) juga
-        $products = $query->latest()->paginate(12)->withQueryString();
+        $products = $query->latest()->with('catalog')->paginate(12)->withQueryString();
 
         // Kirim variabel $products ke view
         return view('partner.partner-product', compact('products'));
@@ -97,7 +90,9 @@ class HomeController extends Controller
 
     public function showDetail($id)
     {
-        $product = Product::where('status', 'aktif')->findOrFail($id);
+        $product = Product::where('status', 'aktif')
+            ->with('catalog')
+            ->findOrFail($id);
 
         // Kirim data produk ke view catalog-detail
         return view('catalog-detail', compact('product'));
