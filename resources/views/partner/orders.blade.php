@@ -72,6 +72,7 @@
                             @endif
                             <a href="{{ route('partner.order.detail', $order->id) }}" class="btn btn--dark">Lihat Detail</a>
                             <a href="{{ route('partner.orders') }}" class="btn btn--dark">Refresh Status</a>
+                            <a href="{{ route('partner.orders.tracking', $order->id) }}" class="btn btn--dark">Lacak Pesanan</a>
                         </div>
                     </div>
                 </div>

@@ -6,6 +6,7 @@ use App\Http\Controllers\PartnerController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\OrderTrackingController;
 
 
 // tampilam
@@ -46,6 +47,7 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::match(['get', 'post'], '/payment', [PartnerController::class, 'payment'])->name('payment');
     Route::get('/partner/orders', [PartnerController::class, 'orders'])->name('partner.orders');
     Route::get('/partner/orders/{id}', [PartnerController::class, 'orderDetail'])->name('partner.order.detail');
+    Route::get('/partner/orders/{order}/tracking', [OrderTrackingController::class, 'show'])->name('partner.orders.tracking');
     Route::get('/partner/dashboard', [PartnerController::class, 'dashboard'])->name('partner.dashboard');
     Route::get('/partner/profile', [PartnerController::class, 'profile'])->name('partner.profile');
     Route::put('/partner/profile', [PartnerController::class, 'updateProfile'])->name('partner.profile.update');
@@ -75,6 +77,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/orders/{id}', [AdminController::class, 'orderDetail'])->name('admin.order.detail');
     Route::patch('/admin/orders/{id}/validate-payment', [AdminController::class, 'validatePayment'])->name('admin.orders.validate');
     Route::patch('/admin/orders/{id}/update-shipping', [AdminController::class, 'updateShipping'])->name('admin.orders.shipping');
+    Route::get('/admin/orders/{order}/tracking', [OrderTrackingController::class, 'edit'])->name('admin.orders.tracking');
+    Route::put('/admin/orders/{order}/tracking', [OrderTrackingController::class, 'update'])->name('admin.orders.tracking.update');
     Route::patch('/admin/orders/{id}/approve-cancel', [AdminController::class, 'approveCancel'])->name('admin.orders.cancel.approve');
     Route::patch('/admin/orders/{id}/reject-cancel', [AdminController::class, 'rejectCancel'])->name('admin.orders.cancel.reject');
 });
