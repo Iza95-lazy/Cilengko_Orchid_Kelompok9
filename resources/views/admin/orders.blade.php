@@ -46,30 +46,35 @@
                         <td>{{ $order->created_at->format('d M Y') }}</td>
                         <td><strong>Rp{{ number_format($order->total, 0, ',', '.') }}</strong></td>
                         <td>
-                            @if($order->payment_status === 'pending')
-                                <span class="status-badge status-badge--draft">
-                                    <span class="status-badge__dot"></span> Menunggu
-                                </span>
+                            @if(in_array($order->payment_status, ['pending', 'pending_verification']))
+                            <span class="status-badge status-badge--draft">
+                                <span class="status-badge__dot"></span> Menunggu
+                            </span>
                             @elseif($order->payment_status === 'paid')
                                 <span class="status-badge status-badge--active">
-                                    <span class="status-badge__dot"></span> Lunas
-                                </span>
+                                <span class="status-badge__dot"></span> Lunas
+                            </span>
                             @else
                                 <span class="status-badge status-badge--draft">Gagal</span>
                             @endif
                         </td>
                         <td>
-                            @if($order->order_status === 'pending')
+                            @if($order->order_status === 'diproses')
+                               <span>Diproses</span>
+                            @elseif($order->order_status === 'pending')
                                 <span>Belum Dikirim</span>
-                            @elseif($order->order_status === 'shipped')
+                            @elseif(in_array($order->order_status, ['shipped', 'dikirim']))
                                 <span>Dikirim</span>
-                            @elseif($order->order_status === 'delivered')
+                            @elseif(in_array($order->order_status, ['delivered', 'selesai']))
                                 <span>Diterima</span>
                             @endif
                         </td>
                         <td>
                             <a href="{{ route('admin.order.detail', $order->id) }}" class="action-icon-btn" title="Detail">
                                 <i class="ph ph-eye"></i>
+                            </a>
+                            <a href="{{ route('admin.orders.tracking', $order->id) }}" class="action-icon-btn" title="Lacak pengiriman">
+                                <i class="ph ph-truck"></i>
                             </a>
                         </td>
                     </tr>

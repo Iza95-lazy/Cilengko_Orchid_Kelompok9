@@ -26,6 +26,15 @@ class Order extends Model
         'total_pots',
         'payment_status',
         'order_status',
+        'courier',
+        'tracking_number',
+        'shipped_at',
+        'delivered_at',
+    ];
+
+    protected $casts = [
+        'shipped_at' => 'datetime',
+        'delivered_at' => 'datetime',
     ];
 
     public function user(): BelongsTo
@@ -36,6 +45,11 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function trackingEvents(): HasMany
+    {
+        return $this->hasMany(OrderTrackingEvent::class)->orderByDesc('occurred_at');
     }
 
     public function sendStatusEmail(string $event): void
