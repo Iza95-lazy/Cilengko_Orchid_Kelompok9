@@ -5,32 +5,34 @@
 @section('content')
     <header class="hero">
         <h1>Cilengko <span>Orchid</span></h1>
-        <form action="{{ url('/catalog') }}" method="GET" class="hero-search-form">
+
+        <form action="{{ url('/') }}" method="GET">
             <div class="search-bar">
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Find your orchid" aria-label="Cari anggrek">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Find your orchid">
                 <button type="submit" class="search-btn" aria-label="Cari">
                     <img src="{{ asset('images/Search.png') }}" alt="Search">
                 </button>
             </div>
         </form>
         <div class="hero-image-wrapper">
-             <img src="{{ asset('images/hero-greenhouse.png') }}" alt="Greenhouse">
+            <img src="{{ asset('images/hero-greenhouse.png') }}" alt="Greenhouse">
         </div>
     </header>
 
-    <section class="about-section">
+    <section class="about-section" id="about-section">
         <div class="about-image">
-             <img src="{{ asset('images/petani.png') }}" alt="Petani">
+            <img src="{{ asset('images/petani.png') }}" alt="Petani">
         </div>
         <div class="about-content">
             <span class="badge">About</span>
             <h2>Expertly nurtured by seasoned growers</h2>
-            <p>Cilengko Orchid is a sanctuary for plant lovers and peace seekers alike. Nestled in a cool-breeze highland, we are dedicated to cultivating top-quality orchid species with utmost care.</p>
+            <p>Cilengko Orchid is a sanctuary for plant lovers and peace seekers alike. Nestled in a cool-breeze highland,
+                we are dedicated to cultivating top-quality orchid species with utmost care.</p>
             <a href="{{ url('/about') }}" class="btn-primary">More</a>
         </div>
     </section>
 
-    <section class="catalog-section">
+    <section class="catalog-section" id="catalog-section">
         <div class="catalog-info">
             <span class="badge">Catalog</span>
             <h2>Grace in<br>Every Petal</h2>
@@ -41,7 +43,8 @@
         <div class="catalog-grid">
             @foreach ($featuredProducts as $product)
                 <div class="product-card">
-                    <div class="product-image-wrap" style="border-radius: 24px; overflow: hidden; margin-bottom: 16px; height: 350px;">
+                    <div class="product-image-wrap"
+                        style="border-radius: 24px; overflow: hidden; margin-bottom: 16px; height: 350px;">
                         <img src="{{ asset('images/anggrek-putih.png') }}" alt="{{ $product->name }}"
                             style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
@@ -52,7 +55,7 @@
         </div>
     </section>
 
-    <section class="review-section" id="review">
+    <section class="review-section" id="review-section">
         <div class="reviews-list" id="reviewsList">
             @if($reviews->isEmpty())
                 <div class="review-card card-top">
@@ -82,15 +85,18 @@
                 @csrf
                 <div class="form-group">
                     <label for="review-name">Name <span class="required">*</span></label>
-                    <input type="text" id="review-name" name="nama_pelanggan" value="{{ old('nama_pelanggan') }}" placeholder="Type here" required maxlength="100">
+                    <input type="text" id="review-name" name="nama_pelanggan" value="{{ old('nama_pelanggan') }}"
+                        placeholder="Type here" required maxlength="100">
                 </div>
                 <div class="form-group">
                     <label for="review-role">Role <span class="required">*</span></label>
-                    <input type="text" id="review-role" name="role" value="{{ old('role') }}" placeholder="Type here" required maxlength="100">
+                    <input type="text" id="review-role" name="role" value="{{ old('role') }}" placeholder="Type here"
+                        required maxlength="100">
                 </div>
                 <div class="form-group">
                     <label for="review-message">Message <span class="required">*</span></label>
-                    <input type="text" id="review-message" name="isi_ulasan" value="{{ old('isi_ulasan') }}" placeholder="Type here" required maxlength="1000">
+                    <input type="text" id="review-message" name="isi_ulasan" value="{{ old('isi_ulasan') }}"
+                        placeholder="Type here" required maxlength="1000">
                 </div>
                 <div class="form-group">
                     <label>Rating <span class="required">*</span></label>
@@ -107,7 +113,7 @@
         </div>
     </section>
 
-    <section class="faq-section">
+    <section class="faq-section" id="faq-section">
         <div class="faq-info">
             <span class="badge">FAQ's</span>
             <h2>Frequently Asked Question</h2>
@@ -119,7 +125,9 @@
                     <div class="faq-icon">−</div>
                 </div>
                 <div class="faq-answer">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
+                    ex ea commodo consequat.
                 </div>
             </div>
             <div class="faq-item">
@@ -169,6 +177,38 @@
 @endsection
 
 @push('scripts')
+    <script>
+        (function () {
+            const form = document.querySelector('.hero form');
+            const input = document.querySelector('.hero input[name="search"]');
+            if (!form || !input) return;
+
+            const sectionMap = {
+                'about': 'about-section', 'tentang': 'about-section',
+                'catalog': 'catalog-section', 'katalog': 'catalog-section',
+                'produk': 'catalog-section', 'anggrek': 'catalog-section',
+                'review': 'review-section', 'ulasan': 'review-section',
+                'faq': 'faq-section', 'faqs': 'faq-section', 'pertanyaan': 'faq-section',
+                'contact': 'contact-section', 'kontak': 'contact-section'
+            };
+
+            form.addEventListener('submit', function (e) {
+                const keyword = input.value.trim().toLowerCase();
+                if (!keyword) return;
+
+                const targetId = sectionMap[keyword];
+                if (targetId) {
+                    const el = document.getElementById(targetId);
+                    if (el) {
+                        e.preventDefault();
+                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        return;
+                    }
+                }
+            });
+        })();
+    </script>
+
     <script>
         (function () {
             const ratingInput = document.getElementById('ratingInput');
@@ -241,23 +281,23 @@
 
                     const replyHtml = review.admin_reply
                         ? `<div class="review-reply">
-                           <strong>Balasan Cilengko Orchid:</strong>
-                           <span>${review.admin_reply}</span>
-                       </div>`
+                                                   <strong>Balasan Cilengko Orchid:</strong>
+                                                   <span>${review.admin_reply}</span>
+                                               </div>`
                         : '';
 
                     el.innerHTML = `
-                    <div class="review-header">
-                        <div class="review-avatar" aria-hidden="true">${avatar}</div>
-                        <div>
-                            <h4>${review.nama_pelanggan ?? ''}</h4>
-                            <span>${review.role || 'Pelanggan'}</span>
-                        </div>
-                    </div>
-                    <p class="review-text">${review.isi_ulasan ?? ''}</p>
-                    <div class="stars" aria-label="Rating ${rating} dari 5 bintang">${starsHtml}</div>
-                    ${replyHtml}
-                `;
+                                            <div class="review-header">
+                                                <div class="review-avatar" aria-hidden="true">${avatar}</div>
+                                                <div>
+                                                    <h4>${review.nama_pelanggan ?? ''}</h4>
+                                                    <span>${review.role || 'Pelanggan'}</span>
+                                                </div>
+                                            </div>
+                                            <p class="review-text">${review.isi_ulasan ?? ''}</p>
+                                            <div class="stars" aria-label="Rating ${rating} dari 5 bintang">${starsHtml}</div>
+                                            ${replyHtml}
+                                        `;
                 }
 
                 function updateCards() {
