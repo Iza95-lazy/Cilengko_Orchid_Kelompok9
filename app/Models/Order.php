@@ -26,13 +26,19 @@ class Order extends Model
         'total_pots',
         'payment_status',
         'order_status',
-        'cancel_reason', 
-        'cancel_requested_at', 
-        'refund_status', 
+                'courier',
+        'tracking_number',
+        'shipped_at',
+        'delivered_at',
+        'cancel_reason',
+        'cancel_requested_at',
+        'refund_status',
         'cancelled_at',
     ];
 
     protected $casts = [
+        'shipped_at' => 'datetime',
+        'delivered_at' => 'datetime',
         'cancel_requested_at' => 'datetime',
         'cancelled_at' => 'datetime',
         'created_at' => 'datetime',
@@ -47,6 +53,11 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function trackingEvents(): HasMany
+    {
+        return $this->hasMany(OrderTrackingEvent::class)->orderByDesc('occurred_at');
     }
 
     public function sendStatusEmail(string $event): void
