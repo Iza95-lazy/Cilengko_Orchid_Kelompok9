@@ -12,16 +12,21 @@ use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-         $featuredProducts = Product::where('status', 'aktif')
-                                   ->inRandomOrder()
-                                   ->take(3)
-                                   ->get();
+        $query = Product::where('status', 'aktif');
 
-         $reviews = Testimoni::where('is_approved', true)
-                             ->orderBy('id_testimoni', 'asc')
-                             ->get();
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        $featuredProducts = $query->inRandomOrder()
+            ->take($request->filled('search') ? 9 : 3)
+            ->get();
+
+        $reviews = Testimoni::where('is_approved', true)
+            ->orderBy('id_testimoni', 'asc')
+            ->get();
 
         return view('home', compact('featuredProducts', 'reviews'));
     }
@@ -67,7 +72,7 @@ class HomeController extends Controller
             $query->latest();
         }
 
-       $products = $query->latest()->paginate(12)->withQueryString(); 
+        $products = $query->latest()->paginate(12)->withQueryString();
 
         return view('catalog', compact('products'));
     }
@@ -106,16 +111,16 @@ class HomeController extends Controller
     public function sendContact(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'sender_name'    => ['required', 'string', 'max:120'],
+            'sender_name' => ['required', 'string', 'max:120'],
             'sender_contact' => ['nullable', 'string', 'max:120'],
-            'body'           => ['required', 'string', 'max:2000'],
+            'body' => ['required', 'string', 'max:2000'],
         ]);
 
         Message::create([
-            'sender_name'    => $validated['sender_name'],
+            'sender_name' => $validated['sender_name'],
             'sender_contact' => $validated['sender_contact'] ?? null,
-            'body'           => $validated['body'],
-            'is_read'        => false,
+            'body' => $validated['body'],
+            'is_read' => false,
         ]);
 
         return back()->with('success', 'Pesan Anda berhasil dikirim.');
