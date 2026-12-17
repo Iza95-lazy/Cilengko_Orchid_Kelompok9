@@ -46,7 +46,7 @@
                     @csrf
 
                     @if ($errors->any())
-                        <div style="color: red; margin-bottom: 15px; background: #ffe6e6; padding: 10px; border-radius: 5px;">
+                        <div class="form-error-box">
                             <ul>
                                 @foreach ($errors->all() as $error)
                                     <li>{{ $error }}</li>
@@ -103,7 +103,7 @@
                         <label for="terms">I agree to the Partner Terms and Privacy Policy.</label>
                     </div>
 
-                    <button type="submit" class="btn-primary btn--green" style="background-color: var(--primary-green); color: var(--white); padding: 20px 49px; border-radius: 100px; font-size: 26px; font-weight: 700; border: none; cursor: pointer; margin-top: 10px;">
+                    <button type="submit" class="btn-primary btn--green auth-submit">
                         Submit application
                     </button>
 

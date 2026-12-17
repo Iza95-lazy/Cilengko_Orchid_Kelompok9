@@ -41,8 +41,7 @@
                             placeholder="Masukkan email akun Anda" required autofocus>
                     </div>
 
-                    <button type="submit" class="btn-primary btn--green"
-                        style="background-color: var(--primary-green); color: var(--white); padding: 20px 49px; border-radius: 100px; font-size: 26px; font-weight: 700; border: none; cursor: pointer; width: fit-content; margin-top: 10px;">
+                    <button type="submit" class="btn-primary btn--green auth-submit">
                         Kirim Link Reset
                     </button>
                 </form>
