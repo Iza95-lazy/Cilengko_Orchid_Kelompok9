@@ -95,18 +95,17 @@
                     @endphp
 
                     @if($canCancel)
-                        <div style="margin-top: 20px;">
+                        <div class="cancel-order-action">
                             <button type="button" class="btn btn--danger" onclick="openCancelModal()">
                                 Batalkan Pesanan
                             </button>
                         </div>
 
                         <!-- Modal -->
-                        <div id="cancelModal"
-                            style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1000; align-items:center; justify-content:center;">
-                            <div style="background:#fff; padding:28px; border-radius:16px; max-width:480px; width:90%;">
-                                <h3 style="margin:0 0 8px; font-size:18px;">Batalkan Pesanan?</h3>
-                                <p style="color:#6B7280; font-size:14px; margin:0 0 16px;">
+                        <div id="cancelModal" class="cancel-modal-overlay">
+                            <div class="cancel-modal">
+                                <h3 class="cancel-modal__title">Batalkan Pesanan?</h3>
+                                <p class="cancel-modal__desc">
                                     @if($order->payment_status === 'pending')
                                         Pesanan akan langsung dibatalkan.
                                     @else
@@ -115,17 +114,14 @@
                                 </p>
                                 <form action="{{ route('partner.order.cancel', $order->id) }}" method="POST">
                                     @csrf
-                                    <label style="font-size:14px; font-weight:500;">Alasan pembatalan *</label>
-                                    <textarea name="cancel_reason" rows="3" required
-                                        style="width:100%; padding:12px; border:1px solid #E5E7EB; border-radius:12px; margin:8px 0 16px; font-family:inherit;"></textarea>
+                                    <label class="cancel-modal__label">Alasan pembatalan *</label>
+                                    <textarea name="cancel_reason" rows="3" required class="cancel-modal__textarea"></textarea>
 
-                                    <div style="display:flex; gap:10px; justify-content:flex-end;">
-                                        <button type="button" onclick="closeCancelModal()"
-                                            style="padding:10px 20px; border:1px solid #E5E7EB; background:#fff; border-radius:50px; cursor:pointer; font-weight:500;">
+                                    <div class="cancel-modal__actions">
+                                        <button type="button" onclick="closeCancelModal()" class="cancel-modal__btn cancel-modal__btn--cancel">
                                             Batal
                                         </button>
-                                        <button type="submit"
-                                            style="padding:10px 20px; background:#EF4444; color:#fff; border:none; border-radius:50px; cursor:pointer; font-weight:600;">
+                                        <button type="submit" class="cancel-modal__btn cancel-modal__btn--confirm">
                                             Ya, Batalkan
                                         </button>
                                     </div>
