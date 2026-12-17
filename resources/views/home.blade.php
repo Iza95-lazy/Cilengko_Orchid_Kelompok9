@@ -5,12 +5,14 @@
 @section('content')
     <header class="hero">
         <h1>Cilengko <span>Orchid</span></h1>
-        <div class="search-bar">
-            <input type="text" placeholder="Find your orchid">
-            <div class="search-btn">
-                <img src="{{ asset('images/Search.png') }}" alt="Search">
+        <form action="{{ url('/catalog') }}" method="GET" class="hero-search-form">
+            <div class="search-bar">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Find your orchid" aria-label="Cari anggrek">
+                <button type="submit" class="search-btn" aria-label="Cari">
+                    <img src="{{ asset('images/Search.png') }}" alt="Search">
+                </button>
             </div>
-        </div>
+        </form>
         <div class="hero-image-wrapper">
              <img src="{{ asset('images/hero-greenhouse.png') }}" alt="Greenhouse">
         </div>
