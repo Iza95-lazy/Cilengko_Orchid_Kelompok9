@@ -29,8 +29,7 @@ class PartnerController extends Controller
     public function productDetail($id)
     {
         // Ambil produk berdasarkan ID
-        $product = Product::findOrFail($id);
-
+        $product = Product::with('catalog')->findOrFail($id);
         // Kirim ke view
         return view('partner.product-detail', compact('product'));
     }
@@ -64,6 +63,18 @@ class PartnerController extends Controller
             return redirect()->back()->with('error', 'Stok ' . $product->name . ' tidak cukup. Tersedia ' . $product->stock . ' pot.');
         }
 
+        $existingPending = Order::where('user_id', Auth::id())
+            ->where('payment_status', 'pending')
+            ->whereHas('items', function ($q) use ($productId) {
+                $q->where('product_id', $productId);
+            })
+            ->first();
+
+        if ($existingPending) {
+            return redirect()->route('payment', ['order_code' => $existingPending->order_code])
+                ->with('info', 'Anda masih punya order pending untuk produk ini. Silakan lanjutkan pembayaran atau batalkan dulu.');
+        }
+
         // Isi session cart hanya dengan produk ini
         session()->put('cart', [
             $product->id => [
@@ -75,6 +86,7 @@ class PartnerController extends Controller
             ],
         ]);
 
+        session()->forget('current_order_code');
         return redirect()->route('checkout');
     }
 
@@ -124,6 +136,31 @@ class PartnerController extends Controller
                 $total = $existingOrder->total;
                 $totalPots = $existingOrder->total_pots;
                 $orderCode = $existingOrder->order_code;
+            }
+        }
+
+        if (!$orderCode && !empty($cart)) {
+            $productIds = array_keys($cart);
+
+            $existingPending = Order::where('user_id', Auth::id())
+                ->where('payment_status', 'pending')
+                ->whereHas('items', function ($q) use ($productIds) {
+                    $q->whereIn('product_id', $productIds);
+                })
+                ->first();
+
+            if ($existingPending) {
+                return redirect()->route('payment', ['order_code' => $existingPending->order_code])
+                    ->with('info', 'Anda masih punya order pending untuk produk ini. Lanjutkan pembayaran atau batalkan dulu.');
+            }
+        }
+
+        if (!$orderCode && !empty($cart)) {
+            foreach ($cart as $pid => $item) {
+                $product = Product::find($pid);
+                if ($product && $product->stock < $item['quantity']) {
+                    return back()->with('error', "Stok {$product->name} tidak cukup. Tersedia {$product->stock} pot.");
+                }
             }
         }
 
@@ -284,6 +321,62 @@ class PartnerController extends Controller
 
         return redirect()->route('payment', ['order_code' => $order->order_code])
             ->with('info', 'Pembayaran belum dikonfirmasi oleh admin. Silakan cek lagi nanti.');
+    }
+
+    public function cancelOrder(Request $request, $id)
+    {
+        $request->validate([
+            'cancel_reason' => 'required|string|max:500',
+        ]);
+
+        $order = Order::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        if (in_array($order->order_status, ['shipped', 'delivered', 'cancelled'])) {
+            return back()->with('error', 'Pesanan tidak dapat dibatalkan karena sudah dalam pengiriman atau selesai.');
+        }
+
+        // KONDISI 1: Belum dibayar jadi bisa membatalkan langsung
+        if ($order->payment_status === 'pending') {
+            $order->order_status = 'cancelled';
+            $order->payment_status = 'cancelled';
+            $order->cancel_reason = $request->cancel_reason;
+            $order->cancelled_at = now();
+            $order->save();
+
+            // Bersihkan cart produk yang sudah dibatalkan
+            $this->removeProductsFromCart($order);
+
+            return redirect()->route('partner.order.detail', $order->id)
+                ->with('success', 'Pesanan berhasil dibatalkan.');
+        }
+
+        // KONDISI 2: Sudah dibayar, tapi belum dikirim jadi bisa mengajukan ke admin
+        if ($order->payment_status === 'paid' && $order->order_status === 'pending') {
+            $order->cancel_reason = $request->cancel_reason;
+            $order->cancel_requested_at = now();
+            $order->refund_status = 'requested';
+            $order->save();
+
+            return redirect()->route('partner.order.detail', $order->id)
+                ->with('info', 'Permintaan pembatalan berhasil dikirim. Menunggu persetujuan admin.');
+        }
+
+        return back()->with('error', 'Status pesanan tidak memungkinkan untuk dibatalkan.');
+    }
+
+    private function removeProductsFromCart($order)
+    {
+        $orderProductIds = $order->items->pluck('product_id')->toArray();
+        $cart = session()->get('cart', []);
+
+        foreach ($orderProductIds as $pid) {
+            unset($cart[$pid]);
+        }
+
+        session()->put('cart', $cart);
+        session()->forget('current_order_code');
     }
 
     public function dashboard()

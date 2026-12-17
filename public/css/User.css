@@ -319,6 +319,10 @@ ul {
     color: transparent;
 }
 
+.hero-search-form {
+    width: 100%;
+}
+
 .search-bar {
     box-sizing: border-box;
     display: flex;

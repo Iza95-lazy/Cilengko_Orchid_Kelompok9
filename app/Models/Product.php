@@ -18,4 +18,9 @@ class Product extends Model
         'status',
         'image',
     ];
+
+    public function catalog()
+    {
+        return $this->hasOne(Catalog::class, 'nama_produk', 'name');
+    }
 }

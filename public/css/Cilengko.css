@@ -3831,6 +3831,41 @@ textarea.form-control {
     to   { opacity: 1; transform: translateY(0); }
 }
 
+.cancel-info {
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    margin: 12px 0;
+}
+.cancel-info--danger  { background: #FEE2E2; color: #991B1B; }
+.cancel-info--warning { background: #FEF3C7; color: #92400E; }
+.cancel-info--success { background: #DCFCE7; color: #166534; }
+
+.btn--danger {
+    background: #EF4444;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn--danger:hover { background: #DC2626; }
+
+.alert-info {
+    background: #DBEAFE;
+    color: #1E40AF;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.alert-info a {
+    color: #1E40AF;
+    text-decoration: underline;
+}
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
     .pd-stats {

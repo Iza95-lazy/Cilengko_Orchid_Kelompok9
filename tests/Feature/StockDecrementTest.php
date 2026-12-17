@@ -81,9 +81,10 @@ class StockDecrementTest extends TestCase
 
         $response = $this->actingAs($partner)
             ->withSession(['cart' => $this->cartFor($product, 20)])
+            ->from(route('checkout'))
             ->get(route('payment', $this->checkoutPayload()));
 
-        $response->assertRedirect(route('cart.index'));
+        $response->assertRedirect(route('checkout'));
         $response->assertSessionHas('error');
         $this->assertSame(10, $product->fresh()->stock);
         $this->assertDatabaseCount('orders', 0);

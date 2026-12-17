@@ -24,10 +24,12 @@ class ReviewTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('Siti Aminah')
-            ->assertSee('Florist Bandung')
-            ->assertSee('Anggreknya segar dan pengiriman rapi.')
-            ->assertSee('aria-label="Rating 4 dari 5 bintang"', false)
+            ->assertSee('const reviews = [', false)
+            ->assertSee('"nama_pelanggan":"Siti Aminah"', false)
+            ->assertSee('"role":"Florist Bandung"', false)
+            ->assertSee('"isi_ulasan":"Anggreknya segar dan pengiriman rapi."', false)
+            ->assertSee('"rating":4', false)
+            ->assertSee('aria-label="Rating ${rating} dari 5 bintang"', false)
             ->assertDontSee('Aeri Uchinaga');
     }
 
