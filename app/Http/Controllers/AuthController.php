@@ -34,16 +34,15 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        // Jika yang login adalah partner, arahkan ke keranjang atau landing partner
+        // Jika yang login adalah partner, diarahkan ke dashboard partner
         if ($request->user()->role === 'partner') {
-            return redirect()->intended(route('partner.dashboard')); // mengarahkan ke halaman keranjang partner
+            return redirect()->intended(route('partner.dashboard')); 
         }
 
         if ($request->user()->role === 'admin') {
             return redirect()->intended(route('admin.dashboard')); 
         }
 
-        // Jika admin/biasa, kembalikan ke home
         return redirect()->intended('/');
     }
 
