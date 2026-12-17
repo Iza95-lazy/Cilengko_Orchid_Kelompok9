@@ -25,7 +25,7 @@
         <div class="alert-danger">{{ session('error') }}</div>
     @endif
 
-    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start;">
+    <div class="admin-order-grid">
 
         <!-- KIRI: Detail Produk -->
         <article class="panel-card">
@@ -157,7 +157,7 @@
                         Diajukan {{ $order->cancel_requested_at->format('d M Y, H:i') }}
                     </p>
 
-                    <div style="display: flex; gap: 12px; margin-top: 16px;">
+                    <div class="admin-cancel-actions">
                         <form action="{{ route('admin.orders.cancel.approve', $order->id) }}" method="POST" style="flex:1;">
                             @csrf
                             @method('PATCH')

@@ -21,53 +21,37 @@
         </div>
         @auth
             @if(Auth::user()->role === 'partner')
-                <div style="display: flex; align-items: center; gap: 20px;">
-                    <a href="{{ route('cart.index') }}" class="nav-cart-btn" title="Lihat Keranjang">
+                <div class="partner-nav-actions">
+                    <a href="{{ route('cart.index') }}" class="nav-cart-btn" title="Lihat Keranjang" aria-label="Lihat keranjang">
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="9" cy="21" r="1"></circle>
                             <circle cx="20" cy="21" r="1"></circle>
                             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                         </svg>
                     </a>
 
-                    <a href="{{ route('cart.index') }}"
-                        style="color: #1E1E1E; font-size: 24px; text-decoration: none; display: flex; align-items: center;"
-                        title="Lihat Keranjang">
-                        <i class="ph ph-shopping-cart"></i>
-                    </a>
-
                     <!-- Dropdown Profil -->
-                    <div class="profile-dropdown" style="position: relative; display: inline-block;">
-                        <button
-                            style="display: flex; align-items: center; gap: 10px; background: none; border: none; cursor: pointer; font-weight: 600; font-size: 16px; font-family: inherit;">
+                    <div class="profile-dropdown" id="partnerProfileDropdown">
+                        <button type="button" class="partner-profile-btn" id="partnerProfileBtn" aria-haspopup="true" aria-expanded="false">
                             @if(Auth::user()->avatar)
                                 <!-- Tampilkan Foto Profil -->
-                                <img src="{{ asset('images/avatars/' . Auth::user()->avatar) }}" alt="Profile"
-                                    style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                <img src="{{ asset('images/avatars/' . Auth::user()->avatar) }}" alt="Profile" class="partner-avatar">
                             @else
                                 <!-- Tampilkan Inisial jika belum upload foto -->
-                                <div
-                                    style="width: 40px; height: 40px; background: #83C442; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
-                                    {{ substr(Auth::user()->name, 0, 1) }}
-                                </div>
+                                <span class="partner-avatar partner-avatar--initial">{{ substr(Auth::user()->name, 0, 1) }}</span>
                             @endif
-                            {{ Auth::user()->name }}
+                            <span class="partner-profile-name">{{ Auth::user()->name }}</span>
                         </button>
 
                         <!-- Isi Dropdown -->
-                        <div class="dropdown-content"
-                            style="display: none; position: absolute; right: 0; background: white; min-width: 200px; box-shadow: 0px 8px 16px rgba(0,0,0,0.1); border-radius: 12px; padding: 8px 0; z-index: 100; margin-top: 10px;">
-                            <a href="{{ route('partner.dashboard') }}"
-                                style="display: block; padding: 12px 20px; color: #1E1E1E; text-decoration: none;">Dashboard</a>
-                            <a href="{{ route('partner.profile') }}"
-                                style="display: block; padding: 12px 20px; color: #1E1E1E; text-decoration: none;">Profil Saya</a>
-                            <a href="{{ route('partner.orders') }}"
-                                style="display: block; padding: 12px 20px; color: #1E1E1E; text-decoration: none;">Pesanan Saya</a>
-                            <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+                        <div class="dropdown-content partner-dropdown-content">
+                            <a href="{{ route('partner.dashboard') }}" class="partner-dropdown-link">Dashboard</a>
+                            <a href="{{ route('partner.profile') }}" class="partner-dropdown-link">Profil Saya</a>
+                            <a href="{{ route('partner.orders') }}" class="partner-dropdown-link">Pesanan Saya</a>
+                            <form action="{{ route('logout') }}" method="POST" class="partner-dropdown-logout-form">
                                 @csrf
-                                <button type="submit"
-                                    style="display: block; width: 100%; text-align: left; padding: 12px 20px; color: #ef4444; background: none; border: none; cursor: pointer; font-family: inherit; font-size: 16px;">Logout</button>
+                                <button type="submit" class="partner-dropdown-logout">Logout</button>
                             </form>
                         </div>
                     </div>
@@ -76,9 +60,7 @@
                 <a href="{{ url('/admin/dashboard') }}" class="btn-login">Dashboard Admin</a>
             @endif
         @else
-            <a href="{{ url('/partner-login') }}"
-                style="background-color: #1A1A1A; color: #FFFFFF; padding: 12px 28px; border-radius: 100px; width: fit-content; font-weight: 700; font-size: 16px; text-decoration: none; display: inline-flex; transition: background-color 0.3s ease; max-width: 100px;"
-                onmouseover="this.style.backgroundColor='#333333'" onmouseout="this.style.backgroundColor='#1A1A1A'">
+            <a href="{{ url('/partner-login') }}" class="btn-login btn-login--nav">
                 Login
             </a>
         @endauth
@@ -132,6 +114,35 @@
             <p>&copy; 2026 Cilengko, All right reserved</p>
         </div>
     </footer>
+    <script>
+        (function () {
+            const dropdown = document.getElementById('partnerProfileDropdown');
+            const button = document.getElementById('partnerProfileBtn');
+            if (!dropdown || !button) return;
+
+            function setOpen(open) {
+                dropdown.classList.toggle('is-open', open);
+                button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            button.addEventListener('click', function (event) {
+                event.stopPropagation();
+                setOpen(!dropdown.classList.contains('is-open'));
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!dropdown.contains(event.target)) {
+                    setOpen(false);
+                }
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    setOpen(false);
+                }
+            });
+        })();
+    </script>
     @stack('scripts')
 </body>
 </html>

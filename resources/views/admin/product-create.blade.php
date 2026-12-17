@@ -36,7 +36,7 @@
         <form action="{{ route('admin.product.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div class="admin-form-grid">
                 <!-- Nama Produk -->
                 <div class="form-group">
                     <label for="name" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Nama Anggrek <span style="color: red;">*</span></label>
@@ -80,7 +80,7 @@
             </div>
 
             <!-- Tombol Submit -->
-            <div style="margin-top: 32px; display: flex; gap: 16px;">
+            <div class="admin-form-actions">
                 <button type="submit" class="btn-primary-green" style="padding: 14px 32px; font-size: 16px;">
                     <i class="ph ph-floppy-disk" aria-hidden="true"></i>
                     <span>Simpan Produk</span>

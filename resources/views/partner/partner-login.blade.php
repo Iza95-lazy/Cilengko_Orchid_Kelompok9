@@ -66,7 +66,7 @@
 
                     <!-- Submit Button -->
                     <!-- Catatan: Pastikan class .btn-primary Anda memiliki background hijau (--primary-green) dan text putih -->
-                    <button type="submit" class="btn-primary btn--green" style="background-color: var(--primary-green); color: var(--white); padding: 20px 49px; border-radius: 100px; font-size: 26px; font-weight: 700; border: none; cursor: pointer; width: fit-content; margin-top: 10px;">
+                    <button type="submit" class="btn-primary btn--green auth-submit">
                         Login
                     </button>
                 </form>
