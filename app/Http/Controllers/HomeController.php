@@ -100,7 +100,7 @@ class HomeController extends Controller
 
     public function contact(): View
     {
-        return view('partner.partner-contact');
+        return view('contact');
     }
 
     public function sendContact(Request $request): RedirectResponse
