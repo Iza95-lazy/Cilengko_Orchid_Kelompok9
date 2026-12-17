@@ -6,7 +6,7 @@
     <header class="hero">
         <h1>Cilengko <span>Orchid</span></h1>
 
-        <form action="{{ url('/') }}" method="GET">
+        <form action="{{ url('/catalog') }}" method="GET" class="hero-search-form">
             <div class="search-bar">
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Find your orchid">
                 <button type="submit" class="search-btn" aria-label="Cari">
