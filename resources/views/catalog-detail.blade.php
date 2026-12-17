@@ -17,18 +17,21 @@
     <main class="product-detail-main">
         <div class="product-split">
             <div class="product-image-container">
-                <img src="{{ asset('images/anggrek-putih.png') }}" alt="Anggrek Phalaenopsis putih">
+            <img src="{{ $product->catalog && $product->catalog->gambar
+            ? asset('images/' . $product->catalog->gambar)
+        : asset('images/anggrek-putih.png') }}" alt="{{ $product->name }}">
             </div>
 
             <div class="product-info-container">
                 <h2>{{ $product->name }}</h2>
                 <h3 class="product-price-detail">
-                    Rp{{ number_format($product->price, 0, ',', '.') }} <span>/ pot</span>
-                </h3>
-                <p class="product-sku-detail">SKU: {{ $product->sku }}</p>
-                <p class="product-desc">
-                    Phalaenopsis orchids are beloved for their graceful, long-lasting blooms and effortless indoor charm. Grown with care and sustainable practices, each stem brings refined natural beauty to homes, gifts, and modern spaces.
-                </p>
+                            Rp{{ number_format($product->price, 0, ',', '.') }} <span>/ pot</span>
+                        </h3>
+                        <p class="product-sku-detail">SKU: {{ $product->sku }}</p>
+
+                        <p class="product-desc">
+                            {{ $product->catalog->deskripsi ?? 'Deskripsi belum tersedia untuk produk ini.' }}
+                        </p>
                 
                 <div class="product-actions">
                     <a href="#" class="btn-social">Tiktok</a>
