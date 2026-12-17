@@ -26,6 +26,17 @@ class Order extends Model
         'total_pots',
         'payment_status',
         'order_status',
+        'cancel_reason', 
+        'cancel_requested_at', 
+        'refund_status', 
+        'cancelled_at',
+    ];
+
+    protected $casts = [
+        'cancel_requested_at' => 'datetime',
+        'cancelled_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     public function user(): BelongsTo

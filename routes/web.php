@@ -53,6 +53,7 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::post('/partner-product/detail/{id}/buy-now', [PartnerController::class, 'buyNow'])->name('partner.buy-now');
     Route::post('/checkout/buy-now/{product}', [PartnerController::class, 'buyNow'])->name('checkout.buy-now');
     Route::get('/payment/status/{order_code}', [PartnerController::class, 'checkPaymentStatus'])->name('payment.status');
+    Route::post('/partner/orders/{id}/cancel', [PartnerController::class, 'cancelOrder'])->name('partner.order.cancel');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -74,6 +75,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/orders/{id}', [AdminController::class, 'orderDetail'])->name('admin.order.detail');
     Route::patch('/admin/orders/{id}/validate-payment', [AdminController::class, 'validatePayment'])->name('admin.orders.validate');
     Route::patch('/admin/orders/{id}/update-shipping', [AdminController::class, 'updateShipping'])->name('admin.orders.shipping');
+    Route::patch('/admin/orders/{id}/approve-cancel', [AdminController::class, 'approveCancel'])->name('admin.orders.cancel.approve');
+    Route::patch('/admin/orders/{id}/reject-cancel', [AdminController::class, 'rejectCancel'])->name('admin.orders.cancel.reject');
 });
 
 

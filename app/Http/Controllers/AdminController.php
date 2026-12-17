@@ -329,4 +329,33 @@ class AdminController extends Controller
 
         return back()->with('success', 'Ulasan berhasil dihapus.');
     }
+
+    public function approveCancel($id)
+    {
+        $order = Order::findOrFail($id);
+
+        if (!$order->cancel_requested_at) {
+            return back()->with('error', 'Tidak ada permintaan pembatalan.');
+        }
+
+        $order->order_status = 'cancelled';
+        $order->payment_status = 'refunded';
+        $order->refund_status = 'refunded';
+        $order->cancelled_at = now();
+        $order->save();
+
+        return back()->with('success', 'Pembatalan disetujui. Status pesanan menjadi CANCELLED & REFUNDED.');
+    }
+
+    public function rejectCancel($id)
+    {
+        $order = Order::findOrFail($id);
+
+        $order->cancel_reason = null;
+        $order->cancel_requested_at = null;
+        $order->refund_status = 'none';
+        $order->save();
+
+        return back()->with('success', 'Permintaan pembatalan ditolak. Pesanan kembali diproses.');
+    }
 }

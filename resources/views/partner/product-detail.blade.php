@@ -46,8 +46,27 @@
                     <p class="b2b-info-subtext">Tersedia stok: {{ $product->stock }} pot</p>
                 </div>
 
+                @php
+                    $pendingForThisProduct = \App\Models\Order::where('user_id', auth()->id())
+                            ->where('payment_status', 'pending')
+                            ->whereHas('items', fn($q) => $q->where('product_id', $product->id))
+                            ->first();
+                @endphp
+
+                @if($pendingForThisProduct)
+                        <div class="alert-info" style="margin: 16px 0;">
+                            Anda masih punya order pending untuk produk ini.
+                            <a href="{{ route('payment', ['order_code' => $pendingForThisProduct->order_code]) }}"
+                                style="font-weight: 600; text-decoration: underline;">
+                                Lanjutkan pembayaran →
+                            </a>
+                        </div>
+                @endif
+
                 <!-- TOMBOL ADD TO CART GROSIR -->
                 <div class="product-actions">
+    
+
                     <form action="{{ route('checkout.buy-now', $product->id) }}" method="POST" style="display:inline;">
                         @csrf
                         <input type="hidden" name="qty" value="20">
@@ -82,18 +101,18 @@
     </section>
 
     <section class="stats-section">
-            <div class="stat-item">
-                <span class="stat-number">1K</span>
-                <span class="stat-label">Likes</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">{{ $product->stock }}</span>
-                <span class="stat-label">Stock</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">22K</span>
-                <span class="stat-label">Sale</span>
-            </div>
+        <div class="stat-item">
+            <span class="stat-number">1K</span>
+            <span class="stat-label">Likes</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">{{ $product->stock }}</span>
+            <span class="stat-label">Stock</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">22K</span>
+            <span class="stat-label">Sale</span>
+        </div>
     </section>
-    
+
 @endsection
