@@ -62,7 +62,7 @@
             <div class="catalog__grid">
                 @foreach ($featuredProducts as $product)
                 <div class="product-card">
-                    <div class="product-image-wrap" style="border-radius: 24px; overflow: hidden; margin-bottom: 16px; height: 350px;">
+                    <div class="product-image-wrap">
                         <img src="{{ asset('images/anggrek-putih.png') }}" alt="{{ $product->name }}"
                             style="width: 100%; height: 100%; object-fit: cover;">
                     </div>

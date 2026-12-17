@@ -147,7 +147,7 @@
                     </div>
 
                     <!-- Tombol Submit via Form HTML (tanpa JS) -->
-                    <button type="submit" form="form-checkout" class="btn btn--green" style="display:block; width:100%; ...">Place order & pay</button>
+                    <button type="submit" form="form-checkout" class="btn btn--green btn-block">Place order &amp; pay</button>
 
                     <p class="summary-note center-text">By placing your order, you agree to the Partner Terms and delivery conditions.</p>
                 </div>
