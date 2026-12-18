@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Catalog;
+use App\Models\Product;
 use Illuminate\Database\Seeder;
 
 class CatalogSeeder extends Seeder
@@ -88,10 +89,15 @@ class CatalogSeeder extends Seeder
         ];
 
         foreach ($catalogs as $item) {
-            Catalog::updateOrCreate(
-                ['nama_produk' => $item['nama_produk']],
-                $item
-            );
+            $catalog = Catalog::firstOrNew(['nama_produk' => $item['nama_produk']]);
+            $catalog->fill($item);
+
+            $productId = Product::where('name', $item['nama_produk'])->value('id');
+            if ($productId) {
+                $catalog->product_id = $productId;
+            }
+
+            $catalog->save();
         }
     }
 }

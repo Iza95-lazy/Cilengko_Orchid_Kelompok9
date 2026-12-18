@@ -21,6 +21,6 @@ class Product extends Model
 
     public function catalog()
     {
-        return $this->hasOne(Catalog::class, 'nama_produk', 'name');
+        return $this->hasOne(Catalog::class, 'product_id', 'id');
     }
 }
