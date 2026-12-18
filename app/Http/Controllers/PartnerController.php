@@ -10,10 +10,14 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Partner;
+use App\Services\CartService;
 use RuntimeException;
 
 class PartnerController extends Controller
 {
+    public function __construct(private CartService $cartService)
+    {
+    }
 
     public function index()
     {
@@ -39,8 +43,8 @@ class PartnerController extends Controller
         $user = Auth::user();
         $partner = Partner::where('email', $user->email)->first();
 
-        // Ambil data keranjang dari Session
-        $cart = session()->get('cart', []);
+        // Ambil data keranjang dari database (fallback session untuk cart lama)
+        $cart = $this->cartService->items();
         $subtotal = 0;
         $totalPots = 0;
 
@@ -75,16 +79,8 @@ class PartnerController extends Controller
                 ->with('info', 'Anda masih punya order pending untuk produk ini. Silakan lanjutkan pembayaran atau batalkan dulu.');
         }
 
-        // Isi session cart hanya dengan produk ini
-        session()->put('cart', [
-            $product->id => [
-                'name' => $product->name,
-                'price' => $product->price,
-                'quantity' => $qty,
-                'sku' => $product->sku ?? null,
-                'image' => 'images/anggrek-putih.png',
-            ],
-        ]);
+        // Ganti isi keranjang dengan produk ini saja
+        $this->cartService->replaceWith(Auth::id(), $product, $qty);
 
         session()->forget('current_order_code');
         return redirect()->route('checkout');
@@ -93,7 +89,7 @@ class PartnerController extends Controller
 
     public function payment(Request $request)
     {
-        $cart = session()->get('cart', []);
+        $cart = $this->cartService->items();
         $subtotal = 0;
         $totalPots = 0;
 
@@ -273,14 +269,87 @@ class PartnerController extends Controller
 
     }
 
-    public function orders()
+    public function orders(Request $request)
     {
-        $orders = Order::where('user_id', Auth::id())
-            ->with('items')
-            ->latest()
-            ->get();
+        $search = trim((string) ($request->query('search') ?? $request->query('q', '')));
+        $paymentStatus = trim((string) $request->query('payment_status', ''));
+        $orderStatus = trim((string) $request->query('order_status', ''));
+        $status = trim((string) ($request->query('status') ?? $request->query('filter', '')));
 
-        return view('partner.orders', compact('orders'));
+        $ordersQuery = Order::query()
+            ->where('user_id', Auth::id())
+            ->with('items');
+
+        if ($search !== '') {
+            $like = '%' . $search . '%';
+
+            $ordersQuery->where(function ($query) use ($like) {
+                $query->where('order_code', 'like', $like)
+                    ->orWhere('business_name', 'like', $like)
+                    ->orWhereHas('items', function ($itemQuery) use ($like) {
+                        $itemQuery->where('product_name', 'like', $like);
+                    });
+            });
+        }
+
+        $paymentStatusAliases = [
+            'pending' => 'pending',
+            'unpaid' => 'pending',
+            'pending_payment' => 'pending',
+            'menunggu_pembayaran' => 'pending',
+            'paid' => 'paid',
+            'lunas' => 'paid',
+            'failed' => 'failed',
+            'gagal' => 'failed',
+            'cancelled' => 'cancelled',
+            'dibatalkan' => 'cancelled',
+            'refunded' => 'refunded',
+        ];
+
+        $orderStatusAliases = [
+            'pending' => 'pending',
+            'processing' => 'pending',
+            'diproses' => 'pending',
+            'shipped' => 'shipped',
+            'dikirim' => 'shipped',
+            'delivered' => 'delivered',
+            'selesai' => 'delivered',
+            'diterima' => 'delivered',
+            'cancelled' => 'cancelled',
+            'dibatalkan' => 'cancelled',
+        ];
+
+        if ($paymentStatus !== '' && isset($paymentStatusAliases[strtolower($paymentStatus)])) {
+            $ordersQuery->where('payment_status', $paymentStatusAliases[strtolower($paymentStatus)]);
+        }
+
+        if ($orderStatus !== '' && isset($orderStatusAliases[strtolower($orderStatus)])) {
+            $ordersQuery->where('order_status', $orderStatusAliases[strtolower($orderStatus)]);
+        }
+
+        if ($status !== '') {
+            $normalizedStatus = strtolower($status);
+
+            match ($normalizedStatus) {
+                'pending_payment', 'unpaid', 'pending', 'menunggu_pembayaran' => $ordersQuery->where('payment_status', 'pending'),
+                'paid', 'lunas' => $ordersQuery->where('payment_status', 'paid'),
+                'processing', 'diproses' => $ordersQuery
+                    ->where('payment_status', 'paid')
+                    ->where('order_status', 'pending'),
+                'shipped', 'dikirim' => $ordersQuery->where('order_status', 'shipped'),
+                'delivered', 'selesai', 'diterima' => $ordersQuery->where('order_status', 'delivered'),
+                'cancelled', 'dibatalkan' => $ordersQuery->where('order_status', 'cancelled'),
+                'refunded' => $ordersQuery->where('payment_status', 'refunded'),
+                default => null,
+            };
+        }
+
+        $orders = $ordersQuery
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('partner.orders', compact('orders', 'search', 'status', 'paymentStatus', 'orderStatus'));
     }
 
     public function orderDetail($id)
@@ -304,15 +373,9 @@ class PartnerController extends Controller
         }
 
         if ($order->payment_status === 'paid') {
-            // ngapus produk di keranjang kalau udah dibeli
+            // Hapus produk di keranjang kalau sudah dibeli
             $orderProductIds = $order->items->pluck('product_id')->toArray();
-            $cart = session()->get('cart', []);
-
-            foreach ($orderProductIds as $pid) {
-                unset($cart[$pid]);
-            }
-
-            session()->put('cart', $cart);
+            $this->cartService->removeProducts(Auth::id(), $orderProductIds);
             session()->forget('current_order_code');
 
             return redirect()->route('partner.order.detail', $order->id)
@@ -369,13 +432,7 @@ class PartnerController extends Controller
     private function removeProductsFromCart($order)
     {
         $orderProductIds = $order->items->pluck('product_id')->toArray();
-        $cart = session()->get('cart', []);
-
-        foreach ($orderProductIds as $pid) {
-            unset($cart[$pid]);
-        }
-
-        session()->put('cart', $cart);
+        $this->cartService->removeProducts(Auth::id(), $orderProductIds);
         session()->forget('current_order_code');
     }
 
