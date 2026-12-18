@@ -82,7 +82,21 @@ class HomeController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         }
 
-        $products = $query->latest()->with('catalog')->paginate(12)->withQueryString();
+        // Filter stok tersedia
+        if ($request->query('filter') === 'ready_stock') {
+            $query->where('stock', '>', 0);
+        }
+
+        // Urutkan produk
+        if ($request->query('sort') === 'harga_terendah') {
+            $query->orderBy('price', 'asc');
+        } elseif ($request->query('sort') === 'harga_tertinggi') {
+            $query->orderBy('price', 'desc');
+        } else {
+            $query->latest();
+        }
+
+        $products = $query->with('catalog')->paginate(12)->withQueryString();
 
         // Kirim variabel $products ke view
         return view('partner.partner-product', compact('products'));
