@@ -163,8 +163,8 @@ class AdminController extends Controller
             'name' => 'required|string|max:255',
             // Validasi SKU unik, kecuali untuk produk ini sendiri
             'sku' => 'required|string|unique:products,sku,' . $id,
-            'price' => 'required|numeric',
-            'stock' => 'required|integer',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0',
             'status' => 'required|in:aktif,draf',
         ]);
 
@@ -187,8 +187,8 @@ class AdminController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'sku' => 'required|string|unique:products,sku',
-            'price' => 'required|numeric',
-            'stock' => 'required|integer',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0',
             'status' => 'required|in:aktif,draf',
         ]);
 

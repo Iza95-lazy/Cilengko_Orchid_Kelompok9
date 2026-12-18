@@ -52,13 +52,13 @@
                 <!-- Harga -->
                 <div class="form-group">
                     <label for="price" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Harga (Rp) <span style="color: red;">*</span></label>
-                    <input type="number" id="price" name="price" value="{{ old('price') }}" class="form-control" style="width: 100%; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: 12px;" placeholder="Contoh: 85000" required>
+                    <input type="number" id="price" name="price" value="{{ old('price') }}" min="0" class="form-control" style="width: 100%; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: 12px;" placeholder="Contoh: 85000" required>
                 </div>
 
                 <!-- Stok -->
                 <div class="form-group">
                     <label for="stock" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px;">Jumlah Stok <span style="color: red;">*</span></label>
-                    <input type="number" id="stock" name="stock" value="{{ old('stock') }}" class="form-control" style="width: 100%; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: 12px;" placeholder="Contoh: 20" required>
+                    <input type="number" id="stock" name="stock" value="{{ old('stock') }}" min="0" class="form-control" style="width: 100%; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: 12px;" placeholder="Contoh: 20" required>
                 </div>
 
                 <!-- Status -->
