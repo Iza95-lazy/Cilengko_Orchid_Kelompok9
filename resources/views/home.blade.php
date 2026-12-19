@@ -8,7 +8,7 @@
 
         <form action="{{ url('/catalog') }}" method="GET" class="hero-search-form">
             <div class="search-bar">
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Find your orchid">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, SKU, atau harga">
                 <button type="submit" class="search-btn" aria-label="Cari">
                     <img src="{{ asset('images/Search.png') }}" alt="Search">
                 </button>

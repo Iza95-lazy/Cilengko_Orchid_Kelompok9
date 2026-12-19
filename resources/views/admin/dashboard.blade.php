@@ -239,7 +239,7 @@
                     <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
                     <input type="search" id="catalogSearchInput" name="catalog_search"
                         value="{{ $catalogSearch }}" class="table-search__input"
-                        placeholder="Cari nama atau SKU anggrek..." aria-label="Cari anggrek">
+                        placeholder="Cari nama, SKU, harga, atau deskripsi..." aria-label="Cari anggrek">
                     <button type="submit" class="table-search__submit" aria-label="Cari anggrek">
                         <i class="ph ph-arrow-right" aria-hidden="true"></i>
                     </button>

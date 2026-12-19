@@ -26,8 +26,9 @@ class AdminController extends Controller
         $pendingReviewCount = Testimoni::where('is_approved', false)->count();
         $averageRating = $reviewCount > 0 ? round((float) (clone $approvedReviews)->avg('rating'), 1) : 0;
 
-        $catalogSearch = trim((string) $request->query('catalog_search', ''));
-        $catalogStatus = strtolower(trim((string) $request->query('catalog_status', '')));
+        $catalogSearch = Product::normalizeSearchTerm($request->query('catalog_search'));
+        $rawCatalogStatus = $request->query('catalog_status');
+        $catalogStatus = is_string($rawCatalogStatus) ? strtolower(trim($rawCatalogStatus)) : '';
         if (! in_array($catalogStatus, ['aktif', 'draf'], true)) {
             $catalogStatus = '';
         }
@@ -123,14 +124,7 @@ class AdminController extends Controller
         ];
 
         $orchids = Product::query()
-            ->when($catalogSearch !== '', function ($query) use ($catalogSearch) {
-                $like = '%' . $catalogSearch . '%';
-
-                $query->where(function ($searchQuery) use ($like) {
-                    $searchQuery->where('name', 'like', $like)
-                        ->orWhere('sku', 'like', $like);
-                });
-            })
+            ->search($catalogSearch)
             ->when($catalogStatus === 'aktif', fn ($query) => $query->where('status', 'aktif'))
             ->when($catalogStatus === 'draf', fn ($query) => $query->where('status', '!=', 'aktif'))
             ->latest()
