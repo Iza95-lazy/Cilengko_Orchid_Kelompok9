@@ -15,7 +15,7 @@
 
             <form action="{{ url('/partner-product') }}" method="GET">
                 <div class="search-bar">
-                        <input type="text" id="search-input" name="search" value="{{ request('search') }}" placeholder="Find your orchid" aria-label="Cari anggrek">
+                        <input type="text" id="search-input" name="search" value="{{ $search }}" placeholder="Cari nama, SKU, atau harga (mis. 65.000)" aria-label="Cari anggrek berdasarkan nama, SKU, atau harga">
                         <button type="submit" class="search-btn" aria-label="Cari">
                             <img src="{{ asset('images/Search.png') }}" alt="Search">
                         </button>
@@ -62,7 +62,7 @@
                 @empty
                     <div class="empty-state">
                         <h3>Tidak ada anggrek yang ditemukan.</h3>
-                        <p>Coba cari dengan kata kunci lain.</p>
+                        <p>Coba cari dengan nama, SKU, harga, atau kata kunci lain.</p>
                     </div>
             @endforelse
         </div>

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Catalog;
 use App\Models\Message;
 use App\Models\Product;
 use App\Models\User;
@@ -17,12 +18,12 @@ class AdminDashboardTest extends TestCase
         return User::factory()->create(['role' => 'admin']);
     }
 
-    private function product(string $name, string $sku, string $status = 'aktif'): Product
+    private function product(string $name, string $sku, string $status = 'aktif', int $price = 100000): Product
     {
         return Product::create([
             'name' => $name,
             'sku' => $sku,
-            'price' => 100000,
+            'price' => $price,
             'stock' => 10,
             'status' => $status,
         ]);
@@ -124,6 +125,36 @@ class AdminDashboardTest extends TestCase
             ->assertSee('Dendrobium Kuning')
             ->assertDontSee('Phalaenopsis Putih');
         $this->assertSame(1, $bySku->viewData('orchids')->total());
+    }
+
+    public function test_catalog_search_also_matches_price_and_catalog_description(): void
+    {
+        $hemat = $this->product('Anggrek Hemat', 'AGK-ADM-HEMAT', 'aktif', 45000);
+        $this->product('Anggrek Mewah', 'AGK-ADM-MEWAH', 'aktif', 150000);
+
+        Catalog::create([
+            'product_id' => $hemat->id,
+            'nama_produk' => 'Hemat Spesial',
+            'deskripsi' => 'Cocok untuk hadiah ulang tahun.',
+        ]);
+
+        $admin = $this->admin();
+
+        $byPrice = $this->actingAs($admin)->get(route('admin.dashboard', [
+            'catalog_search' => '45.000',
+        ]));
+        $byPrice->assertOk()
+            ->assertSee('Anggrek Hemat')
+            ->assertDontSee('Anggrek Mewah');
+        $this->assertSame(1, $byPrice->viewData('orchids')->total());
+
+        $byDescription = $this->actingAs($admin)->get(route('admin.dashboard', [
+            'catalog_search' => 'ulang tahun',
+        ]));
+        $byDescription->assertOk()
+            ->assertSee('Anggrek Hemat')
+            ->assertDontSee('Anggrek Mewah');
+        $this->assertSame(1, $byDescription->viewData('orchids')->total());
     }
 
     public function test_catalog_status_filter_counts_and_pagination_keep_query_string(): void

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Catalog;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -109,5 +110,56 @@ class PartnerCatalogFilterTest extends TestCase
             ->assertOk()
             ->assertSee('filter=ready_stock', false)
             ->assertSee('sort=harga_terendah', false);
+    }
+
+    public function test_partner_catalog_search_supports_sku_price_and_catalog_description(): void
+    {
+        $partner = $this->partner();
+
+        $alpha = $this->product([
+            'name' => 'Anggrek Alpha',
+            'sku' => 'AGK-PARTNER-ALPHA',
+            'price' => 70000,
+            'stock' => 5,
+        ]);
+        $this->product([
+            'name' => 'Anggrek Beta',
+            'sku' => 'AGK-PARTNER-BETA',
+            'price' => 120000,
+            'stock' => 5,
+        ]);
+        $this->product([
+            'name' => 'Anggrek Gamma Nonaktif',
+            'sku' => 'AGK-PARTNER-GAMMA',
+            'price' => 70000,
+            'stock' => 5,
+            'status' => 'nonaktif',
+        ]);
+
+        Catalog::create([
+            'product_id' => $alpha->id,
+            'nama_produk' => 'Alpha Spesial',
+            'deskripsi' => 'Wangi lembut untuk ruang tamu.',
+        ]);
+
+        $queries = [
+            'agk-partner-alpha',
+            '70.000',
+            'Rp 70.000',
+            'ruang tamu',
+            'di bawah 100rb',
+        ];
+
+        foreach ($queries as $search) {
+            $response = $this->actingAs($partner)
+                ->get('/partner-product?' . http_build_query(['search' => $search]));
+
+            $response->assertOk()
+                ->assertSee('Anggrek Alpha')
+                ->assertDontSee('Anggrek Beta')
+                ->assertDontSee('Anggrek Gamma Nonaktif');
+
+            $this->assertSame(1, $response->viewData('products')->total(), 'Pencarian partner gagal untuk: ' . $search);
+        }
     }
 }

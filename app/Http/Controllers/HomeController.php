@@ -51,43 +51,11 @@ class HomeController extends Controller
 
     public function catalog(Request $request)
     {
-        $query = Product::where('status', 'aktif');
+        $search = Product::normalizeSearchTerm($request->query('search'));
 
-        // 2. Logika Pencarian (Search bar)
-        if ($request->has('search') && $request->search != '') {
-            $query->where('name', 'like', '%' . $request->search . '%');
-        }
-
-        // filter harga dan stok
-        if ($request->has('filter') && $request->filter == 'ready_stock') {
-            $query->where('stock', '>', 0);
-        }
-
-        if ($request->has('sort')) {
-            if ($request->sort == 'harga_terendah') {
-                $query->orderBy('price', 'asc'); // Urutkan dari harga murah ke mahal
-            } elseif ($request->sort == 'harga_tertinggi') {
-                $query->orderBy('price', 'desc'); // Urutkan dari harga mahal ke murah
-            }
-        } else {
-            // Default: Urutkan dari produk terbaru
-            $query->latest();
-        }
-
-       $products = $query->latest()->paginate(12)->withQueryString(); 
-
-        return view('catalog', compact('products'));
-    }
-
-    public function partnerProduct(Request $request)
-    {
-        // Ambil semua produk (atau khusus yang aktif)
-        $query = Product::where('status', 'aktif');
-
-        // Fitur Search
-        if ($request->has('search') && $request->search != '') {
-            $query->where('name', 'like', '%' . $request->search . '%');
-        }
+        $query = Product::query()
+            ->where('status', 'aktif')
+            ->search($search);
 
         // Filter stok tersedia
         if ($request->query('filter') === 'ready_stock') {
@@ -95,18 +63,49 @@ class HomeController extends Controller
         }
 
         // Urutkan produk
-        if ($request->query('sort') === 'harga_terendah') {
-            $query->orderBy('price', 'asc');
-        } elseif ($request->query('sort') === 'harga_tertinggi') {
-            $query->orderBy('price', 'desc');
+        $sort = $request->query('sort');
+        if ($sort === 'harga_terendah') {
+            $query->orderBy('price')->orderByDesc('id');
+        } elseif ($sort === 'harga_tertinggi') {
+            $query->orderByDesc('price')->orderByDesc('id');
         } else {
-            $query->latest();
+            // Default: Urutkan dari produk terbaru
+            $query->latest()->orderByDesc('id');
+        }
+
+        $products = $query->with('catalog')->paginate(12)->withQueryString();
+
+        return view('catalog', compact('products', 'search'));
+    }
+
+    public function partnerProduct(Request $request)
+    {
+        $search = Product::normalizeSearchTerm($request->query('search'));
+
+        // Ambil produk yang aktif
+        $query = Product::query()
+            ->where('status', 'aktif')
+            ->search($search);
+
+        // Filter stok tersedia
+        if ($request->query('filter') === 'ready_stock') {
+            $query->where('stock', '>', 0);
+        }
+
+        // Urutkan produk
+        $sort = $request->query('sort');
+        if ($sort === 'harga_terendah') {
+            $query->orderBy('price')->orderByDesc('id');
+        } elseif ($sort === 'harga_tertinggi') {
+            $query->orderByDesc('price')->orderByDesc('id');
+        } else {
+            $query->latest()->orderByDesc('id');
         }
 
         $products = $query->with('catalog')->paginate(12)->withQueryString();
 
         // Kirim variabel $products ke view
-        return view('partner.partner-product', compact('products'));
+        return view('partner.partner-product', compact('products', 'search'));
     }
 
     public function showDetail($id)
