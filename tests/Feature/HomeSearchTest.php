@@ -221,4 +221,14 @@ class HomeSearchTest extends TestCase
             ->assertSee('Anggrek Underscore')
             ->assertDontSee('Anggrek Tanpa Underscore');
     }
+
+    public function test_catalog_search_treats_sql_injection_payload_as_plain_text(): void
+    {
+        $this->product(['name' => 'Anggrek Aman']);
+
+        $this->get('/catalog?' . http_build_query(['search' => "' OR 1=1 --"]))
+            ->assertOk()
+            ->assertSee('Tidak ada anggrek yang ditemukan.')
+            ->assertDontSee('Anggrek Aman');
+    }
 }

@@ -71,8 +71,8 @@ class Product extends Model
                 $tokenQuery->whereRaw("products.name LIKE ? ESCAPE '!'", [$like])
                     ->orWhereRaw("products.sku LIKE ? ESCAPE '!'", [$like])
                     ->orWhereHas('catalog', function (Builder $catalogQuery) use ($like): void {
-                        $catalogQuery->whereRaw("nama_produk LIKE ? ESCAPE '!'", [$like])
-                            ->orWhereRaw("deskripsi LIKE ? ESCAPE '!'", [$like]);
+                        $catalogQuery->whereRaw("catalog.nama_produk LIKE ? ESCAPE '!'", [$like])
+                            ->orWhereRaw("catalog.deskripsi LIKE ? ESCAPE '!'", [$like]);
                     });
 
                 if ($price !== null) {
