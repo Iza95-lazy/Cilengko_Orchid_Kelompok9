@@ -4,6 +4,14 @@
 @section('breadcrumb', 'Ulasan')
 
 @section('content')
+@php
+    $hasActiveFilter = $search !== '' || $status !== '';
+    $reviewTabUrl = fn (string $tabStatus) => route('admin.reviews', array_filter([
+        'search' => $search !== '' ? $search : null,
+        'status' => $tabStatus !== '' ? $tabStatus : null,
+    ], fn ($value) => $value !== null));
+@endphp
+
     <section class="page-head">
         <div>
             <p class="page-head__eyebrow">Kelola Ulasan</p>
@@ -18,6 +26,9 @@
     @if (session('error'))
         <div class="alert-danger">{{ session('error') }}</div>
     @endif
+    @if ($errors->any())
+        <div class="alert-danger">{{ $errors->first() }}</div>
+    @endif
 
     <section class="messages-page">
         <div class="messages-page__head">
@@ -25,7 +36,39 @@
                 <h2 class="messages-page__title">Daftar ulasan</h2>
                 <p class="messages-page__subtitle">{{ $pendingCount }} menunggu persetujuan &bull; {{ $approvedCount }} sudah tampil</p>
             </div>
-            <span class="pill-new">{{ $reviews->count() }} total ulasan</span>
+            <span class="pill-new">{{ $counts['all'] }} total ulasan</span>
+        </div>
+
+        <div class="catalog-toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="Filter status ulasan">
+                <a href="{{ $reviewTabUrl('') }}" class="filter-tab {{ $status === '' ? 'is-active' : '' }}"
+                    role="tab" aria-selected="{{ $status === '' ? 'true' : 'false' }}">
+                    <span>Semua</span>
+                    <span class="filter-tab__count">{{ $counts['all'] }}</span>
+                </a>
+                <a href="{{ $reviewTabUrl('pending') }}" class="filter-tab {{ $status === 'pending' ? 'is-active' : '' }}"
+                    role="tab" aria-selected="{{ $status === 'pending' ? 'true' : 'false' }}">
+                    <span>Menunggu</span>
+                    <span class="filter-tab__count">{{ $counts['pending'] }}</span>
+                </a>
+                <a href="{{ $reviewTabUrl('approved') }}" class="filter-tab {{ $status === 'approved' ? 'is-active' : '' }}"
+                    role="tab" aria-selected="{{ $status === 'approved' ? 'true' : 'false' }}">
+                    <span>Tampil</span>
+                    <span class="filter-tab__count">{{ $counts['approved'] }}</span>
+                </a>
+            </div>
+
+            <form action="{{ route('admin.reviews') }}" method="GET" class="table-search" role="search">
+                @if($status !== '')
+                    <input type="hidden" name="status" value="{{ $status }}">
+                @endif
+                <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" name="search" value="{{ $search }}" class="table-search__input"
+                    placeholder="Cari nama, role, atau isi ulasan..." aria-label="Cari ulasan">
+                <button type="submit" class="table-search__submit" aria-label="Cari ulasan">
+                    <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
         </div>
 
         <div class="review-admin-list">
@@ -100,8 +143,29 @@
                     </form>
                 </article>
             @empty
-                <div class="empty-state">Belum ada ulasan pelanggan.</div>
+                <div class="empty-state">
+                    @if($hasActiveFilter)
+                        Tidak ada ulasan yang cocok dengan filter atau pencarian.
+                        <a href="{{ route('admin.reviews') }}"
+                            style="color: #1E1E1E; font-weight: 600; text-decoration: underline; margin-left: 4px;">
+                            Reset filter
+                        </a>
+                    @else
+                        Belum ada ulasan pelanggan.
+                    @endif
+                </div>
             @endforelse
+        </div>
+
+        <div class="catalog-footer">
+            <span class="catalog-footer__info">
+                @if($reviews->total() > 0)
+                    Menampilkan {{ $reviews->firstItem() }}&ndash;{{ $reviews->lastItem() }} dari {{ $reviews->total() }} ulasan
+                @else
+                    Menampilkan 0 ulasan
+                @endif
+            </span>
+            @include('admin.partials.pagination', ['paginator' => $reviews, 'label' => 'Navigasi halaman ulasan'])
         </div>
     </section>
 @endsection
