@@ -474,6 +474,7 @@ class AdminController extends Controller
         ];
 
         $reviews = Testimoni::query()
+            ->with('user')
             ->when($search !== '', function ($query) use ($search) {
                 $like = '%' . $search . '%';
 
@@ -481,7 +482,11 @@ class AdminController extends Controller
                     $searchQuery->where('nama_pelanggan', 'like', $like)
                         ->orWhere('role', 'like', $like)
                         ->orWhere('isi_ulasan', 'like', $like)
-                        ->orWhere('admin_reply', 'like', $like);
+                        ->orWhere('admin_reply', 'like', $like)
+                        ->orWhereHas('user', function ($userQuery) use ($like) {
+                            $userQuery->where('name', 'like', $like)
+                                ->orWhere('email', 'like', $like);
+                        });
                 });
             })
             ->when($status === 'pending', fn ($query) => $query->where('is_approved', false))

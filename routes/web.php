@@ -92,4 +92,4 @@ Route::get('/catalog', [HomeController::class, 'catalog']);
 Route::get('/catalog/detail/{id}', [HomeController::class, 'showDetail'])->name('catalog.detail');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::post('/contact', [HomeController::class, 'sendContact'])->name('contact.send');
-Route::post('/reviews', [HomeController::class, 'storeReview'])->name('review.store');
+Route::post('/reviews', [HomeController::class, 'storeReview'])->middleware('auth')->name('review.store');

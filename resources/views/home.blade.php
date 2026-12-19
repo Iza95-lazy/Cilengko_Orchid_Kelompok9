@@ -67,50 +67,63 @@
             @endif
         </div>
 
-        <div class="review-form-container">
-            @if (session('review_success'))
-                <div class="review-alert review-alert--success">{{ session('review_success') }}</div>
-            @endif
+        @auth
+            <div class="review-form-container">
+                @if (session('review_success'))
+                    <div class="review-alert review-alert--success">{{ session('review_success') }}</div>
+                @endif
 
-            @if ($errors->any())
-                <div class="review-alert review-alert--error">
-                    @foreach ($errors->all() as $error)
-                        <div>{{ $error }}</div>
-                    @endforeach
-                </div>
-            @endif
-
-            <h2>Add Review</h2>
-            <form action="{{ route('review.store') }}" method="POST">
-                @csrf
-                <div class="form-group">
-                    <label for="review-name">Name <span class="required">*</span></label>
-                    <input type="text" id="review-name" name="nama_pelanggan" value="{{ old('nama_pelanggan') }}"
-                        placeholder="Type here" required maxlength="100">
-                </div>
-                <div class="form-group">
-                    <label for="review-role">Role <span class="required">*</span></label>
-                    <input type="text" id="review-role" name="role" value="{{ old('role') }}" placeholder="Type here"
-                        required maxlength="100">
-                </div>
-                <div class="form-group">
-                    <label for="review-message">Message <span class="required">*</span></label>
-                    <input type="text" id="review-message" name="isi_ulasan" value="{{ old('isi_ulasan') }}"
-                        placeholder="Type here" required maxlength="1000">
-                </div>
-                <div class="form-group">
-                    <label>Rating <span class="required">*</span></label>
-                    <input type="hidden" name="rating" id="ratingInput" value="{{ old('rating', 5) }}">
-                    <div class="rating-input" aria-label="Pilih rating 1 sampai 5 bintang">
-                        @for ($i = 1; $i <= 5; $i++)
-                            <div class="star {{ $i <= (int) old('rating', 5) ? 'active' : '' }}" data-value="{{ $i }}"
-                                role="button" tabindex="0" aria-label="{{ $i }} bintang"></div>
-                        @endfor
+                @if ($errors->any())
+                    <div class="review-alert review-alert--error">
+                        @foreach ($errors->all() as $error)
+                            <div>{{ $error }}</div>
+                        @endforeach
                     </div>
-                </div>
-                <button type="submit" class="btn-primary" style="border: none; cursor: pointer;">Submit</button>
-            </form>
-        </div>
+                @endif
+
+                <h2>Add Review</h2>
+                <p class="review-identity">
+                    Mengulas sebagai <strong>{{ auth()->user()->name }}</strong>
+                    <span>({{ auth()->user()->email }})</span>
+                </p>
+                <p class="review-identity__hint">
+                    Ulasan akan tercatat atas nama akun Anda dan ditinjau admin sebelum tampil.
+                </p>
+                <form action="{{ route('review.store') }}" method="POST">
+                    @csrf
+                    <div class="form-group">
+                        <label for="review-role">Role <span class="required">*</span></label>
+                        <input type="text" id="review-role" name="role" value="{{ old('role') }}" placeholder="Type here"
+                            required maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="review-message">Message <span class="required">*</span></label>
+                        <input type="text" id="review-message" name="isi_ulasan" value="{{ old('isi_ulasan') }}"
+                            placeholder="Type here" required maxlength="1000">
+                    </div>
+                    <div class="form-group">
+                        <label>Rating <span class="required">*</span></label>
+                        <input type="hidden" name="rating" id="ratingInput" value="{{ old('rating', 5) }}">
+                        <div class="rating-input" aria-label="Pilih rating 1 sampai 5 bintang">
+                            @for ($i = 1; $i <= 5; $i++)
+                                <div class="star {{ $i <= (int) old('rating', 5) ? 'active' : '' }}" data-value="{{ $i }}"
+                                    role="button" tabindex="0" aria-label="{{ $i }} bintang"></div>
+                            @endfor
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="border: none; cursor: pointer;">Submit</button>
+                </form>
+            </div>
+        @else
+            <div class="review-form-container review-login-card">
+                <h2>Add Review</h2>
+                <p class="review-login-card__text">
+                    Ulasan hanya bisa ditulis oleh pengguna yang sudah masuk, sehingga identitas pengulas dapat
+                    diverifikasi.
+                </p>
+                <a href="{{ route('login') }}" class="btn-primary">Masuk sebagai Partner</a>
+            </div>
+        @endauth
     </section>
 
     <section class="faq-section" id="faq-section">

@@ -708,6 +708,40 @@ ul {
     margin-bottom: 30px;
 }
 
+.review-identity {
+    margin: -10px 0 8px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: #F3F8EF;
+    color: #2F5D1B;
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.review-identity strong {
+    font-weight: 600;
+}
+
+.review-identity span {
+    display: inline-block;
+    color: #5B7A48;
+    font-size: 15px;
+}
+
+.review-identity__hint {
+    margin-bottom: 22px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #6B7280;
+}
+
+.review-login-card__text {
+    margin-bottom: 24px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: #4B5563;
+}
+
 .form-group {
     margin-bottom: 20px;
 }
