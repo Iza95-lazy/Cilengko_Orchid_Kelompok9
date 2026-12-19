@@ -20,6 +20,12 @@
             </div>
         @endif
 
+        @if (session('error'))
+            <div class="profile-alert profile-alert--error">
+                {{ session('error') }}
+            </div>
+        @endif
+
         @if ($errors->any())
             <div class="profile-alert profile-alert--error">
                 <ul>
@@ -46,7 +52,11 @@
 
                 <div class="profile-avatar-upload">
                     <label for="avatar" class="profile-label">Ubah Foto Profil <span>(Opsional)</span></label>
-                    <input type="file" id="avatar" name="avatar" class="profile-file-input">
+                    <input type="file" id="avatar" name="avatar" class="profile-file-input"
+                        accept="image/jpeg,image/png,image/gif">
+                    <small style="display:block; margin-top:6px; color:#6B7280; font-size:12px;">
+                        Format JPG, PNG, atau GIF. Maksimal 2 MB.
+                    </small>
                 </div>
             </div>
 

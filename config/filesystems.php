@@ -47,6 +47,17 @@ return [
             'report' => false,
         ],
 
+        // Avatar partner disimpan langsung di public/images/avatars agar tetap
+        // dapat diakses tanpa symlink storage:link.
+        'avatars' => [
+            'driver' => 'local',
+            'root' => public_path('images/avatars'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/images/avatars',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
