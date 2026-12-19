@@ -46,8 +46,32 @@ class PasswordResetTest extends TestCase
             ->post(route('password.email'), ['email' => 'tidakada@example.com']);
 
         $response->assertRedirect(route('password.request'));
-        $response->assertSessionHasErrors('email');
+        $response->assertSessionHas('status', 'Jika email tersebut terdaftar, link reset password sudah dikirim. Silakan cek inbox email Anda.');
+        $response->assertSessionHasNoErrors();
         Notification::assertNothingSent();
+    }
+
+    public function test_forgot_password_response_does_not_reveal_account_existence_or_broker_throttle(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create([
+            'email' => 'partner@example.com',
+            'role' => 'partner',
+        ]);
+        $expectedMessage = 'Jika email tersebut terdaftar, link reset password sudah dikirim. Silakan cek inbox email Anda.';
+
+        // Email terdaftar (terkirim), email terdaftar lagi (dibatasi broker),
+        // dan email tidak terdaftar harus mendapat respons yang sama.
+        foreach ([$user->email, $user->email, 'tidakada@example.com'] as $email) {
+            $this->from(route('password.request'))
+                ->post(route('password.email'), ['email' => $email])
+                ->assertRedirect(route('password.request'))
+                ->assertSessionHas('status', $expectedMessage)
+                ->assertSessionHasNoErrors();
+        }
+
+        $this->assertCount(1, Notification::sent($user, ResetPassword::class));
     }
 
     public function test_password_can_be_reset_with_valid_token(): void
