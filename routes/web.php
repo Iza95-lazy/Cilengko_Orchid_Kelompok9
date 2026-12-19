@@ -28,10 +28,14 @@ Route::get('/partner-forgot-password', [AuthController::class, 'showForgotPasswo
 Route::get('/partner-reset-password/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
 
 // Memproses form (POST)
-Route::post('/partner-login', [AuthController::class, 'login']);
-Route::post('/partner-register', [AuthController::class, 'register']);
-Route::post('/partner-forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
-Route::post('/partner-reset-password', [AuthController::class, 'resetPassword'])->name('password.store');
+Route::post('/partner-login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::post('/partner-register', [AuthController::class, 'register'])->middleware('throttle:register');
+Route::post('/partner-forgot-password', [AuthController::class, 'sendResetLink'])
+    ->middleware('throttle:password-forgot')
+    ->name('password.email');
+Route::post('/partner-reset-password', [AuthController::class, 'resetPassword'])
+    ->middleware('throttle:password-reset')
+    ->name('password.store');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Halaman Admin Dashboard
@@ -91,5 +95,9 @@ Route::view('/about', 'about');
 Route::get('/catalog', [HomeController::class, 'catalog']);
 Route::get('/catalog/detail/{id}', [HomeController::class, 'showDetail'])->name('catalog.detail');
 Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
-Route::post('/contact', [HomeController::class, 'sendContact'])->name('contact.send');
-Route::post('/reviews', [HomeController::class, 'storeReview'])->middleware('auth')->name('review.store');
+Route::post('/contact', [HomeController::class, 'sendContact'])
+    ->middleware('throttle:contact')
+    ->name('contact.send');
+Route::post('/reviews', [HomeController::class, 'storeReview'])
+    ->middleware(['auth', 'throttle:review'])
+    ->name('review.store');

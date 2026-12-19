@@ -105,28 +105,14 @@ class AuthController extends Controller
         ]);
 
         try {
-            $status = Password::sendResetLink($request->only('email'));
+            Password::sendResetLink($request->only('email'));
         } catch (\Throwable $e) {
             report($e);
-
-            return back()
-                ->withErrors(['email' => 'Email reset gagal dikirim. Periksa konfigurasi SMTP server lalu coba lagi.'])
-                ->onlyInput('email');
         }
 
-        if ($status === Password::RESET_LINK_SENT) {
-            return back()->with('status', 'Link reset password sudah dikirim ke email Anda. Silakan cek inbox email Anda.');
-        }
-
-        if ($status === Password::RESET_THROTTLED) {
-            return back()
-                ->withErrors(['email' => 'Tunggu sebentar sebelum meminta link reset password lagi.'])
-                ->onlyInput('email');
-        }
-
-        return back()
-            ->withErrors(['email' => 'Email tidak terdaftar sebagai akun.'])
-            ->onlyInput('email');
+        // Pesan sama untuk email terdaftar, tidak terdaftar, sedang dibatasi,
+        // atau gagal kirim agar halaman ini tidak bisa dipakai untuk enumerasi akun.
+        return back()->with('status', 'Jika email tersebut terdaftar, link reset password sudah dikirim. Silakan cek inbox email Anda.');
     }
 
     public function showResetPassword(Request $request, string $token): View
