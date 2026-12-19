@@ -10,10 +10,13 @@ class Message extends Model
         'sender_name',
         'sender_contact',
         'body',
+        'admin_reply',
+        'replied_at',
         'is_read',
     ];
 
     protected $casts = [
         'is_read' => 'boolean',
+        'replied_at' => 'datetime',
     ];
 }

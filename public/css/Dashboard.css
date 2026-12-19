@@ -1395,6 +1395,103 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     font-size: 15px;
 }
 
+/* Filter daftar admin (pesanan, pesan, ulasan) */
+.admin-filter-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.admin-filter-search {
+    max-width: 100%;
+}
+
+.admin-filter-select {
+    padding: 11px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-color);
+    background: #F3F4F6;
+    color: var(--text-main);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.admin-filter-submit {
+    border: none;
+    cursor: pointer;
+    padding: 12px 22px;
+    font-family: inherit;
+}
+
+.admin-filter-reset {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: underline;
+}
+
+.status-badge--danger {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.status-badge--danger .status-badge__dot {
+    background: #ef4444;
+}
+
+.message-admin-reply {
+    margin-top: 4px;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-body);
+    font-size: 14px;
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+.message-admin-reply strong {
+    margin-right: 4px;
+}
+
+.message-admin-reply__meta {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.message-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.message-actions form {
+    margin: 0;
+}
+
+.form-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+@media (max-width: 768px) {
+    .admin-filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-filter-search,
+    .admin-filter-select {
+        width: 100%;
+    }
+}
+
 .alert-success {
     background: #DCFCE7;
     color: #166534;

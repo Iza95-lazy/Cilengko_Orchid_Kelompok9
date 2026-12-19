@@ -77,10 +77,14 @@
                 <h2 class="panel-card__title">Status Pembayaran</h2>
 
                 <p style="margin-top: 16px;">
-                    @if($order->payment_status === 'pending')
+                    @if(in_array($order->payment_status, ['pending', 'pending_verification']))
                         <span class="badge-status badge-status--warning">Menunggu Pembayaran</span>
                     @elseif($order->payment_status === 'paid')
                         <span class="badge-status badge-status--success">Pembayaran Lunas</span>
+                    @elseif($order->payment_status === 'refunded')
+                        <span class="badge-status badge-status--info">Dana Dikembalikan</span>
+                    @elseif($order->payment_status === 'cancelled')
+                        <span class="badge-status badge-status--danger">Pembayaran Dibatalkan</span>
                     @else
                         <span class="badge-status badge-status--danger">Gagal</span>
                     @endif
@@ -90,7 +94,7 @@
                     Metode: {{ $order->payment_method }}
                 </p>
 
-                @if($order->payment_status === 'pending')
+                @if(in_array($order->payment_status, ['pending', 'pending_verification']) && $order->order_status !== 'cancelled')
                     <form action="{{ route('admin.orders.validate', $order->id) }}" method="POST" style="margin-top: 16px;">
                         @csrf
                         @method('PATCH')
@@ -100,9 +104,13 @@
                             <span>Validasi Pembayaran</span>
                         </button>
                     </form>
-                @else
+                @elseif($order->payment_status === 'paid')
                     <p style="color:#166534; font-weight: 500; margin-top: 16px;">
                         <i class="ph ph-check-circle"></i> Pembayaran sudah divalidasi.
+                    </p>
+                @else
+                    <p style="color:#6B7280; font-weight: 500; margin-top: 16px;">
+                        <i class="ph ph-info"></i> Pembayaran tidak dapat divalidasi untuk status ini.
                     </p>
                 @endif
             </article>

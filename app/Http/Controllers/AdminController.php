@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactReplyMail;
 use App\Models\Message;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Testimoni;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class AdminController extends Controller
@@ -248,13 +250,60 @@ class AdminController extends Controller
         return redirect()->route('admin.dashboard')->with('success', 'Produk berhasil dihapus!');
     }
 
-    public function orders()
+    public function orders(Request $request): View
     {
-        $orders = Order::with('items', 'user')
-            ->latest()
-            ->paginate(15);
+        $search = trim((string) $request->query('search', ''));
+        $paymentStatus = strtolower(trim((string) $request->query('payment_status', '')));
+        $orderStatus = strtolower(trim((string) $request->query('order_status', '')));
 
-        return view('admin.orders', compact('orders'));
+        $paymentStatusMap = [
+            'pending' => ['pending', 'pending_verification'],
+            'paid' => ['paid'],
+            'failed' => ['failed'],
+            'cancelled' => ['cancelled'],
+            'refunded' => ['refunded'],
+        ];
+        $orderStatusMap = [
+            'pending' => ['pending', 'menunggu_validasi', 'diproses'],
+            'shipped' => ['shipped', 'dikirim'],
+            'delivered' => ['delivered', 'selesai'],
+            'cancelled' => ['cancelled'],
+        ];
+
+        if (! isset($paymentStatusMap[$paymentStatus])) {
+            $paymentStatus = '';
+        }
+        if (! isset($orderStatusMap[$orderStatus])) {
+            $orderStatus = '';
+        }
+
+        $orders = Order::query()
+            ->with('items', 'user')
+            ->when($search !== '', function ($query) use ($search) {
+                $like = '%' . $search . '%';
+
+                $query->where(function ($searchQuery) use ($like) {
+                    $searchQuery->where('order_code', 'like', $like)
+                        ->orWhere('business_name', 'like', $like)
+                        ->orWhere('contact_person', 'like', $like)
+                        ->orWhere('whatsapp', 'like', $like)
+                        ->orWhereHas('items', function ($itemQuery) use ($like) {
+                            $itemQuery->where('product_name', 'like', $like);
+                        });
+                });
+            })
+            ->when($paymentStatus !== '', function ($query) use ($paymentStatus, $paymentStatusMap) {
+                $query->whereIn('payment_status', $paymentStatusMap[$paymentStatus]);
+            })
+            ->when($orderStatus !== '', function ($query) use ($orderStatus, $orderStatusMap) {
+                $query->whereIn('order_status', $orderStatusMap[$orderStatus]);
+            })
+            ->latest()
+            ->orderByDesc('id')
+            ->paginate(15)
+            ->withQueryString();
+
+        return view('admin.orders', compact('orders', 'search', 'paymentStatus', 'orderStatus'));
     }
 
     public function orderDetail($id)
@@ -264,15 +313,25 @@ class AdminController extends Controller
         return view('admin.order-detail', compact('order'));
     }
 
-    public function validatePayment($id)
+    public function validatePayment($id): RedirectResponse
     {
         $order = Order::findOrFail($id);
 
-        if ($order->payment_status === 'pending') {
-            $order->payment_status = 'paid';
-            $order->save();
-            $order->sendStatusEmail('paid');
+        if ($order->payment_status === 'paid') {
+            return redirect()->back()->with('error', 'Pembayaran pesanan ini sudah divalidasi sebelumnya.');
         }
+
+        if (in_array($order->payment_status, ['cancelled', 'refunded'], true) || $order->order_status === 'cancelled') {
+            return redirect()->back()->with('error', 'Pesanan sudah dibatalkan. Pembayaran tidak dapat divalidasi.');
+        }
+
+        if (! in_array($order->payment_status, ['pending', 'pending_verification'], true)) {
+            return redirect()->back()->with('error', 'Status pembayaran tidak dapat divalidasi.');
+        }
+
+        $order->payment_status = 'paid';
+        $order->save();
+        $order->sendStatusEmail('paid');
 
         return redirect()->back()->with('success', 'Pembayaran berhasil divalidasi. Status pesanan menjadi LUNAS.');
     }
@@ -301,12 +360,44 @@ class AdminController extends Controller
         return redirect()->back()->with('success', 'Status pengiriman berhasil diupdate.');
     }
 
-    public function messages(): View
+    public function messages(Request $request): View
     {
-        $messages = Message::latest()->get();
-        $unreadCount = Message::where('is_read', false)->count();
+        $search = trim((string) $request->query('search', ''));
+        $status = strtolower(trim((string) $request->query('status', '')));
 
-        return view('admin.messages', compact('messages', 'unreadCount'));
+        if (! in_array($status, ['unread', 'read', 'replied'], true)) {
+            $status = '';
+        }
+
+        $counts = [
+            'all' => Message::count(),
+            'unread' => Message::where('is_read', false)->count(),
+            'read' => Message::where('is_read', true)->count(),
+            'replied' => Message::whereNotNull('admin_reply')->count(),
+        ];
+
+        $messages = Message::query()
+            ->when($search !== '', function ($query) use ($search) {
+                $like = '%' . $search . '%';
+
+                $query->where(function ($searchQuery) use ($like) {
+                    $searchQuery->where('sender_name', 'like', $like)
+                        ->orWhere('sender_contact', 'like', $like)
+                        ->orWhere('body', 'like', $like)
+                        ->orWhere('admin_reply', 'like', $like);
+                });
+            })
+            ->when($status === 'unread', fn ($query) => $query->where('is_read', false))
+            ->when($status === 'read', fn ($query) => $query->where('is_read', true))
+            ->when($status === 'replied', fn ($query) => $query->whereNotNull('admin_reply'))
+            ->latest()
+            ->orderByDesc('id')
+            ->paginate(10)
+            ->withQueryString();
+
+        $unreadCount = $counts['unread'];
+
+        return view('admin.messages', compact('messages', 'unreadCount', 'counts', 'search', 'status'));
     }
 
     public function markMessageRead($id): RedirectResponse
@@ -317,13 +408,93 @@ class AdminController extends Controller
         return back()->with('success', 'Pesan ditandai sudah dibaca.');
     }
 
-    public function reviews(): View
+    public function replyMessage(Request $request, $id): RedirectResponse
     {
-        $reviews = Testimoni::latest('created_at')->get();
-        $pendingCount = Testimoni::where('is_approved', false)->count();
-        $approvedCount = Testimoni::where('is_approved', true)->count();
+        $validated = $request->validate([
+            'admin_reply' => ['nullable', 'string', 'max:2000'],
+        ]);
 
-        return view('admin.reviews', compact('reviews', 'pendingCount', 'approvedCount'));
+        $message = Message::findOrFail($id);
+        $reply = trim((string) ($validated['admin_reply'] ?? ''));
+
+        $message->is_read = true;
+
+        if ($reply === '') {
+            $message->admin_reply = null;
+            $message->replied_at = null;
+            $message->save();
+
+            return back()->with('success', 'Balasan pesan dihapus.');
+        }
+
+        $message->admin_reply = $reply;
+        $message->replied_at = now();
+        $message->save();
+
+        $emailSent = false;
+        $contact = trim((string) $message->sender_contact);
+
+        if ($contact !== '' && filter_var($contact, FILTER_VALIDATE_EMAIL)) {
+            try {
+                Mail::to($contact)->send(new ContactReplyMail($message));
+                $emailSent = true;
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
+
+        $successMessage = $emailSent
+            ? 'Balasan tersimpan dan dikirim ke email pengirim.'
+            : 'Balasan tersimpan. Kontak pengirim bukan email valid, jadi balasan tidak dikirim otomatis.';
+
+        return back()->with('success', $successMessage);
+    }
+
+    public function deleteMessage($id): RedirectResponse
+    {
+        $message = Message::findOrFail($id);
+        $message->delete();
+
+        return back()->with('success', 'Pesan berhasil dihapus.');
+    }
+
+    public function reviews(Request $request): View
+    {
+        $search = trim((string) $request->query('search', ''));
+        $status = strtolower(trim((string) $request->query('status', '')));
+
+        if (! in_array($status, ['pending', 'approved'], true)) {
+            $status = '';
+        }
+
+        $counts = [
+            'all' => Testimoni::count(),
+            'pending' => Testimoni::where('is_approved', false)->count(),
+            'approved' => Testimoni::where('is_approved', true)->count(),
+        ];
+
+        $reviews = Testimoni::query()
+            ->when($search !== '', function ($query) use ($search) {
+                $like = '%' . $search . '%';
+
+                $query->where(function ($searchQuery) use ($like) {
+                    $searchQuery->where('nama_pelanggan', 'like', $like)
+                        ->orWhere('role', 'like', $like)
+                        ->orWhere('isi_ulasan', 'like', $like)
+                        ->orWhere('admin_reply', 'like', $like);
+                });
+            })
+            ->when($status === 'pending', fn ($query) => $query->where('is_approved', false))
+            ->when($status === 'approved', fn ($query) => $query->where('is_approved', true))
+            ->latest('created_at')
+            ->orderByDesc('id_testimoni')
+            ->paginate(10)
+            ->withQueryString();
+
+        $pendingCount = $counts['pending'];
+        $approvedCount = $counts['approved'];
+
+        return view('admin.reviews', compact('reviews', 'pendingCount', 'approvedCount', 'counts', 'search', 'status'));
     }
 
     public function approveReview($id): RedirectResponse

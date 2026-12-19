@@ -199,4 +199,112 @@ class ReviewTest extends TestCase
         $partner = User::factory()->create(['role' => 'partner']);
         $this->actingAs($partner)->get(route('admin.reviews'))->assertForbidden();
     }
+
+    public function test_admin_reviews_can_be_searched_and_filtered_by_status(): void
+    {
+        Testimoni::create([
+            'nama_pelanggan' => 'Rina Wijaya',
+            'role' => 'Florist',
+            'isi_ulasan' => 'Anggrek cantik dan segar.',
+            'rating' => 5,
+            'is_approved' => false,
+        ]);
+        Testimoni::create([
+            'nama_pelanggan' => 'Dewi Lestari',
+            'role' => 'Collector',
+            'isi_ulasan' => 'Pengiriman cepat.',
+            'rating' => 5,
+            'is_approved' => true,
+            'admin_reply' => 'Terima kasih atas kepercayaannya.',
+        ]);
+        Testimoni::create([
+            'nama_pelanggan' => 'Siti Aminah',
+            'role' => 'Florist Bandung',
+            'isi_ulasan' => 'Kemasan rapi.',
+            'rating' => 4,
+            'is_approved' => true,
+        ]);
+
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        foreach ([
+            'Rina' => 'Rina Wijaya',
+            'Terima kasih' => 'Dewi Lestari',
+            'Bandung' => 'Siti Aminah',
+            'Kemasan rapi' => 'Siti Aminah',
+        ] as $search => $expectedName) {
+            $response = $this->actingAs($admin)->get(route('admin.reviews', ['search' => $search]));
+            $response->assertOk()
+                ->assertSee($expectedName)
+                ->assertSee('value="' . $search . '"', false);
+            $this->assertSame(1, $response->viewData('reviews')->total(), 'Pencarian gagal: ' . $search);
+        }
+
+        $pending = $this->actingAs($admin)->get(route('admin.reviews', ['status' => 'pending']));
+        $pending->assertOk()
+            ->assertSee('Rina Wijaya')
+            ->assertDontSee('Dewi Lestari')
+            ->assertDontSee('Siti Aminah');
+        $this->assertSame(1, $pending->viewData('reviews')->total());
+        $this->assertSame([
+            'all' => 3,
+            'pending' => 1,
+            'approved' => 2,
+        ], $pending->viewData('counts'));
+
+        $approved = $this->actingAs($admin)->get(route('admin.reviews', ['status' => 'approved']));
+        $approved->assertOk();
+        $this->assertSame(2, $approved->viewData('reviews')->total());
+
+        $invalid = $this->actingAs($admin)->get(route('admin.reviews', ['status' => 'tidak-ada']));
+        $invalid->assertOk();
+        $this->assertSame('', $invalid->viewData('status'));
+        $this->assertSame(3, $invalid->viewData('reviews')->total());
+    }
+
+    public function test_admin_reviews_paginate_ten_per_page_and_keep_query_string(): void
+    {
+        for ($i = 1; $i <= 12; $i++) {
+            Testimoni::create([
+                'nama_pelanggan' => sprintf('Pelanggan %02d', $i),
+                'role' => 'Florist',
+                'isi_ulasan' => 'Ulasan ke-' . $i,
+                'rating' => 5,
+                'is_approved' => true,
+            ]);
+        }
+
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $firstPage = $this->actingAs($admin)->get(route('admin.reviews', [
+            'status' => 'approved',
+            'search' => 'Pelanggan',
+        ]));
+
+        $firstPage->assertOk()
+            ->assertSee('Menampilkan 1&ndash;10 dari 12 ulasan', false)
+            ->assertSee('Pelanggan 12')
+            ->assertDontSee('Pelanggan 01');
+
+        $paginator = $firstPage->viewData('reviews');
+        $this->assertSame(12, $paginator->total());
+        $this->assertSame(10, $paginator->perPage());
+        $this->assertCount(10, $paginator->items());
+        $this->assertStringContainsString('status=approved', $paginator->nextPageUrl());
+        $this->assertStringContainsString('search=Pelanggan', $paginator->nextPageUrl());
+
+        $secondPage = $this->actingAs($admin)->get(route('admin.reviews', [
+            'status' => 'approved',
+            'search' => 'Pelanggan',
+            'page' => 2,
+        ]));
+
+        $secondPage->assertOk()
+            ->assertSee('Menampilkan 11&ndash;12 dari 12 ulasan', false)
+            ->assertSee('Pelanggan 02')
+            ->assertSee('Pelanggan 01')
+            ->assertDontSee('Pelanggan 12');
+
+        $this->assertCount(2, $secondPage->viewData('reviews')->items());
+    }
 }

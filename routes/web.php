@@ -69,6 +69,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::delete('/admin/product/{id}', [AdminController::class, 'destroy'])->name('admin.product.destroy');
     Route::get('/admin/messages', [AdminController::class, 'messages'])->name('admin.messages');
     Route::patch('/admin/messages/{id}/read', [AdminController::class, 'markMessageRead'])->name('admin.messages.read');
+    Route::patch('/admin/messages/{id}/reply', [AdminController::class, 'replyMessage'])->name('admin.messages.reply');
+    Route::delete('/admin/messages/{id}', [AdminController::class, 'deleteMessage'])->name('admin.messages.destroy');
     Route::get('/admin/reviews', [AdminController::class, 'reviews'])->name('admin.reviews');
     Route::patch('/admin/reviews/{id}/approve', [AdminController::class, 'approveReview'])->name('admin.reviews.approve');
     Route::patch('/admin/reviews/{id}/unapprove', [AdminController::class, 'unapproveReview'])->name('admin.reviews.unapprove');
