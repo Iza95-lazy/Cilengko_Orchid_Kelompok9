@@ -205,28 +205,45 @@
                 </a>
             </div>
 
+            @php
+                $catalogTabUrl = fn (string $status) => route('admin.dashboard', array_filter([
+                    'catalog_search' => $catalogSearch !== '' ? $catalogSearch : null,
+                    'catalog_status' => $status !== '' ? $status : null,
+                ], fn ($value) => $value !== null)) . '#katalog-anggrek';
+            @endphp
+
             <div class="catalog-toolbar">
                 <div class="filter-tabs" role="tablist" aria-label="Filter status katalog">
-                    <button type="button" class="filter-tab is-active" data-status-filter="all" role="tab"
-                        aria-selected="true">
+                    <a href="{{ $catalogTabUrl('') }}" class="filter-tab {{ $catalogStatus === '' ? 'is-active' : '' }}"
+                        role="tab" aria-selected="{{ $catalogStatus === '' ? 'true' : 'false' }}">
                         <span>Semua</span>
-                        <span class="filter-tab__count">{{ $orchids->count() }}</span>
-                    </button>
-                    <button type="button" class="filter-tab" data-status-filter="aktif" role="tab" aria-selected="false">
+                        <span class="filter-tab__count">{{ $catalogCounts['all'] }}</span>
+                    </a>
+                    <a href="{{ $catalogTabUrl('aktif') }}" class="filter-tab {{ $catalogStatus === 'aktif' ? 'is-active' : '' }}"
+                        role="tab" aria-selected="{{ $catalogStatus === 'aktif' ? 'true' : 'false' }}">
                         <span>Aktif</span>
-                        <span class="filter-tab__count">{{ $orchids->where('status', 'aktif')->count() }}</span>
-                    </button>
-                    <button type="button" class="filter-tab" data-status-filter="draf" role="tab" aria-selected="false">
+                        <span class="filter-tab__count">{{ $catalogCounts['aktif'] }}</span>
+                    </a>
+                    <a href="{{ $catalogTabUrl('draf') }}" class="filter-tab {{ $catalogStatus === 'draf' ? 'is-active' : '' }}"
+                        role="tab" aria-selected="{{ $catalogStatus === 'draf' ? 'true' : 'false' }}">
                         <span>Draf</span>
-                        <span class="filter-tab__count">{{ $orchids->where('status', '!=', 'aktif')->count() }}</span>
-                    </button>
+                        <span class="filter-tab__count">{{ $catalogCounts['draf'] }}</span>
+                    </a>
                 </div>
 
-                <div class="table-search">
+                <form id="catalogSearchForm" action="{{ route('admin.dashboard') }}#katalog-anggrek" method="GET"
+                    class="table-search" role="search">
+                    @if($catalogStatus !== '')
+                        <input type="hidden" name="catalog_status" value="{{ $catalogStatus }}">
+                    @endif
                     <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
-                    <input type="search" id="catalogSearchInput" class="table-search__input" placeholder="Cari anggrek..."
-                        aria-label="Cari anggrek">
-                </div>
+                    <input type="search" id="catalogSearchInput" name="catalog_search"
+                        value="{{ $catalogSearch }}" class="table-search__input"
+                        placeholder="Cari nama atau SKU anggrek..." aria-label="Cari anggrek">
+                    <button type="submit" class="table-search__submit" aria-label="Cari anggrek">
+                        <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </form>
             </div>
 
             <div class="catalog-table-wrap">
@@ -241,9 +258,8 @@
                         </tr>
                     </thead>
                     <tbody id="catalogTableBody">
-                        @foreach ($orchids as $orchid)
-                            <tr class="catalog-row" data-status="{{ $orchid->status === 'aktif' ? 'aktif' : 'draf' }}"
-                                data-search="{{ strtolower($orchid['name'] . ' ' . $orchid['sku']) }}">
+                        @forelse ($orchids as $orchid)
+                            <tr class="catalog-row">
                                 <td>
                                     <div class="orchid-cell">
                                         {{-- <img src="{{ asset($orchid['image']) }}" alt="{{ $orchid['name'] }}"
@@ -292,37 +308,78 @@
                                     </div>
                                 </td>
                             </tr>
-                        @endforeach
-                        <tr class="catalog-empty-row" id="catalogEmptyRow" style="display: none;">
-                            <td colspan="5">Tidak ada anggrek yang cocok dengan filter atau pencarian.</td>
-                        </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 40px; color: #9CA3AF;">
+                                    @if($catalogSearch !== '' || $catalogStatus !== '')
+                                        Tidak ada anggrek yang cocok dengan filter atau pencarian.
+                                        <a href="{{ route('admin.dashboard') }}#katalog-anggrek"
+                                            style="color: #1E1E1E; font-weight: 600; text-decoration: underline; margin-left: 4px;">
+                                            Reset filter
+                                        </a>
+                                    @else
+                                        Belum ada produk anggrek.
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
 
             <div class="catalog-footer">
-                <span class="catalog-footer__info" id="catalogCountInfo">Menampilkan {{ $orchids->count() }} anggrek</span>
-                <div class="pagination" aria-label="Navigasi halaman katalog">
-                    <button type="button" class="pagination__btn" aria-label="Halaman sebelumnya">
-                        <i class="ph ph-caret-left" aria-hidden="true"></i>
-                    </button>
-                    <button type="button" class="pagination__btn pagination__btn--active" aria-current="page">1</button>
-                    <button type="button" class="pagination__btn" aria-label="Halaman berikutnya">
-                        <i class="ph ph-caret-right" aria-hidden="true"></i>
-                    </button>
-                </div>
+                <span class="catalog-footer__info">
+                    @if($orchids->total() > 0)
+                        Menampilkan {{ $orchids->firstItem() }}&ndash;{{ $orchids->lastItem() }} dari {{ $orchids->total() }} anggrek
+                    @else
+                        Menampilkan 0 anggrek
+                    @endif
+                </span>
+                @if ($orchids->hasPages())
+                    <nav class="pagination" aria-label="Navigasi halaman katalog">
+                        @if($orchids->onFirstPage())
+                            <span class="pagination__btn is-disabled" aria-disabled="true" aria-label="Halaman sebelumnya">
+                                <i class="ph ph-caret-left" aria-hidden="true"></i>
+                            </span>
+                        @else
+                            <a href="{{ $orchids->previousPageUrl() }}" class="pagination__btn" rel="prev"
+                                aria-label="Halaman sebelumnya">
+                                <i class="ph ph-caret-left" aria-hidden="true"></i>
+                            </a>
+                        @endif
+
+                        @foreach($orchids->getUrlRange(max(1, $orchids->currentPage() - 2), min($orchids->lastPage(), $orchids->currentPage() + 2)) as $page => $url)
+                            @if($page === $orchids->currentPage())
+                                <span class="pagination__btn pagination__btn--active" aria-current="page">{{ $page }}</span>
+                            @else
+                                <a href="{{ $url }}" class="pagination__btn" aria-label="Halaman {{ $page }}">{{ $page }}</a>
+                            @endif
+                        @endforeach
+
+                        @if($orchids->hasMorePages())
+                            <a href="{{ $orchids->nextPageUrl() }}" class="pagination__btn" rel="next"
+                                aria-label="Halaman berikutnya">
+                                <i class="ph ph-caret-right" aria-hidden="true"></i>
+                            </a>
+                        @else
+                            <span class="pagination__btn is-disabled" aria-disabled="true" aria-label="Halaman berikutnya">
+                                <i class="ph ph-caret-right" aria-hidden="true"></i>
+                            </span>
+                        @endif
+                    </nav>
+                @endif
             </div>
         </article>
 
         <article class="panel-card" id="dashboard-pesan-masuk">
             <div class="inbox-header">
                 <h2 class="panel-card__title">Pesan masuk</h2>
-                <span class="pill-new">8 baru</span>
+                <span class="pill-new">{{ $unreadCount }} baru</span>
             </div>
             <p class="panel-card__subtitle">Percakapan terbaru dari halaman kontak.</p>
 
             <div class="inbox-list">
-                @foreach ($recentMessages as $message)
+                @forelse ($recentMessages as $message)
                     <div class="inbox-item">
                         <div class="inbox-item__top">
                             <span class="inbox-item__sender">
@@ -335,7 +392,9 @@
                         </div>
                         <p class="inbox-item__excerpt">{{ $message['excerpt'] }}</p>
                     </div>
-                @endforeach
+                @empty
+                    <p class="reviews-summary__count">Belum ada pesan masuk.</p>
+                @endforelse
             </div>
 
             <a href="{{ route('admin.messages') }}" class="panel-card__link"
@@ -414,69 +473,19 @@
                 });
             });
 
-            // Catalog filter tabs + search
-            const filterTabs = document.querySelectorAll('[data-status-filter]');
-            const catalogSearch = document.getElementById('catalogSearchInput');
+            // Pencarian di topbar diarahkan ke form pencarian katalog server-side
             const globalSearch = document.getElementById('globalAdminSearch');
-            const rows = document.querySelectorAll('.catalog-row');
-            const emptyRow = document.getElementById('catalogEmptyRow');
-            const countInfo = document.getElementById('catalogCountInfo');
+            const catalogSearchForm = document.getElementById('catalogSearchForm');
+            const catalogSearchInput = document.getElementById('catalogSearchInput');
 
-            let activeStatus = 'all';
-
-            function applyCatalogFilter() {
-                const term = ((catalogSearch?.value || '') || (globalSearch?.value || '')).trim().toLowerCase();
-                let visibleCount = 0;
-
-                rows.forEach((row) => {
-                    const status = row.getAttribute('data-status');
-                    const haystack = row.getAttribute('data-search') || '';
-                    const matchesStatus = activeStatus === 'all' || status === activeStatus;
-                    const matchesSearch = term === '' || haystack.includes(term);
-
-                    const show = matchesStatus && matchesSearch;
-                    row.style.display = show ? '' : 'none';
-                    if (show) {
-                        visibleCount += 1;
-                    }
-                });
-
-                if (emptyRow) {
-                    emptyRow.style.display = visibleCount === 0 ? '' : 'none';
-                }
-
-                if (countInfo) {
-                    countInfo.textContent = visibleCount === 0
-                        ? 'Menampilkan 0 anggrek'
-                        : `Menampilkan ${visibleCount} dari ${rows.length} anggrek`;
-                }
-            }
-
-            filterTabs.forEach((tab) => {
-                tab.addEventListener('click', () => {
-                    activeStatus = tab.getAttribute('data-status-filter') || 'all';
-                    filterTabs.forEach((btn) => {
-                        const isCurrent = btn === tab;
-                        btn.classList.toggle('is-active', isCurrent);
-                        btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
-                    });
-                    applyCatalogFilter();
-                });
-            });
-
-            // Tekan Enter di pencarian atas untuk loncat ke katalog
             globalSearch?.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter') {
-                    document.getElementById('katalog-anggrek')?.scrollIntoView({ behavior: 'smooth' });
+                if (event.key !== 'Enter' || !catalogSearchForm || !catalogSearchInput) {
+                    return;
                 }
-            });
 
-            catalogSearch?.addEventListener('input', applyCatalogFilter);
-            globalSearch?.addEventListener('input', () => {
-                if (catalogSearch && globalSearch) {
-                    catalogSearch.value = globalSearch.value;
-                }
-                applyCatalogFilter();
+                event.preventDefault();
+                catalogSearchInput.value = globalSearch.value.trim();
+                catalogSearchForm.submit();
             });
         })();
     </script>

@@ -15,7 +15,7 @@ class AdminController extends Controller
     /**
      * Display the admin dashboard overview.
      */
-    public function dashboard(): View
+    public function dashboard(Request $request): View
     {
         $totalMessages = Message::count();
         $unreadCount = Message::where('is_read', false)->count();
@@ -23,6 +23,18 @@ class AdminController extends Controller
         $reviewCount = (clone $approvedReviews)->count();
         $pendingReviewCount = Testimoni::where('is_approved', false)->count();
         $averageRating = $reviewCount > 0 ? round((float) (clone $approvedReviews)->avg('rating'), 1) : 0;
+
+        $catalogSearch = trim((string) $request->query('catalog_search', ''));
+        $catalogStatus = strtolower(trim((string) $request->query('catalog_status', '')));
+        if (! in_array($catalogStatus, ['aktif', 'draf'], true)) {
+            $catalogStatus = '';
+        }
+
+        $catalogCounts = [
+            'all' => Product::count(),
+            'aktif' => Product::where('status', 'aktif')->count(),
+            'draf' => Product::where('status', '!=', 'aktif')->count(),
+        ];
         $kpis = [
             [
                 'label' => 'Total pengunjung',
@@ -108,17 +120,35 @@ class AdminController extends Controller
             ],
         ];
 
-        $orchids = Product::latest()->get();
+        $orchids = Product::query()
+            ->when($catalogSearch !== '', function ($query) use ($catalogSearch) {
+                $like = '%' . $catalogSearch . '%';
 
-        $recentMessages = Message::latest()->take(5)->get();
-        $recentMessages = \App\Models\Message::latest()->take(2)->get()->map(function ($m) {
-            return [
-                'sender' => $m->sender_name,
-                'time' => $m->created_at->diffForHumans(),
-                'excerpt' => \Illuminate\Support\Str::limit($m->body, 60),
-                'unread' => !$m->is_read,
-            ];
-        });
+                $query->where(function ($searchQuery) use ($like) {
+                    $searchQuery->where('name', 'like', $like)
+                        ->orWhere('sku', 'like', $like);
+                });
+            })
+            ->when($catalogStatus === 'aktif', fn ($query) => $query->where('status', 'aktif'))
+            ->when($catalogStatus === 'draf', fn ($query) => $query->where('status', '!=', 'aktif'))
+            ->latest()
+            ->orderByDesc('id')
+            ->paginate(10, ['*'], 'catalog_page')
+            ->withQueryString()
+            ->fragment('katalog-anggrek');
+
+        $recentMessages = Message::latest()
+            ->orderByDesc('id')
+            ->take(5)
+            ->get()
+            ->map(function ($m) {
+                return [
+                    'sender' => $m->sender_name,
+                    'time' => $m->created_at->diffForHumans(),
+                    'excerpt' => \Illuminate\Support\Str::limit($m->body, 60),
+                    'unread' => ! $m->is_read,
+                ];
+            });
 
         $orders = Order::latest()->get();
         $latestReviews = Testimoni::where('is_approved', true)
@@ -137,7 +167,10 @@ class AdminController extends Controller
             'reviewCount',
             'pendingReviewCount',
             'averageRating',
-            'latestReviews'
+            'latestReviews',
+            'catalogSearch',
+            'catalogStatus',
+            'catalogCounts'
         ));
     }
 
