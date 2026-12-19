@@ -31,7 +31,8 @@
             <div class="checkout-main">
                 <h2 class="form-section__title">Delivery details</h2>
 
-                <form id="form-checkout" action="{{ route('payment') }}" method="GET">
+                <form id="form-checkout" action="{{ route('payment') }}" method="POST">
+                    @csrf
                     <div class="form-grid form-grid--2col">
                         <div class="form-group span-2">
                             <label class="form-label">Business name *</label>

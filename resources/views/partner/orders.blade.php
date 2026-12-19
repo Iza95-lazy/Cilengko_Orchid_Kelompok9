@@ -121,7 +121,7 @@
                         </div>
                         <div class="order-actions">
                             @if($order->payment_status === 'pending')
-                                <a href="{{ route('payment', ['order_code' => $order->order_code]) }}" class="btn btn--green">Lanjut Bayar</a>
+                                <a href="{{ route('payment.show', ['order_code' => $order->order_code]) }}" class="btn btn--green">Lanjut Bayar</a>
                             @endif
                             <a href="{{ route('partner.order.detail', $order->id) }}" class="btn btn--dark">Lihat Detail</a>
                             <a href="{{ request()->fullUrl() }}" class="btn btn--dark">Refresh Status</a>

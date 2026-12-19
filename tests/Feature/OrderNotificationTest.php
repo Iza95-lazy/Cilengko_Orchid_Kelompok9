@@ -78,7 +78,7 @@ class OrderNotificationTest extends TestCase
                     ],
                 ],
             ])
-            ->get(route('payment', [
+            ->post(route('payment'), [
                 'business_name' => 'Toko Bunga Partner',
                 'contact_person' => 'Partner',
                 'whatsapp' => '081234567890',
@@ -86,9 +86,9 @@ class OrderNotificationTest extends TestCase
                 'city' => 'Bandung',
                 'postal_code' => '40115',
                 'payment_method' => 'BCA Virtual Account',
-            ]));
+            ]);
 
-        $response->assertOk();
+        $response->assertRedirect();
         $order = Order::firstOrFail();
 
         Mail::assertSent(OrderStatusMail::class, function (OrderStatusMail $mail) use ($order, $partner) {

@@ -61,9 +61,16 @@ class StockDecrementTest extends TestCase
 
         $response = $this->actingAs($partner)
             ->withSession(['cart' => $this->cartFor($product, 20)])
-            ->get(route('payment', $this->checkoutPayload()));
+            ->post(route('payment'), $this->checkoutPayload());
 
-        $response->assertOk()->assertViewIs('partner.payment');
+        $order = Order::firstOrFail();
+        $response->assertRedirect(route('payment.show', ['order_code' => $order->order_code]));
+
+        $this->actingAs($partner)
+            ->get(route('payment.show', ['order_code' => $order->order_code]))
+            ->assertOk()
+            ->assertViewIs('partner.payment');
+
         $this->assertSame(30, $product->fresh()->stock);
         $this->assertDatabaseCount('orders', 1);
         $this->assertDatabaseCount('order_items', 1);
@@ -74,6 +81,74 @@ class StockDecrementTest extends TestCase
         $this->assertSame(20, OrderItem::first()->quantity);
     }
 
+    public function test_checkout_page_submits_order_via_post_to_payment(): void
+    {
+        $partner = $this->partner();
+        $product = $this->product();
+
+        $response = $this->actingAs($partner)
+            ->withSession(['cart' => $this->cartFor($product, 20)])
+            ->get(route('checkout'));
+
+        $response->assertOk()
+            ->assertViewIs('partner.checkout')
+            ->assertSee('action="' . route('payment') . '" method="POST"', false)
+            ->assertSee('name="_token"', false);
+    }
+
+    public function test_get_payment_does_not_create_an_order(): void
+    {
+        $partner = $this->partner();
+        $product = $this->product(['stock' => 50]);
+
+        $response = $this->actingAs($partner)
+            ->withSession(['cart' => $this->cartFor($product, 20)])
+            ->get(route('payment', $this->checkoutPayload()));
+
+        $response->assertRedirect(route('checkout'));
+        $response->assertSessionHas('error');
+        $this->assertSame(50, $product->fresh()->stock);
+        $this->assertDatabaseCount('orders', 0);
+        $this->assertDatabaseCount('order_items', 0);
+    }
+
+    public function test_posting_payment_with_existing_order_code_does_not_create_duplicate_order(): void
+    {
+        $partner = $this->partner();
+        $product = $this->product(['stock' => 50]);
+
+        $this->actingAs($partner)
+            ->withSession(['cart' => $this->cartFor($product, 20)])
+            ->post(route('payment'), $this->checkoutPayload())
+            ->assertRedirect();
+
+        $order = Order::firstOrFail();
+        $this->assertSame(30, $product->fresh()->stock);
+
+        $this->actingAs($partner)
+            ->withSession(['cart' => $this->cartFor($product, 20)])
+            ->post(route('payment'), array_merge($this->checkoutPayload(), [
+                'order_code' => $order->order_code,
+            ]))
+            ->assertRedirect(route('payment.show', ['order_code' => $order->order_code]));
+
+        $this->assertSame(30, $product->fresh()->stock);
+        $this->assertDatabaseCount('orders', 1);
+        $this->assertDatabaseCount('order_items', 1);
+    }
+
+    public function test_posting_payment_with_empty_cart_redirects_to_cart(): void
+    {
+        $partner = $this->partner();
+
+        $response = $this->actingAs($partner)
+            ->post(route('payment'), $this->checkoutPayload());
+
+        $response->assertRedirect(route('cart.index'));
+        $response->assertSessionHas('error');
+        $this->assertDatabaseCount('orders', 0);
+    }
+
     public function test_payment_rejects_order_when_stock_is_insufficient(): void
     {
         $partner = $this->partner();
@@ -82,7 +157,7 @@ class StockDecrementTest extends TestCase
         $response = $this->actingAs($partner)
             ->withSession(['cart' => $this->cartFor($product, 20)])
             ->from(route('checkout'))
-            ->get(route('payment', $this->checkoutPayload()));
+            ->post(route('payment'), $this->checkoutPayload());
 
         $response->assertRedirect(route('checkout'));
         $response->assertSessionHas('error');
@@ -99,16 +174,16 @@ class StockDecrementTest extends TestCase
 
         $this->actingAs($partner)
             ->withSession(['cart' => $cart])
-            ->get(route('payment', $this->checkoutPayload()));
+            ->post(route('payment'), $this->checkoutPayload());
 
         $order = Order::firstOrFail();
         $this->assertSame(30, $product->fresh()->stock);
 
         $this->actingAs($partner)
             ->withSession(['cart' => $cart])
-            ->get(route('payment', array_merge($this->checkoutPayload(), [
-                'order_code' => $order->order_code,
-            ])));
+            ->get(route('payment.show', ['order_code' => $order->order_code]))
+            ->assertOk()
+            ->assertViewIs('partner.payment');
 
         $this->assertSame(30, $product->fresh()->stock);
         $this->assertDatabaseCount('orders', 1);

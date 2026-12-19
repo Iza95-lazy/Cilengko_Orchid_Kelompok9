@@ -44,7 +44,8 @@ Route::middleware(['auth', 'role:partner'])->group(function () {
     Route::patch('/keranjang/{product}', [PartnerCartController::class, 'update'])->name('cart.update');
     Route::delete('/keranjang/{product}', [PartnerCartController::class, 'destroy'])->name('cart.destroy');
     Route::get('/partner/checkout', [PartnerController::class, 'checkout'])->name('checkout');
-    Route::match(['get', 'post'], '/payment', [PartnerController::class, 'payment'])->name('payment');
+    Route::get('/payment', [PartnerController::class, 'showPayment'])->name('payment.show');
+    Route::post('/payment', [PartnerController::class, 'payment'])->name('payment');
     Route::get('/partner/orders', [PartnerController::class, 'orders'])->name('partner.orders');
     Route::get('/partner/orders/{id}', [PartnerController::class, 'orderDetail'])->name('partner.order.detail');
     Route::get('/partner/orders/{order}/tracking', [OrderTrackingController::class, 'show'])->name('partner.orders.tracking');

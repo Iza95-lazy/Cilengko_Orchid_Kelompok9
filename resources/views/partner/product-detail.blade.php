@@ -56,7 +56,7 @@
                         @if($pendingForThisProduct)
                                 <div class="alert-info" style="margin: 16px 0;">
                                     Anda masih punya order pending untuk produk ini.
-                                    <a href="{{ route('payment', ['order_code' => $pendingForThisProduct->order_code]) }}"
+                                    <a href="{{ route('payment.show', ['order_code' => $pendingForThisProduct->order_code]) }}"
                                         style="font-weight: 600; text-decoration: underline;">
                                         Lanjutkan pembayaran →
                                     </a>
