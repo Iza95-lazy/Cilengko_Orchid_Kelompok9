@@ -7,16 +7,31 @@ use App\Models\OrderTrackingEvent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class OrderTrackingController extends Controller
 {
+    private const ORDER_STATUS_RANK = [
+        'pending' => 0,
+        'menunggu_validasi' => 0,
+        'diproses' => 0,
+        'shipped' => 1,
+        'dikirim' => 1,
+        'delivered' => 2,
+        'selesai' => 2,
+    ];
+
     /**
      * Admin: form untuk mengisi kurir, resi, dan status pengiriman.
      */
-    public function edit(Order $order): View
+    public function edit(Order $order): View|RedirectResponse
     {
+        if ($blocked = $this->trackingBlockedResponse($order)) {
+            return $blocked;
+        }
+
         $order->load('trackingEvents');
 
         return view('admin.order-tracking', [
@@ -30,6 +45,10 @@ class OrderTrackingController extends Controller
      */
     public function update(Request $request, Order $order): RedirectResponse
     {
+        if ($blocked = $this->trackingBlockedResponse($order)) {
+            return $blocked;
+        }
+
         $data = $request->validate([
             'courier' => ['required', 'string', 'max:50'],
             'tracking_number' => ['required', 'string', 'max:80'],
@@ -48,26 +67,75 @@ class OrderTrackingController extends Controller
             'tracking_number' => $data['tracking_number'],
         ];
 
-        if ($data['status'] === 'diserahkan_kurir' && ! $order->shipped_at) {
+        // Sinkronkan status pesanan mengikuti progres tracking, tanpa menurunkan status yang sudah lebih maju.
+        $targetOrderStatus = match ($data['status']) {
+            'diserahkan_kurir', 'dalam_perjalanan', 'tiba_di_kota_tujuan' => 'shipped',
+            'terkirim' => 'delivered',
+            default => 'pending',
+        };
+
+        $currentRank = self::ORDER_STATUS_RANK[$order->order_status] ?? 0;
+        $targetRank = self::ORDER_STATUS_RANK[$targetOrderStatus];
+
+        if ($targetRank > $currentRank) {
+            $attributes['order_status'] = $targetOrderStatus;
+        }
+
+        $isShippedOrLater = in_array($data['status'], [
+            'diserahkan_kurir',
+            'dalam_perjalanan',
+            'tiba_di_kota_tujuan',
+            'terkirim',
+        ], true);
+
+        if ($isShippedOrLater && ! $order->shipped_at) {
             $attributes['shipped_at'] = now();
         }
 
-        if ($data['status'] === 'terkirim') {
+        if ($data['status'] === 'terkirim' && ! $order->delivered_at) {
             $attributes['delivered_at'] = now();
         }
 
-        $order->update($attributes);
+        $oldOrderStatus = $order->order_status;
 
-        $order->trackingEvents()->create([
-            'status' => $data['status'],
-            'location' => $data['location'] ?? null,
-            'note' => $data['note'] ?? null,
-            'occurred_at' => now(),
-        ]);
+        DB::transaction(function () use ($order, $attributes, $data) {
+            $order->update($attributes);
+
+            $order->trackingEvents()->create([
+                'status' => $data['status'],
+                'location' => $data['location'] ?? null,
+                'note' => $data['note'] ?? null,
+                'occurred_at' => now(),
+            ]);
+        });
+
+        if ($order->order_status !== $oldOrderStatus) {
+            $order->sendStatusEmail('shipping');
+        }
 
         return redirect()
             ->route('admin.orders.tracking', $order)
             ->with('success', 'Informasi pengiriman berhasil diperbarui.');
+    }
+
+    /**
+     * Tolak perubahan tracking untuk pesanan yang belum dibayar atau sudah dibatalkan.
+     */
+    private function trackingBlockedResponse(Order $order): ?RedirectResponse
+    {
+        if (in_array($order->payment_status, ['cancelled', 'refunded'], true) || $order->order_status === 'cancelled') {
+            return redirect()
+                ->route('admin.order.detail', $order->id)
+                ->with('error', 'Pesanan sudah dibatalkan. Tracking pengiriman tidak dapat diperbarui.');
+        }
+
+        if ($order->payment_status !== 'paid') {
+            return redirect()
+                ->route('admin.order.detail', $order->id)
+                ->with('error', 'Validasi pembayaran terlebih dahulu sebelum memperbarui tracking pengiriman.');
+        }
+
+        return null;
     }
 
     /**
