@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Partner;
 use App\Services\CartService;
 use RuntimeException;
@@ -523,7 +524,7 @@ class PartnerController extends Controller
         $user = Auth::user();
 
         // Validasi input
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:120',
             'business_name' => 'required|string|max:150',
             'whatsapp_number' => 'required|string|max:20',
@@ -531,37 +532,62 @@ class PartnerController extends Controller
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', //ini juga opsional buat fp partner
         ]);
 
+        $avatarDisk = Storage::disk('avatars');
+        $oldAvatar = $user->avatar;
+        $newAvatar = null;
+
         if ($request->hasFile('avatar')) {
-            // Hapus foto lama jika ada (opsional, agar tidak menumpuk di server)
-            if ($user->avatar && file_exists(public_path('images/avatars/' . $user->avatar))) {
-                unlink(public_path('images/avatars/' . $user->avatar));
+            $file = $request->file('avatar');
+
+            // Nama file acak 40 karakter + ekstensi dari MIME file, bukan nama dari browser.
+            $filename = $file->hashName();
+            $storedPath = $file->storeAs('', $filename, 'avatars');
+
+            if ($storedPath === false) {
+                return back()->withInput()->with('error', 'Foto profil gagal disimpan. Silakan coba lagi.');
             }
 
-            // Simpan foto baru
-            $file = $request->file('avatar');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            // Pindahkan ke folder public/images/avatars
-            $file->move(public_path('images/avatars'), $filename);
-
-            // Simpan nama file ke database
-            $user->avatar = $filename;
+            $newAvatar = basename($storedPath);
         }
 
-        // Update tabel users (Nama & Password)
-        $user->name = $request->name;
-        if ($request->filled('password')) {
-            $user->password = Hash::make($request->password);
-        }
-        $user->save();
+        try {
+            DB::transaction(function () use ($user, $request, $validated, $newAvatar) {
+                if ($newAvatar !== null) {
+                    $user->avatar = $newAvatar;
+                }
 
-        // Update tabel partner (Data Bisnis), buat baru jika belum ada
-        $partner = Partner::firstOrNew(['email' => $user->email]);
-        $partner->nama_partner = $request->business_name;
-        $partner->no_telepon = $request->whatsapp_number;
-        // Kolom alamat & logo wajib terisi, form profil belum punya input-nya
-        $partner->alamat = $partner->alamat ?: '-';
-        $partner->logo = $partner->logo ?: '-';
-        $partner->save();
+                // Update tabel users (Nama & Password)
+                $user->name = $validated['name'];
+                if ($request->filled('password')) {
+                    $user->password = Hash::make($validated['password']);
+                }
+                $user->save();
+
+                // Update tabel partner (Data Bisnis), buat baru jika belum ada
+                $partner = Partner::firstOrNew(['email' => $user->email]);
+                $partner->nama_partner = $validated['business_name'];
+                $partner->no_telepon = $validated['whatsapp_number'];
+                // Kolom alamat & logo wajib terisi, form profil belum punya input-nya
+                $partner->alamat = $partner->alamat ?: '-';
+                $partner->logo = $partner->logo ?: '-';
+                $partner->save();
+            });
+        } catch (\Throwable $e) {
+            if ($newAvatar !== null) {
+                $avatarDisk->delete($newAvatar);
+            }
+
+            throw $e;
+        }
+
+        // Hapus avatar lama setelah data baru tersimpan, dengan nama file yang sudah dibersihkan.
+        if ($newAvatar !== null && $oldAvatar) {
+            $oldFilename = basename((string) $oldAvatar);
+
+            if ($oldFilename !== '' && $oldFilename !== '.' && $oldFilename !== '..' && $oldFilename !== $newAvatar) {
+                $avatarDisk->delete($oldFilename);
+            }
+        }
 
         return redirect()->back()->with('success', 'Profil berhasil diperbarui!');
     }
