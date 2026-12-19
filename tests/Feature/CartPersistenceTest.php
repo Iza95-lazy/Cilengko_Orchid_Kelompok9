@@ -152,8 +152,8 @@ class CartPersistenceTest extends TestCase
         $this->actingAs($partner)->post(route('cart.store', $product->id));
 
         $this->flushSession();
-        $this->actingAs($partner)
-            ->get(route('payment', [
+        $response = $this->actingAs($partner)
+            ->post(route('payment'), [
                 'business_name' => 'Toko Bunga Partner',
                 'contact_person' => 'Partner',
                 'whatsapp' => '081234567890',
@@ -161,11 +161,16 @@ class CartPersistenceTest extends TestCase
                 'city' => 'Bandung',
                 'postal_code' => '40115',
                 'payment_method' => 'BCA Virtual Account',
-            ]))
+            ]);
+
+        $order = Order::firstOrFail();
+        $response->assertRedirect(route('payment.show', ['order_code' => $order->order_code]));
+
+        $this->actingAs($partner)
+            ->get(route('payment.show', ['order_code' => $order->order_code]))
             ->assertOk()
             ->assertViewIs('partner.payment');
 
-        $order = Order::firstOrFail();
         $this->assertSame(30, $product->fresh()->stock);
         $this->assertDatabaseHas('order_items', [
             'order_id' => $order->id,
