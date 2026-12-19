@@ -28,16 +28,23 @@ class HomeController extends Controller
 
     public function storeReview(Request $request): RedirectResponse
     {
+        $user = $request->user();
+
         $validated = $request->validate([
-            'nama_pelanggan' => ['required', 'string', 'max:100'],
             'role' => ['required', 'string', 'max:100'],
             'isi_ulasan' => ['required', 'string', 'max:1000'],
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
         ]);
 
-        Testimoni::create(array_merge($validated, [
+        // Identitas pengulas diambil dari akun yang login, bukan dari input form.
+        Testimoni::create([
+            'user_id' => $user->id,
+            'nama_pelanggan' => $user->name,
+            'role' => $validated['role'],
+            'isi_ulasan' => $validated['isi_ulasan'],
+            'rating' => $validated['rating'],
             'is_approved' => false,
-        ]));
+        ]);
 
         return back()->with('review_success', 'Terima kasih! Ulasan Anda berhasil dikirim dan menunggu persetujuan admin.');
     }
@@ -121,13 +128,13 @@ class HomeController extends Controller
     {
         $validated = $request->validate([
             'sender_name' => ['required', 'string', 'max:120'],
-            'sender_contact' => ['nullable', 'string', 'max:120'],
+            'sender_contact' => ['required', 'string', 'email', 'max:120'],
             'body' => ['required', 'string', 'max:2000'],
         ]);
 
         Message::create([
             'sender_name' => $validated['sender_name'],
-            'sender_contact' => $validated['sender_contact'] ?? null,
+            'sender_contact' => $validated['sender_contact'],
             'body' => $validated['body'],
             'is_read' => false,
         ]);

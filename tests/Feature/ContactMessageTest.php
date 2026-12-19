@@ -44,6 +44,22 @@ class ContactMessageTest extends TestCase
             ->assertSee('Saya ingin bertanya tentang anggrek.');
     }
 
+    public function test_contact_message_requires_a_valid_email_address(): void
+    {
+        foreach (['', 'bukan-email', '081234567890'] as $invalidContact) {
+            $this->from(route('contact'))
+                ->post(route('contact.send'), [
+                    'sender_name' => 'Budi Santoso',
+                    'sender_contact' => $invalidContact,
+                    'body' => 'Saya ingin bertanya tentang anggrek.',
+                ])
+                ->assertRedirect(route('contact'))
+                ->assertSessionHasErrors('sender_contact');
+        }
+
+        $this->assertDatabaseCount('messages', 0);
+    }
+
     public function test_partner_contact_page_submits_message_to_admin_instead_of_mailto(): void
     {
         $partner = User::factory()->create(['role' => 'partner']);

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Testimoni extends Model
 {
@@ -11,6 +12,7 @@ class Testimoni extends Model
     protected $primaryKey = 'id_testimoni';
 
     protected $fillable = [
+        'user_id',
         'nama_pelanggan',
         'role',
         'isi_ulasan',
@@ -23,4 +25,9 @@ class Testimoni extends Model
         'rating' => 'integer',
         'is_approved' => 'boolean',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }

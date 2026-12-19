@@ -40,10 +40,29 @@ class ReviewTest extends TestCase
             ->assertSee('Belum ada ulasan');
     }
 
-    public function test_visitor_can_submit_a_review(): void
+    public function test_guest_cannot_submit_a_review_and_is_redirected_to_login(): void
     {
         $response = $this->from('/')->post(route('review.store'), [
             'nama_pelanggan' => 'Budi Santoso',
+            'role' => 'Plant Collector',
+            'isi_ulasan' => 'Bunganya cantik dan tahan lama.',
+            'rating' => 5,
+        ]);
+
+        $response->assertRedirect(route('login'));
+        $this->assertDatabaseCount('testimoni', 0);
+    }
+
+    public function test_authenticated_partner_can_submit_review_linked_to_account(): void
+    {
+        $partner = User::factory()->create([
+            'name' => 'Budi Santoso',
+            'email' => 'budi@example.com',
+            'role' => 'partner',
+        ]);
+
+        $response = $this->actingAs($partner)->from('/')->post(route('review.store'), [
+            'nama_pelanggan' => 'Nama Palsu',
             'role' => 'Plant Collector',
             'isi_ulasan' => 'Bunganya cantik dan tahan lama.',
             'rating' => 5,
@@ -51,29 +70,56 @@ class ReviewTest extends TestCase
 
         $response->assertRedirect('/');
         $response->assertSessionHas('review_success');
-        $this->assertDatabaseHas('testimoni', [
-            'nama_pelanggan' => 'Budi Santoso',
-            'role' => 'Plant Collector',
-            'isi_ulasan' => 'Bunganya cantik dan tahan lama.',
-            'rating' => 5,
-        ]);
-        $this->assertFalse(Testimoni::firstOrFail()->is_approved);
+
+        $review = Testimoni::firstOrFail();
+        $this->assertSame($partner->id, $review->user_id);
+        $this->assertSame('Budi Santoso', $review->nama_pelanggan);
+        $this->assertSame('Plant Collector', $review->role);
+        $this->assertSame('Bunganya cantik dan tahan lama.', $review->isi_ulasan);
+        $this->assertSame(5, $review->rating);
+        $this->assertFalse($review->is_approved);
+        $this->assertTrue($review->user->is($partner));
 
         // Ulasan baru belum tampil di homepage sebelum disetujui admin.
-        $this->get('/')->assertOk()->assertDontSee('Budi Santoso');
+        $this->get('/')->assertOk()->assertDontSee('Bunganya cantik dan tahan lama.');
+    }
+
+    public function test_home_shows_login_prompt_to_guest_and_account_identity_form_to_authenticated_user(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Ulasan hanya bisa ditulis oleh pengguna yang sudah masuk')
+            ->assertSee('href="' . route('login') . '"', false)
+            ->assertDontSee('name="nama_pelanggan"', false)
+            ->assertDontSee('action="' . route('review.store') . '"', false);
+
+        $partner = User::factory()->create([
+            'name' => 'Sari Melati',
+            'email' => 'sari@example.com',
+            'role' => 'partner',
+        ]);
+
+        $this->actingAs($partner)->get('/')
+            ->assertOk()
+            ->assertSee('Mengulas sebagai')
+            ->assertSee('Sari Melati')
+            ->assertSee('sari@example.com')
+            ->assertSee('action="' . route('review.store') . '"', false)
+            ->assertDontSee('name="nama_pelanggan"', false);
     }
 
     public function test_review_submission_requires_valid_fields(): void
     {
-        $response = $this->from('/')->post(route('review.store'), [
-            'nama_pelanggan' => '',
+        $partner = User::factory()->create(['role' => 'partner']);
+
+        $response = $this->actingAs($partner)->from('/')->post(route('review.store'), [
             'role' => '',
             'isi_ulasan' => '',
             'rating' => 6,
         ]);
 
         $response->assertRedirect('/');
-        $response->assertSessionHasErrors(['nama_pelanggan', 'role', 'isi_ulasan', 'rating']);
+        $response->assertSessionHasErrors(['role', 'isi_ulasan', 'rating']);
         $this->assertDatabaseCount('testimoni', 0);
     }
 
@@ -260,6 +306,47 @@ class ReviewTest extends TestCase
         $invalid->assertOk();
         $this->assertSame('', $invalid->viewData('status'));
         $this->assertSame(3, $invalid->viewData('reviews')->total());
+    }
+
+    public function test_admin_reviews_show_and_search_reviewer_account(): void
+    {
+        $reviewer = User::factory()->create([
+            'name' => 'Akun Pengulas',
+            'email' => 'pengulas@example.com',
+            'role' => 'partner',
+        ]);
+
+        Testimoni::create([
+            'user_id' => $reviewer->id,
+            'nama_pelanggan' => $reviewer->name,
+            'role' => 'Florist',
+            'isi_ulasan' => 'Ulasan terverifikasi.',
+            'rating' => 5,
+            'is_approved' => false,
+        ]);
+        Testimoni::create([
+            'nama_pelanggan' => 'Tamu Lama',
+            'role' => 'Collector',
+            'isi_ulasan' => 'Ulasan sebelum login wajib.',
+            'rating' => 4,
+            'is_approved' => true,
+        ]);
+
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.reviews'))
+            ->assertOk()
+            ->assertSee('Akun: pengulas@example.com')
+            ->assertSee('Tanpa akun');
+
+        $search = $this->actingAs($admin)
+            ->get(route('admin.reviews', ['search' => 'pengulas@example.com']));
+
+        $search->assertOk()
+            ->assertSee('Akun Pengulas')
+            ->assertDontSee('Tamu Lama');
+        $this->assertSame(1, $search->viewData('reviews')->total());
     }
 
     public function test_admin_reviews_paginate_ten_per_page_and_keep_query_string(): void

@@ -64,7 +64,7 @@
                 @endif
                 <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
                 <input type="search" name="search" value="{{ $search }}" class="table-search__input"
-                    placeholder="Cari nama, role, atau isi ulasan..." aria-label="Cari ulasan">
+                    placeholder="Cari nama, akun, role, atau isi ulasan..." aria-label="Cari ulasan">
                 <button type="submit" class="table-search__submit" aria-label="Cari ulasan">
                     <i class="ph ph-arrow-right" aria-hidden="true"></i>
                 </button>
@@ -79,6 +79,12 @@
                             <div class="review-admin-item__name">{{ $review->nama_pelanggan }}</div>
                             <div class="review-admin-item__meta">
                                 {{ $review->role ?: 'Pelanggan' }}
+                                &bull;
+                                @if ($review->user)
+                                    <span class="review-admin-item__account">Akun: {{ $review->user->email }}</span>
+                                @else
+                                    <span class="review-admin-item__account">Tanpa akun</span>
+                                @endif
                                 @if ($review->created_at)
                                     &bull; {{ $review->created_at->format('d M Y, H:i') }}
                                 @endif
