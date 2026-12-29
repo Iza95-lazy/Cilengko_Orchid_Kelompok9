@@ -530,7 +530,7 @@ ul {
     width: 100%;
 }
 
-/* Badge (Menggunakan style global Anda) */
+/* Badge */
 .header-content .badge {
     display: inline-block;
     padding: 12px 30px;
@@ -1398,7 +1398,7 @@ ul {
 }
 
 .product-card:hover .product-image {
-    transform: scale(1.05); /* Efek zoom saat di-hover */
+    transform: scale(1.05);
 }
 
 .product-info {
